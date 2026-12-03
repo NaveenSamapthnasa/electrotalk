@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electro Talk | Scientific & Educational Electronics</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS Setup -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        deepblue: {
+                            900: '#0B1120', // Very dark blue for background
+                            800: '#111827', // Lighter dark blue for cards
+                            700: '#1E293B', // Borders and hovers
+                        },
+                        gold: {
+                            DEFAULT: '#FBBF24', // Accent color
+                            dark: '#D97706',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom scrollbar for a premium feel */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FBBF24;
+        }
+        
+        /* Gradient text utility */
+        .text-gradient {
+            background: linear-gradient(to right, #FBBF24, #FDE047);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-deepblue-900 text-gray-300 font-sans antialiased overflow-x-hidden relative selection:bg-gold selection:text-deepblue-900">
+
+    <!-- Ambient Background Glow -->
+    <div class="fixed top-[-20%] left-[-10%] w-[50%] h-[50%] bg-blue-600 rounded-full blur-[150px] opacity-20 pointer-events-none z-0 animate-pulse-slow"></div>
+    <div class="fixed bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-gold rounded-full blur-[150px] opacity-10 pointer-events-none z-0"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass border-b border-deepblue-700 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-heading font-bold text-white flex items-center gap-2 group">
+                <i class="fa-solid fa-microchip text-gold group-hover:rotate-12 transition-transform duration-300"></i>
+                Electro Talk
+            </a>
+            
+            <div class="hidden md:flex space-x-8 items-center font-medium text-sm tracking-wide">
+                <a href="#about" class="hover:text-gold transition-colors duration-300">About</a>
+                <a href="#latest-video" class="hover:text-gold transition-colors duration-300">Latest Video</a>
+                <a href="#gallery" class="hover:text-gold transition-colors duration-300">Artistic Electronics</a>
+                <a href="#outreach" class="hover:text-gold transition-colors duration-300">Workshops</a>
+            </div>
+
+            <div class="flex space-x-4">
+                <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-deepblue-800 flex items-center justify-center text-white hover:bg-red-600 hover:shadow-[0_0_15px_rgba(220,38,38,0.5)] transition-all duration-300 border border-deepblue-700">
+                    <i class="fa-brands fa-youtube text-lg"></i>
+                </a>
+                <a href="https://web.facebook.com/profile.php?id=61583480042767" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-deepblue-800 flex items-center justify-center text-white hover:bg-blue-600 hover:shadow-[0_0_15px_rgba(37,99,235,0.5)] transition-all duration-300 border border-deepblue-700">
+                    <i class="fa-brands fa-facebook-f text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative z-10 min-h-screen flex items-center justify-center pt-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-block mb-4 px-4 py-1.5 rounded-full border border-gold/30 bg-gold/10 text-gold text-sm font-semibold tracking-wider uppercase backdrop-blur-sm">
+                Scientific & Educational Brand
+            </div>
+            <h1 class="text-5xl md:text-7xl font-heading font-extrabold text-white leading-tight mb-6">
+                Discover the <br/>
+                <span class="text-gradient">Physics of Electronics</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Electronics Tutorials, Physics Concepts & Laboratory Demonstrations. Empowering a global STEM audience to design, simulate, and understand complex circuitry.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-lg bg-gold text-deepblue-900 font-bold hover:bg-yellow-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(251,191,36,0.4)] transition-all duration-300 flex items-center gap-2">
+                    <i class="fa-brands fa-youtube text-xl"></i> Watch on YouTube
+                </a>
+                <a href="#about" class="px-8 py-4 rounded-lg bg-deepblue-800 text-white font-medium hover:bg-deepblue-700 border border-deepblue-700 hover:border-gray-500 transition-all duration-300 flex items-center gap-2">
+                    Learn More <i class="fa-solid fa-arrow-down text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="relative z-10 py-24 px-6 bg-deepblue-900 border-t border-deepblue-700/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Profile Image/Graphic -->
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-gold to-blue-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                    <div class="relative bg-deepblue-800 rounded-2xl p-2 border border-deepblue-700 aspect-square overflow-hidden flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Laboratory Setup" class="rounded-xl object-cover w-full h-full opacity-80 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700">
+                        <div class="absolute bottom-6 left-6 right-6 bg-deepblue-900/90 backdrop-blur-md p-4 rounded-xl border border-deepblue-700">
+                            <h3 class="text-white font-heading font-bold text-xl">M.G.N.S. Karunarathna</h3>
+                            <p class="text-gold text-sm mt-1">Creator of Electro Talk</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bio Content -->
+                <div>
+                    <h2 class="text-sm font-bold text-gold tracking-widest uppercase mb-2">About The Creator</h2>
+                    <h3 class="text-3xl md:text-4xl font-heading font-bold text-white mb-6">Bridging the gap between theory and practical engineering.</h3>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        As a University Laboratory Demonstrator in the Department of Physics and Electronics at the University of Kelaniya, I am passionate about decoding complex physical concepts for a global engineering audience.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed mb-8">
+                        My research background spans nanophotonics and the development of Cu₂O metamaterial absorbers. Through "Electro Talk", I share insights ranging from foundational circuit theory to advanced simulations.
+                    </p>
+
+                    <!-- Tech Stack / Skills -->
+                    <h4 class="text-white font-semibold mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-screwdriver-wrench text-gold"></i> Technical Proficiency
+                    </h4>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 rounded-lg bg-deepblue-800 border border-deepblue-700 text-sm font-medium text-gray-300 hover:border-gold hover:text-gold transition-colors cursor-default">LTspice</span>
+                        <span class="px-4 py-2 rounded-lg bg-deepblue-800 border border-deepblue-700 text-sm font-medium text-gray-300 hover:border-gold hover:text-gold transition-colors cursor-default">KiCad</span>
+                        <span class="px-4 py-2 rounded-lg bg-deepblue-800 border border-deepblue-700 text-sm font-medium text-gray-300 hover:border-gold hover:text-gold transition-colors cursor-default">MATLAB</span>
+                        <span class="px-4 py-2 rounded-lg bg-deepblue-800 border border-deepblue-700 text-sm font-medium text-gray-300 hover:border-gold hover:text-gold transition-colors cursor-default">Ansys HFSS</span>
+                        <span class="px-4 py-2 rounded-lg bg-deepblue-800 border border-deepblue-700 text-sm font-medium text-gray-300 hover:border-gold hover:text-gold transition-colors cursor-default">Nanophotonics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Video Section -->
+    <section id="latest-video" class="relative z-10 py-24 px-6 bg-deepblue-800/50">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-sm font-bold text-gold tracking-widest uppercase mb-2">Featured Project</h2>
+                <h3 class="text-3xl md:text-4xl font-heading font-bold text-white">Latest YouTube Tutorial</h3>
+            </div>
+
+            <div class="bg-deepblue-900 rounded-2xl border border-deepblue-700 overflow-hidden shadow-2xl hover:border-gold/50 transition-colors duration-500 group">
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <!-- Video Thumbnail Placeholder -->
+                    <div class="relative h-64 md:h-auto bg-black overflow-hidden flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Oscilloscope Waveform" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700">
+                        <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="relative z-10 w-20 h-20 rounded-full bg-gold/90 text-deepblue-900 flex items-center justify-center text-3xl hover:bg-white hover:scale-110 transition-all duration-300 shadow-[0_0_30px_rgba(251,191,36,0.6)] cursor-pointer">
+                            <i class="fa-solid fa-play ml-1"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Video Description -->
+                    <div class="p-8 md:p-10 flex flex-col justify-center">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="px-3 py-1 bg-red-500/10 text-red-400 border border-red-500/20 rounded text-xs font-bold uppercase tracking-wider">New Release</span>
+                            <span class="text-gray-500 text-sm"><i class="fa-regular fa-clock"></i> 8 Min Watch</span>
+                        </div>
+                        <h4 class="text-2xl font-heading font-bold text-white mb-4 group-hover:text-gold transition-colors">Wien Bridge Oscillator: Theory, Calculations & LTspice Simulation</h4>
+                        <p class="text-gray-400 mb-6 text-sm leading-relaxed">
+                            Discover how to generate a crystal-clear analog sine wave without an external signal generator. We break down the Barkhausen Stability Criterion, the frequency-selective RC feedback network, and build the full circuit step-by-step inside LTspice.
+                        </p>
+                        <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-gold font-semibold hover:text-white transition-colors w-max">
+                            Watch Full Tutorial <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artistic Electronics (Facebook Gallery) -->
+    <section id="gallery" class="relative z-10 py-24 px-6 bg-deepblue-900 border-t border-deepblue-700/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div>
+                    <h2 class="text-sm font-bold text-gold tracking-widest uppercase mb-2">Facebook Page Integration</h2>
+                    <h3 class="text-3xl md:text-4xl font-heading font-bold text-white">Artistic Electronics</h3>
+                    <p class="text-gray-400 mt-4 max-w-xl">Curated macro photography, lab setups, and circuit aesthetics. Follow our Facebook page for daily visual engineering inspiration.</p>
+                </div>
+                <a href="https://web.facebook.com/profile.php?id=61583480042767" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-500 transition-colors flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-brands fa-facebook"></i> Follow on Facebook
+                </a>
+            </div>
+
+            <!-- CSS Grid Masonry Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Item 1 -->
+                <div class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-deepblue-800 border border-deepblue-700">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="PCB Macro" class="w-full h-full object-cover opacity-80 group-hover:scale-110 group-hover:opacity-100 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deepblue-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                        <p class="text-white font-heading font-bold">PCB Trace Routing</p>
+                    </div>
+                </div>
+                
+                <!-- Item 2 -->
+                <div class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-deepblue-800 border border-deepblue-700">
+                    <img src="https://images.unsplash.com/photo-1592503254549-270440061587?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Microprocessor" class="w-full h-full object-cover opacity-80 group-hover:scale-110 group-hover:opacity-100 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deepblue-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                        <p class="text-white font-heading font-bold">Silicon Architecture</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-deepblue-800 border border-deepblue-700">
+                    <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lab Equipment" class="w-full h-full object-cover opacity-80 group-hover:scale-110 group-hover:opacity-100 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deepblue-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                        <p class="text-white font-heading font-bold">Signal Analysis</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-deepblue-800 border border-deepblue-700 lg:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1517077304055-6e89abf09285?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Soldering Setup" class="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-100 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deepblue-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                        <p class="text-white font-heading font-bold text-xl">Hardware Assembly & Prototyping</p>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-deepblue-800 border border-deepblue-700">
+                    <img src="https://images.unsplash.com/photo-1608564697071-f0910020d2a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Components" class="w-full h-full object-cover opacity-80 group-hover:scale-110 group-hover:opacity-100 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deepblue-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                        <p class="text-white font-heading font-bold">Discrete Components</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workshops & Outreach -->
+    <section id="outreach" class="relative z-10 py-24 px-6 bg-deepblue-800/50 border-t border-deepblue-700/50">
+        <div class="max-w-6xl mx-auto text-center mb-16">
+            <h2 class="text-sm font-bold text-gold tracking-widest uppercase mb-2">Community Impact</h2>
+            <h3 class="text-3xl md:text-4xl font-heading font-bold text-white mb-4">Workshops & Outreach</h3>
+            <p class="text-gray-400 max-w-2xl mx-auto">Committed to expanding STEM education through hands-on learning experiences, recognized by the University of Kelaniya.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            <!-- Workshop Card 1 -->
+            <div class="bg-deepblue-900 p-8 rounded-2xl border border-deepblue-700 hover:border-gold/30 hover:-translate-y-2 transition-all duration-300">
+                <div class="w-14 h-14 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-2xl mb-6">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h4 class="text-xl font-heading font-bold text-white mb-3">A/L Electronics Workshops</h4>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                    Coordinating advanced level electronics practical workshops to bridge the gap between theoretical syllabus physics and real-world hardware design for students.
+                </p>
+                <div class="text-xs font-bold text-deepblue-400 uppercase tracking-wide flex items-center gap-2">
+                    <i class="fa-solid fa-building-columns"></i> University of Kelaniya
+                </div>
+            </div>
+
+            <!-- Workshop Card 2 -->
+            <div class="bg-deepblue-900 p-8 rounded-2xl border border-deepblue-700 hover:border-gold/30 hover:-translate-y-2 transition-all duration-300">
+                <div class="w-14 h-14 rounded-xl bg-gold/10 text-gold flex items-center justify-center text-2xl mb-6">
+                    <i class="fa-solid fa-solar-panel"></i>
+                </div>
+                <h4 class="text-xl font-heading font-bold text-white mb-3">Solar PV System Training</h4>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                    Conducting specialized workshops on the fundamentals, design, and practical implementation of Solar Photovoltaic systems for modern energy solutions.
+                </p>
+                <div class="text-xs font-bold text-deepblue-400 uppercase tracking-wide flex items-center gap-2">
+                    <i class="fa-solid fa-building-columns"></i> University of Kelaniya
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-deepblue-900 border-t border-deepblue-700 py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2 text-xl font-heading font-bold text-white">
+                <i class="fa-solid fa-microchip text-gold"></i>
+                Electro Talk
+            </div>
+            
+            <p class="text-gray-500 text-sm text-center">
+                &copy; 2026 M.G.N.S. Karunarathna. All rights reserved. Scientific & Educational Brand.
+            </p>
+
+            <div class="flex space-x-6 text-gray-400">
+                <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">
+                    <i class="fa-brands fa-youtube text-xl"></i>
+                </a>
+                <a href="https://web.facebook.com/profile.php?id=61583480042767" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">
+                    <i class="fa-brands fa-facebook text-xl"></i>
+                </a>
+                <a href="#" class="hover:text-gold transition-colors">
+                    <i class="fa-solid fa-envelope text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script to add a glassmorphism background to navbar on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+                nav.style.backgroundColor = 'rgba(11, 17, 32, 0.8)';
+            } else {
+                nav.classList.remove('shadow-lg');
+                nav.style.backgroundColor = 'rgba(17, 24, 39, 0.7)';
+            }
+        });
+    </script>
+</body>
+</html>
