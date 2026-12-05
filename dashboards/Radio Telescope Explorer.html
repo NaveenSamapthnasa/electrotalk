@@ -1,0 +1,1159 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Radio Telescope Explorer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky header with tab bar, one panel visible at a time; interactive widgets in cards, long text parked in the Notes tab.
+   Colour: cool night-sky neutrals; three discipline hues (physics teal, electronics amber, engineering blue). */
+:root{
+  --bg:#f1f5f8; --surface:#ffffff; --surface2:#e6eef3; --fg:#0c1a25; --muted:#53687a; --line:#d2dee6;
+  --phys:#0a7d91; --elec:#b35f00; --eng:#2f5cc4; --accent:#0a7d91; --good:#1b7f4a; --bad:#b3362c;
+  --f-d:'Space Grotesk',system-ui,sans-serif; --f-b:'Inter',system-ui,sans-serif; --f-m:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#09121a; --surface:#101d27; --surface2:#172835; --fg:#e5eff5; --muted:#8aa2b3; --line:#22374586;
+    --phys:#4fc7d9; --elec:#f0a73a; --eng:#80a4f7; --accent:#4fc7d9; --good:#4cc58a; --bad:#f07a6e; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#09121a; --surface:#101d27; --surface2:#172835; --fg:#e5eff5; --muted:#8aa2b3; --line:#22374586;
+  --phys:#4fc7d9; --elec:#f0a73a; --eng:#80a4f7; --accent:#4fc7d9; --good:#4cc58a; --bad:#f07a6e; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-b);padding-bottom:48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:1040px;margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:12px}
+.brand h1{font:700 20px/1.2 var(--f-d);margin:0;letter-spacing:-.01em}
+.brand span{color:var(--muted);font-size:13px}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-top:6px}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:10px 12px;color:var(--muted);text-decoration:none;font-weight:500;font-size:14px;border-bottom:2px solid transparent;white-space:nowrap}
+nav a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--accent)}
+nav a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding-top:22px}
+h2{font:700 26px/1.2 var(--f-d);margin:0 0 4px;letter-spacing:-.015em;text-wrap:balance}
+h3{font:600 16px/1.3 var(--f-d);margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:62ch}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card.wide{grid-column:1/-1}
+.tag{display:inline-block;font:500 11px/1 var(--f-m);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:4px;border:1px solid currentColor;margin-right:6px}
+.t-phys{color:var(--phys)}.t-elec{color:var(--elec)}.t-eng{color:var(--eng)}
+.small{font-size:13px;color:var(--muted)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.kv:first-of-type{border-top:0}
+.kv b{font:500 14px var(--f-m);font-variant-numeric:tabular-nums;text-align:right}
+label.ctl{display:block;margin:12px 0 2px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+label.ctl b{color:var(--fg);font:500 13px var(--f-m);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent);margin:2px 0}
+input[type=number],select{background:var(--surface2);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:14px var(--f-m);width:100%;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btns button,.stage{font:500 13px var(--f-b);background:var(--surface2);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;cursor:pointer}
+.btns button:hover,.stage:hover{border-color:var(--accent)}
+svg{display:block;width:100%;height:auto}
+svg text{font:9.5px var(--f-b);fill:var(--muted)}
+.chain{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));margin:10px 0 14px}
+.stage{text-align:left;padding:10px;border-left-width:4px;background:var(--surface);display:flex;flex-direction:column;gap:2px}
+.stage small{color:var(--muted);font:500 11px var(--f-m)}
+.stage strong{font:600 14px/1.25 var(--f-d)}
+.stage[aria-pressed="true"]{background:var(--surface2);border-color:var(--accent)}
+.d-phys{border-left-color:var(--phys)}.d-elec{border-left-color:var(--elec)}.d-eng{border-left-color:var(--eng)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bar{height:12px;border-radius:3px;margin:3px 0 8px}
+.pill{display:inline-block;font:500 12px var(--f-m);padding:3px 8px;border-radius:99px;border:1px solid currentColor}
+.ok{color:var(--good)}.no{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+th{font:500 12px var(--f-m);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-top:0}
+.scroll{overflow-x:auto}
+details{border-top:1px solid var(--line);padding:12px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font:600 16px var(--f-d)}
+details p{max-width:66ch;margin:10px 0 0}
+.mono{font-family:var(--f-m)}
+pre.code{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font:12.5px/1.55 var(--f-m);margin:8px 0 0;max-width:100%;color:var(--fg)}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--muted)}
+.chk input{accent-color:var(--accent)}
+ol.tight{margin:6px 0 0;padding-left:20px}
+ol.tight li{margin:4px 0}
+ul.tight{margin:6px 0 0;padding-left:18px}
+ul.tight li{margin:3px 0}
+</style>
+
+<header class="gut">
+  <div class="in">
+    <div class="brand"><h1>Radio Telescope Explorer</h1><span>From a faint sky signal to a finished image</span></div>
+    <nav id="tabs" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#physics">Physics</a>
+      <a href="#antenna">Antenna</a>
+      <a href="#electronics">Electronics</a>
+      <a href="#circuits">Circuits</a>
+      <a href="#signal">Signal</a>
+      <a href="#algorithms">Algorithms</a>
+      <a href="#control">Control</a>
+      <a href="#engineering">Engineering</a>
+      <a href="#uses">Uses</a>
+      <a href="#notes">Notes</a>
+    </nav>
+  </div>
+</header>
+
+<main class="gut"><div class="in">
+
+<!-- OVERVIEW -->
+<section id="p-overview">
+  <h2>Follow the signal</h2>
+  <p class="lead">A radio telescope is a very sensitive radio receiver pointed at the sky. Tap each stage to see what happens to the signal on its way from space to your screen.</p>
+  <div class="legend"><span><i style="background:var(--phys)"></i>Physics</span><span><i style="background:var(--elec)"></i>Electronics</span><span><i style="background:var(--eng)"></i>Engineering</span></div>
+  <div class="chain" id="chain"></div>
+  <div class="card" id="stageBox" aria-live="polite"></div>
+  <div class="grid" style="margin-top:14px">
+    <div class="card"><h3>The one-line version</h3><p style="margin:0">Collect weak radio waves with a big reflector, amplify them with extremely quiet electronics, convert them to numbers, then use mathematics to turn the numbers into spectra and images.</p></div>
+    <div class="card"><h3>Where to go next</h3><p class="small" style="margin:0 0 8px">Each tab has something to play with.</p>
+      <ul class="tight"><li><b>Antenna:</b> change dish size and see the beam shrink</li><li><b>Electronics:</b> see why the first amplifier matters most</li><li><b>Signal:</b> watch a faint line emerge from noise</li><li><b>Circuits:</b> LNA schematic, filters and noise budget</li><li><b>Algorithms:</b> flag interference and fold a pulsar</li><li><b>Control:</b> tune a PID loop that steers the dish</li></ul></div>
+  </div>
+</section>
+
+<!-- PHYSICS -->
+<section id="p-physics" hidden>
+  <h2>The physics of radio waves</h2>
+  <p class="lead">Radio waves are light with a very long wavelength. The sky produces them in a few distinct ways.</p>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag t-phys">Physics</span><h3 style="display:inline">Why we can observe radio from the ground</h3>
+      <svg id="win" viewBox="0 0 360 170" role="img" aria-label="Schematic of atmospheric transparency against frequency, showing a wide radio window and a narrow visible window"></svg>
+      <p class="small" style="margin:6px 0 0">Schematic only. The atmosphere is transparent across a wide radio window, so telescopes can sit on the ground.</p>
+    </div>
+    <div class="card">
+      <h3>1. Thermal emission</h3>
+      <p style="margin:0 0 8px">Every warm object glows. For radio, the brightness grows roughly with frequency squared (Rayleigh-Jeans law), and we describe it as a <b>brightness temperature</b>.</p>
+      <p class="small" style="margin:0">Examples: cosmic microwave background (2.7 K), dust clouds, planets, the Sun.</p>
+    </div>
+    <div class="card">
+      <h3>2. Synchrotron emission</h3>
+      <p style="margin:0 0 8px">Fast electrons spiral around magnetic field lines and radiate. Not heat-related, and strongly polarised.</p>
+      <p class="small" style="margin:0">Examples: pulsars, black-hole jets, supernova remnants.</p>
+    </div>
+    <div class="card">
+      <h3>3. Spectral lines</h3>
+      <p style="margin:0 0 8px">Atoms and molecules emit at exact frequencies. Neutral hydrogen flips its electron spin and emits at <b class="mono">1420.405 MHz</b>, wavelength 21 cm.</p>
+      <svg viewBox="0 0 240 90" role="img" aria-label="Hydrogen spin flip: higher energy parallel spins drop to lower energy antiparallel spins emitting a 21 cm photon">
+        <line x1="30" y1="22" x2="110" y2="22" stroke="var(--phys)" stroke-width="3"/><text x="118" y="25">spins parallel (higher)</text>
+        <line x1="30" y1="68" x2="110" y2="68" stroke="var(--phys)" stroke-width="3"/><text x="118" y="71">spins opposite (lower)</text>
+        <path d="M70 28 V62" stroke="var(--fg)" stroke-width="1.5" fill="none"/><path d="M65 56 L70 63 L75 56" stroke="var(--fg)" stroke-width="1.5" fill="none"/>
+        <path d="M150 40 q6 -10 12 0 t12 0 t12 0 t12 0" stroke="var(--elec)" stroke-width="1.6" fill="none"/><text x="150" y="56">21 cm photon</text>
+      </svg>
+    </div>
+    <div class="card">
+      <h3>Frequency to wavelength</h3>
+      <p class="small" style="margin:0 0 6px">λ = c / f. Try a preset or type your own.</p>
+      <div style="display:grid;grid-template-columns:1fr 90px;gap:8px">
+        <input id="cvF" type="number" value="1420.405" step="any" min="0" aria-label="Frequency value">
+        <select id="cvU" aria-label="Frequency unit"><option value="1e6" selected>MHz</option><option value="1e9">GHz</option><option value="1e3">kHz</option></select>
+      </div>
+      <div class="kv" style="margin-top:10px"><span>Wavelength</span><b id="cvL"></b></div>
+      <div class="btns" id="cvPre"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ANTENNA -->
+<section id="p-antenna" hidden>
+  <h2>The dish: collecting and focusing</h2>
+  <p class="lead">A parabolic reflector sends every incoming ray to one point, the focus, where the feed horn waits.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag t-phys">Physics</span><span class="tag t-eng">Engineering</span>
+      <svg id="dishSvg" viewBox="0 0 360 190" role="img" aria-label="Parallel rays reflect off a parabolic dish and meet at the focus"></svg>
+      <p class="small" style="margin:6px 0 0">All paths from a wavefront to the focus have the same length, so the signal adds up in phase.</p>
+    </div>
+    <div class="card">
+      <h3>Build your dish</h3>
+      <label class="ctl" for="dD">Diameter <b id="dDv"></b></label>
+      <input id="dD" type="range" min="1" max="100" step="1" value="25">
+      <label class="ctl" for="dF">Observing frequency <b id="dFv"></b></label>
+      <input id="dF" type="range" min="-0.52" max="2.4" step="0.01" value="0.1524">
+      <div class="btns" id="fPre"></div>
+      <div style="margin-top:10px">
+        <div class="kv"><span>Wavelength</span><b id="aL"></b></div>
+        <div class="kv"><span>Beam width (half power)</span><b id="aB"></b></div>
+        <div class="kv"><span>Collecting area (60% efficient)</span><b id="aA"></b></div>
+        <div class="kv"><span>Gain</span><b id="aG"></b></div>
+        <div class="kv"><span>Surface must be smooth to</span><b id="aT"></b></div>
+      </div>
+    </div>
+    <div class="card wide">
+      <h3>What the beam sees</h3>
+      <svg id="beamSvg" viewBox="0 0 360 150" role="img" aria-label="Beam response versus angle in arcminutes compared with the width of the Moon"></svg>
+      <p class="small" style="margin:6px 0 0">Beam width is about 1.2 λ / D. A bigger dish or a shorter wavelength gives a narrower beam and finer detail. The Moon is about 31′ across.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ELECTRONICS -->
+<section id="p-electronics" hidden>
+  <h2>The receiver: hearing a whisper</h2>
+  <p class="lead">The signal is incredibly weak, so the receiver's own noise is the main enemy. The first amplifier decides almost everything.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag t-elec">Electronics</span><h3 style="display:inline">System noise</h3>
+      <label class="ctl" for="eTa">Sky + spillover noise <b id="eTav"></b></label>
+      <input id="eTa" type="range" min="10" max="60" step="1" value="20">
+      <label class="ctl" for="eTl">First amplifier (LNA) noise <b id="eTlv"></b></label>
+      <input id="eTl" type="range" min="5" max="100" step="1" value="15">
+      <div class="btns"><button type="button" id="cryo">Cooled LNA (15 K)</button><button type="button" id="warm">Room-temperature LNA (60 K)</button></div>
+      <label class="ctl" for="eG">LNA gain <b id="eGv"></b></label>
+      <input id="eG" type="range" min="0" max="40" step="1" value="30">
+      <p class="small" style="margin:8px 0 4px">Later stages (mixer, filters) add about 1000 K, divided by the LNA gain.</p>
+      <div id="eBars"></div>
+      <div class="kv"><span>System temperature</span><b id="eTs"></b></div>
+    </div>
+    <div class="card">
+      <h3>How faint a source can it detect?</h3>
+      <p class="small" style="margin:0">Uses the dish from the Antenna tab: <b id="eD"></b>.</p>
+      <label class="ctl" for="eB">Bandwidth <b id="eBv"></b></label>
+      <input id="eB" type="range" min="0" max="3" step="0.05" value="1">
+      <label class="ctl" for="eT">Integration time <b id="eTv"></b></label>
+      <input id="eT" type="range" min="0" max="4.6" step="0.05" value="2">
+      <div style="margin-top:8px">
+        <div class="kv"><span>Noise floor (ΔT = Tsys/√(Bτ))</span><b id="eDT"></b></div>
+        <div class="kv"><span>Faintest source (flux density)</span><b id="eDS"></b></div>
+      </div>
+      <p class="small" style="margin:8px 0 0">Longer integration and wider bandwidth both help, but only as the square root.</p>
+    </div>
+    <div class="card wide">
+      <h3>The mixer: shifting frequency down</h3>
+      <p class="small" style="margin:0 0 8px">Cables and filters are easier to build at lower frequency. A mixer multiplies the signal by a local oscillator (LO) to get the difference frequency (IF).</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">
+        <div><label class="ctl" for="mRF">Sky signal RF (MHz)</label><input id="mRF" type="number" value="1420.4" step="0.1"></div>
+        <div><label class="ctl" for="mLO">Local oscillator LO (MHz)</label><input id="mLO" type="number" value="1370.4" step="0.1"></div>
+      </div>
+      <div class="kv" style="margin-top:10px"><span>Intermediate frequency IF = |RF − LO|</span><b id="mIF"></b></div>
+      <div class="kv"><span>Unwanted image = 2·LO − RF</span><b id="mIM"></b></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNAL -->
+<section id="p-signal" hidden>
+  <h2>From voltage to spectrum</h2>
+  <p class="lead">After the receiver, the signal is just a noisy voltage. Digital processing turns it into a spectrum by sampling, transforming and averaging.</p>
+  <div class="chain" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))">
+    <div class="card"><small class="mono t-elec">1 · ADC</small><br><b>Sample the voltage</b></div>
+    <div class="card"><small class="mono t-elec">2 · FFT</small><br><b>Split into frequency channels</b></div>
+    <div class="card"><small class="mono t-elec">3 · Square</small><br><b>Voltage to power</b></div>
+    <div class="card"><small class="mono t-phys">4 · Average</small><br><b>Noise falls as 1/√time</b></div>
+  </div>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag t-phys">Physics</span><h3 style="display:inline">Pull a faint line out of the noise</h3>
+      <svg id="spec" viewBox="0 0 360 170" role="img" aria-label="Simulated spectrum with a faint spectral line and noise"></svg>
+      <label class="ctl" for="sT">Integration time <b id="sTv"></b></label>
+      <input id="sT" type="range" min="0" max="4.6" step="0.02" value="2">
+      <div class="kv"><span>Noise per channel</span><b id="sN"></b></div>
+      <div class="kv"><span>Line peak (20 mK) signal-to-noise</span><b id="sS"></b></div>
+      <div class="kv"><span>Verdict</span><b id="sV"></b></div>
+      <p class="small" style="margin:6px 0 0">Example values: system temperature 30 K, channels 40 kHz wide. Dashed line is the true signal.</p>
+    </div>
+    <div class="card">
+      <span class="tag t-elec">Electronics</span><h3 style="display:inline">Digitiser and spectrometer</h3>
+      <label class="ctl" for="gB">Bandwidth (MHz)</label>
+      <input id="gB" type="number" value="100" min="1" step="1">
+      <label class="ctl" for="gBits">ADC bits <b id="gBitsv"></b></label>
+      <input id="gBits" type="range" min="1" max="16" step="1" value="8">
+      <label class="ctl" for="gN">FFT channels</label>
+      <select id="gN"><option>256</option><option>1024</option><option selected>4096</option><option>16384</option></select>
+      <div style="margin-top:10px">
+        <div class="kv"><span>Minimum sample rate (2 × B)</span><b id="gFs"></b></div>
+        <div class="kv"><span>Quantisation range</span><b id="gDR"></b></div>
+        <div class="kv"><span>Channel width</span><b id="gCW"></b></div>
+        <div class="kv"><span>Velocity resolution at 1420 MHz</span><b id="gVR"></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CIRCUITS -->
+<section id="p-circuits" hidden>
+  <h2>Circuits: building the receiver</h2>
+  <p class="lead">Real hardware for each box in the signal chain. Try the filter, the noise budget and the trick that cancels gain drift.</p>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag t-elec">Electronics</span><h3 style="display:inline">Heterodyne receiver block diagram</h3>
+      <svg id="rxSvg" viewBox="0 0 360 184" role="img" aria-label="Block diagram: feed horn, filter, low-noise amplifier, mixer with local oscillator, IF filter, IF amplifier, ADC, FPGA or computer"></svg>
+    </div>
+    <div class="card">
+      <span class="tag t-elec">Electronics</span><h3 style="display:inline">Single-stage LNA (simplified)</h3>
+      <svg id="lnaSvg" viewBox="0 0 360 170" role="img" aria-label="Simplified schematic of a transistor low-noise amplifier stage with input matching, bias resistor, RF choke and source inductor"></svg>
+      <ul class="tight small">
+        <li><b>Input match (L):</b> chosen for the lowest noise, not for maximum power transfer.</li>
+        <li><b>Source inductor Ls:</b> keeps the stage stable and helps the match.</li>
+        <li><b>Choke and bias resistor:</b> let DC in but block the radio signal.</li>
+        <li><b>Series capacitors Cb:</b> pass the signal and block DC.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag t-elec">Electronics</span><h3 style="display:inline">Resonant band-pass filter</h3>
+      <p class="small" style="margin:6px 0 0">f₀ = 1 / (2π√(LC)). Used at intermediate frequencies. At 1.4 GHz the same job is done by cavities and microstrip lines.</p>
+      <label class="ctl" for="lcL">Inductance L <b id="lcLv"></b></label>
+      <input id="lcL" type="range" min="-9" max="-5" step="0.01" value="-7">
+      <label class="ctl" for="lcC">Capacitance C <b id="lcCv"></b></label>
+      <input id="lcC" type="range" min="-13" max="-9" step="0.01" value="-10.284">
+      <label class="ctl" for="lcQ">Quality factor Q <b id="lcQv"></b></label>
+      <input id="lcQ" type="range" min="5" max="200" step="1" value="40">
+      <div class="btns" id="lcPre"></div>
+      <svg id="lcSvg" viewBox="0 0 360 130" role="img" aria-label="Band-pass filter response around its centre frequency" style="margin-top:8px"></svg>
+      <div class="kv"><span>Centre frequency</span><b id="lcF"></b></div>
+      <div class="kv"><span>Bandwidth (−3 dB) = f₀ / Q</span><b id="lcBW"></b></div>
+    </div>
+    <div class="card">
+      <span class="tag t-elec">Electronics</span><h3 style="display:inline">Noise budget (Friis)</h3>
+      <p class="small" style="margin:6px 0 0">Chain: cable, LNA, mixer (7 dB loss), IF amplifier (3 dB noise figure, 20 dB gain). Compare the same cable before and after the LNA.</p>
+      <label class="ctl" for="frL">Cable loss <b id="frLv"></b></label>
+      <input id="frL" type="range" min="0" max="3" step="0.05" value="1">
+      <label class="ctl" for="frN">LNA noise figure <b id="frNv"></b></label>
+      <input id="frN" type="range" min="0.2" max="3" step="0.05" value="0.5">
+      <label class="ctl" for="frG">LNA gain <b id="frGv"></b></label>
+      <input id="frG" type="range" min="10" max="40" step="1" value="25">
+      <div style="margin-top:10px">
+        <div class="kv"><span>Cable before LNA</span><b id="frA"></b></div>
+        <div class="kv"><span>Cable after LNA</span><b id="frB"></b></div>
+      </div>
+      <p class="small" style="margin:8px 0 0" id="frS"></p>
+    </div>
+    <div class="card">
+      <span class="tag t-elec">Electronics</span><h3 style="display:inline">Dicke switch: cancelling gain drift</h3>
+      <p class="small" style="margin:6px 0 0">A fast switch alternates the receiver between the antenna and a reference load. Subtracting the two cancels slow drift in the amplifier gain. A 0.5 K source sits in the shaded part, on a 30 K system.</p>
+      <label class="ctl" for="dkD">Gain drift <b id="dkDv"></b></label>
+      <input id="dkD" type="range" min="0" max="3" step="0.1" value="1.5">
+      <svg id="dkSvg" viewBox="0 0 360 206" role="img" aria-label="Two traces of a faint source: the total-power receiver drifts with gain, the Dicke-switched receiver stays flat"></svg>
+      <p class="small" style="margin:6px 0 0">Vertical scale in kelvin. The switched receiver is a little noisier because it spends half the time on the load.</p>
+    </div>
+    <div class="card wide scroll">
+      <h3>Circuit blocks in the chain</h3>
+      <table>
+        <tr><th>Block</th><th>Typical circuit</th><th>Job</th></tr>
+        <tr><td>Feed to receiver</td><td>Waveguide or coax transition</td><td>Carries the signal from the horn to the electronics with little loss</td></tr>
+        <tr><td>Filter</td><td>Cavity or microstrip band-pass</td><td>Passes the observing band, rejects phone, Wi-Fi and TV signals</td></tr>
+        <tr><td>LNA</td><td>HEMT transistor stage, often cooled</td><td>First gain, sets the system noise</td></tr>
+        <tr><td>Mixer</td><td>Diode ring or Gilbert cell</td><td>Multiplies by the LO to shift RF down to IF</td></tr>
+        <tr><td>Local oscillator</td><td>PLL: VCO, phase detector, loop filter</td><td>Stable, tunable frequency locked to a reference clock</td></tr>
+        <tr><td>IF amplifier</td><td>MMIC or op-amp gain stage</td><td>Brings the signal up to the ADC input level</td></tr>
+        <tr><td>Detector</td><td>Schottky diode, square-law</td><td>Turns RF power into a DC voltage</td></tr>
+        <tr><td>Integrator</td><td>Op-amp with R and C</td><td>Averages the detector output over time</td></tr>
+        <tr><td>ADC</td><td>Sample-and-hold plus quantiser</td><td>Converts voltage to numbers</td></tr>
+        <tr><td>Reference clock</td><td>GPS-disciplined oscillator or maser</td><td>Keeps all timing and frequencies accurate</td></tr>
+        <tr><td>Power supply</td><td>Screened linear low-noise regulators</td><td>Stops switching noise leaking into the signal</td></tr>
+      </table>
+    </div>
+    <div class="card wide">
+      <span class="tag t-eng">Engineering</span><h3 style="display:inline">A starter 1420 MHz hydrogen receiver</h3>
+      <ol class="tight">
+        <li><b>Dish</b> of 1 to 3 m with a feed at the focus, or a horn antenna.</li>
+        <li><b>Band-pass filter</b> around 1420 MHz to reject mobile-phone and Wi-Fi signals.</li>
+        <li><b>LNA</b> mounted right at the feed, noise figure under 1 dB.</li>
+        <li><b>Second amplifier</b> before the coax run to the building.</li>
+        <li><b>Software-defined radio</b> (a USB receiver does the mixing and the ADC).</li>
+        <li><b>Computer</b> running an FFT and averaging, for example in Python or GNU Radio.</li>
+      </ol>
+      <p class="small" style="margin:8px 0 0">System temperatures for such setups are typically 100 K or more, which is enough to see the Milky Way's hydrogen. Use screened enclosures and linear supplies to keep your own electronics quiet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ALGORITHMS -->
+<section id="p-algorithms" hidden>
+  <h2>Algorithms: from raw numbers to results</h2>
+  <p class="lead">The digital chain turns billions of samples into something a scientist can read. Each step below is a small algorithm you can try.</p>
+  <div class="chain" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))">
+    <div class="card"><small class="mono t-elec">1 · Calibrate</small><br><b>Counts to kelvin</b></div>
+    <div class="card"><small class="mono t-elec">2 · Flag</small><br><b>Remove interference</b></div>
+    <div class="card"><small class="mono t-elec">3 · Channelise</small><br><b>FFT into a spectrum</b></div>
+    <div class="card"><small class="mono t-phys">4 · Integrate</small><br><b>Average the noise down</b></div>
+    <div class="card"><small class="mono t-phys">5 · Search</small><br><b>Fold, dedisperse</b></div>
+    <div class="card"><small class="mono t-phys">6 · Image</small><br><b>Correlate and CLEAN</b></div>
+  </div>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag t-elec">Algorithm</span><h3 style="display:inline">Interference flagging</h3>
+      <p class="small" style="margin:6px 0 0">Five channels hold interference of different strengths (25, 8, 60, 12 and 5 times the noise). Choose a method and a threshold, and see which are caught. Switch the method to see why robust statistics win.</p>
+      <div class="grid" style="margin-top:6px">
+        <div>
+          <label class="ctl" for="rfM">Method</label>
+          <select id="rfM"><option value="sigma">Mean ± k·σ (classic)</option><option value="mad">Median ± k·MAD (robust)</option></select>
+          <label class="ctl" for="rfK">Threshold k <b id="rfKv"></b></label>
+          <input id="rfK" type="range" min="2" max="8" step="0.1" value="4">
+          <div style="margin-top:10px">
+            <div class="kv"><span>Interference found</span><b id="rfFound"></b></div>
+            <div class="kv"><span>Good channels wrongly flagged</span><b id="rfFalse"></b></div>
+            <div class="kv"><span>Result</span><b id="rfV"></b></div>
+          </div>
+        </div>
+        <svg id="rfSvg" viewBox="0 0 360 170" role="img" aria-label="Spectrum with five interference spikes, a threshold line, and flagged channels marked"></svg>
+      </div>
+    </div>
+    <div class="card wide">
+      <span class="tag t-phys">Algorithm</span><h3 style="display:inline">Pulsar folding</h3>
+      <p class="small" style="margin:6px 0 0">200 s of data with a hidden pulsar. Each pulse is weaker than the noise. Fold at a trial period and watch the pulse appear. Not sure where to look? Let the search scan the periods.</p>
+      <div class="grid" style="margin-top:6px">
+        <div>
+          <label class="ctl" for="fP">Trial period <b id="fPv"></b></label>
+          <input id="fP" type="range" min="0.69" max="0.715" step="0.00001" value="0.695">
+          <div class="btns"><button type="button" id="fGo">Search periods</button></div>
+          <div style="margin-top:10px">
+            <div class="kv"><span>Pulses added together</span><b id="fN"></b></div>
+            <div class="kv"><span>Signal-to-noise of the profile</span><b id="fSN"></b></div>
+            <div class="kv"><span>Verdict</span><b id="fV"></b></div>
+          </div>
+        </div>
+        <svg id="fSvg" viewBox="0 0 360 150" role="img" aria-label="Folded pulse profile versus rotation phase"></svg>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag t-elec">Algorithm</span><h3 style="display:inline">Y-factor calibration</h3>
+      <p class="small" style="margin:6px 0 0">Measure the receiver output with a hot load, then a cold load. The power ratio Y gives the receiver noise.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div><label class="ctl" for="yfH">Hot load (K)</label><input id="yfH" type="number" value="295" min="1" step="1"></div>
+        <div><label class="ctl" for="yfC">Cold load (K)</label><input id="yfC" type="number" value="77" min="0" step="1"></div>
+      </div>
+      <label class="ctl" for="yfY">Measured Y <b id="yfYv"></b></label>
+      <input id="yfY" type="range" min="0.5" max="5.5" step="0.1" value="3">
+      <div style="margin-top:8px">
+        <div class="kv"><span>Y as a ratio</span><b id="yfYl"></b></div>
+        <div class="kv"><span>Receiver temperature</span><b id="yfR"></b></div>
+        <div class="kv"><span>Noise figure</span><b id="yfNF"></b></div>
+      </div>
+      <p class="small" style="margin:8px 0 0">T<sub>rx</sub> = (T<sub>hot</sub> − Y·T<sub>cold</sub>) / (Y − 1)</p>
+      <p class="small" style="margin:6px 0 0" id="yfMsg"></p>
+    </div>
+    <div class="card">
+      <span class="tag t-elec">Algorithm</span><h3 style="display:inline">Why the FFT wins</h3>
+      <label class="ctl" for="fcK">Channels <b id="fcKv"></b></label>
+      <input id="fcK" type="range" min="6" max="20" step="1" value="12">
+      <div style="margin-top:8px">
+        <div class="kv"><span>Direct transform, N²</span><b id="fcDFT"></b></div>
+        <div class="kv"><span>FFT, (N/2)·log₂N</span><b id="fcFFT"></b></div>
+        <div class="kv"><span>Speed-up</span><b id="fcX"></b></div>
+      </div>
+      <p class="small" style="margin:8px 0 0">Multiplications for one transform. A spectrometer does this thousands of times per second.</p>
+    </div>
+    <div class="card">
+      <span class="tag t-phys">Algorithm</span><h3 style="display:inline">Dedispersion delay</h3>
+      <p class="small" style="margin:6px 0 0">Free electrons between us and a pulsar slow low frequencies more than high ones. Δt = 4.149 ms × DM × (f<sub>lo</sub>⁻² − f<sub>hi</sub>⁻²), with f in GHz.</p>
+      <label class="ctl" for="dmDM">Dispersion measure <b id="dmDMv"></b></label>
+      <input id="dmDM" type="range" min="0" max="1000" step="1" value="100">
+      <label class="ctl" for="dmB">Band</label>
+      <select id="dmB"><option value="1.2,1.5">L-band, 1.2 to 1.5 GHz</option><option value="2,4">S-band, 2 to 4 GHz</option><option value="0.3,0.5">UHF, 0.3 to 0.5 GHz</option></select>
+      <div class="kv" style="margin-top:10px"><span>Top of band arrives earlier by</span><b id="dmT"></b></div>
+      <p class="small" style="margin:8px 0 0">The algorithm shifts each channel back by its delay and then adds them, which sharpens the pulse.</p>
+    </div>
+    <div class="card wide scroll">
+      <h3>Algorithm catalogue</h3>
+      <table>
+        <tr><th>Algorithm</th><th>Used for</th><th>Idea</th></tr>
+        <tr><td>FFT, polyphase filterbank</td><td>Spectra</td><td>Splits a time stream into channels; the filterbank shapes channels so they leak less</td></tr>
+        <tr><td>Averaging</td><td>Sensitivity</td><td>Adds many spectra, noise falls as 1/√N</td></tr>
+        <tr><td>Sigma clip, MAD flagging</td><td>Interference</td><td>Marks values far above the typical noise level</td></tr>
+        <tr><td>Y-factor, noise diode</td><td>Calibration</td><td>Compares known hot and cold sources to convert counts to kelvin</td></tr>
+        <tr><td>Folding, FFT period search</td><td>Pulsars</td><td>Wraps data at trial periods so weak pulses add up</td></tr>
+        <tr><td>Dedispersion</td><td>Pulsars, fast radio bursts</td><td>Shifts each channel by the plasma delay, then sums</td></tr>
+        <tr><td>FX correlator</td><td>Interferometers</td><td>FFT each antenna, then multiply every pair to get visibilities</td></tr>
+        <tr><td>Gridding, inverse FFT</td><td>Imaging</td><td>Puts visibilities on a grid; the inverse FFT gives a dirty image</td></tr>
+        <tr><td>CLEAN</td><td>Imaging</td><td>Repeatedly subtracts the brightest point's beam pattern to remove sidelobes</td></tr>
+        <tr><td>Coordinate transforms</td><td>Pointing</td><td>Converts sky coordinates to dish angles for the time and place</td></tr>
+        <tr><td>Machine learning classifiers</td><td>Candidates, interference</td><td>Neural networks sort real pulsar candidates and interference from noise</td></tr>
+      </table>
+    </div>
+    <div class="card wide">
+      <h3>Starter code (Python with NumPy)</h3>
+      <p class="small" style="margin:4px 0 0">Spectrometer: window, FFT, square, average.</p>
+<pre class="code"><code>import numpy as np
+
+def spectrum(samples, nchan=4096, nint=1000):
+    x = samples[:nchan * nint].reshape(nint, nchan)
+    X = np.fft.rfft(x * np.hanning(nchan), axis=1)   # nchan//2 + 1 channels
+    return (np.abs(X) ** 2).mean(axis=0)             # average power per channel</code></pre>
+      <p class="small" style="margin:12px 0 0">Interference flagging with the median and MAD.</p>
+<pre class="code"><code>def flag(spec, k=4):
+    med = np.median(spec)
+    mad = 1.4826 * np.median(np.abs(spec - med))
+    return spec &gt; med + k * mad          # True means flagged</code></pre>
+      <p class="small" style="margin:12px 0 0">Pulsar folding at a trial period.</p>
+<pre class="code"><code>def fold(t, x, period, nbins=64):
+    idx = ((t / period) % 1.0 * nbins).astype(int)
+    total = np.bincount(idx, weights=x, minlength=nbins)
+    count = np.bincount(idx, minlength=nbins)
+    return total / np.maximum(count, 1)</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- CONTROL -->
+<section id="p-control" hidden>
+  <h2>Control: pointing the dish</h2>
+  <p class="lead">A dish only works if it points at the right spot. Control systems steer it, follow the sky as the Earth turns, and hold it steady in the wind.</p>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag t-eng">Engineering</span><span class="tag t-elec">Electronics</span><h3 style="display:inline">The servo loop</h3>
+      <svg id="ctlSvg" viewBox="0 0 360 126" role="img" aria-label="Feedback loop: target angle, error summing point, PID controller, motor driver, motor and gearbox, dish, with an encoder feeding the angle back and wind acting on the dish"></svg>
+      <p class="small" style="margin:6px 0 0">The encoder reports the real angle. The controller compares it with the target and drives the motor to shrink the difference. Real telescopes nest three loops: current (fastest), speed, then position.</p>
+    </div>
+    <div class="card wide">
+      <span class="tag t-eng">Engineering</span><h3 style="display:inline">Tune the PID loop</h3>
+      <p class="small" style="margin:6px 0 0">The dish is told to move 10° at 1 s. P pushes toward the target, I removes a lasting offset, D damps overshoot. The I term only collects when the error is small, which stops it winding up during the big move. Generic dish model, same units as the target.</p>
+      <div class="grid" style="margin-top:6px">
+        <div>
+          <label class="ctl" for="pKp">P gain <b id="pKpv"></b></label>
+          <input id="pKp" type="range" min="1" max="40" step="0.5" value="14">
+          <label class="ctl" for="pKi">I gain <b id="pKiv"></b></label>
+          <input id="pKi" type="range" min="0" max="12" step="0.5" value="1">
+          <label class="ctl" for="pKd">D gain <b id="pKdv"></b></label>
+          <input id="pKd" type="range" min="0" max="12" step="0.5" value="5">
+          <label class="chk" for="pG"><input type="checkbox" id="pG" checked> Wind gust from 6 s to 7 s</label>
+          <div style="margin-top:10px">
+            <div class="kv"><span>Overshoot</span><b id="pOS"></b></div>
+            <div class="kv"><span>Settling time (2%)</span><b id="pST"></b></div>
+            <div class="kv"><span>Pointing limit (beam ÷ 10)</span><b id="pLim"></b></div>
+            <div class="kv"><span>Error just before the gust</span><b id="pErr"></b></div>
+            <div class="kv"><span>Worst error in the gust</span><b id="pGust"></b></div>
+          </div>
+        </div>
+        <svg id="pSvg" viewBox="0 0 360 200" role="img" aria-label="Dish angle against time for the chosen PID gains, with the target and the wind gust interval"></svg>
+      </div>
+      <p class="small" style="margin:8px 0 0">The pointing limit uses the dish and frequency chosen on the Antenna tab. A beam of 0.58° needs the dish held to about 0.06°.</p>
+    </div>
+    <div class="card">
+      <span class="tag t-phys">Physics</span><h3 style="display:inline">Following the sky</h3>
+      <p class="small" style="margin:6px 0 0">The Earth turns 15.04 arcseconds every second, so a fixed dish loses its source. The drift depends on the source declination.</p>
+      <label class="ctl" for="sdDec">Declination <b id="sdDecv"></b></label>
+      <input id="sdDec" type="range" min="-89" max="89" step="1" value="20">
+      <div style="margin-top:8px">
+        <div class="kv"><span>Beam width (Antenna tab)</span><b id="sdBeam"></b></div>
+        <div class="kv"><span>Sky drift rate</span><b id="sdRate"></b></div>
+        <div class="kv"><span>Source leaves the beam in</span><b id="sdT"></b></div>
+        <div class="kv"><span>Motor commands needed every</span><b id="sdU"></b></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag t-eng">Engineering</span><h3 style="display:inline">Choosing the drive</h3>
+      <ul class="tight">
+        <li><b>Small dishes:</b> stepper motors with microstepping drivers, limit switches for homing, and a microcontroller such as an Arduino or ESP32 counting steps.</li>
+        <li><b>Medium dishes:</b> geared DC or brushless motors, an encoder on the axis, and a PID loop on a microcontroller.</li>
+        <li><b>Large dishes:</b> servo drives with absolute encoders and a PLC or industrial computer, plus brakes and a wind-stow routine.</li>
+      </ul>
+    </div>
+    <div class="card wide">
+      <span class="tag t-eng">Algorithm</span><h3 style="display:inline">Sky to dish angles</h3>
+      <p class="small" style="margin:6px 0 0">Hour angle H = local sidereal time − right ascension. Angles in radians, latitude φ, declination δ. Azimuth is measured from north through east.</p>
+<pre class="code"><code>from math import sin, cos, asin, atan2
+
+def radec_to_azel(ra, dec, lst, lat):
+    H = lst - ra
+    el = asin(sin(dec) * sin(lat) + cos(dec) * cos(lat) * cos(H))
+    az = atan2(-cos(dec) * sin(H),
+               sin(dec) * cos(lat) - cos(dec) * sin(lat) * cos(H))
+    return az % (2 * 3.141592653589793), el</code></pre>
+    </div>
+    <div class="card wide">
+      <h3>Control software layers</h3>
+      <ul class="tight">
+        <li><b>Scheduler:</b> decides what to observe and when.</li>
+        <li><b>Coordinate engine:</b> converts sky positions to Az and El for the exact time, with corrections for refraction and a measured pointing model.</li>
+        <li><b>Tracking loop:</b> sends position and speed commands a few times per second.</li>
+        <li><b>Motor controllers:</b> run the fast PID loops and enforce current limits.</li>
+        <li><b>Safety:</b> limit switches, emergency stop, wind stow and a watchdog timer that parks the dish if the software stops responding.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ENGINEERING -->
+<section id="p-engineering" hidden>
+  <h2>Engineering a giant instrument</h2>
+  <p class="lead">Radio telescopes are huge, but their reflectors must still be precise to a fraction of the wavelength.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag t-eng">Engineering</span><h3 style="display:inline">Four problems to solve</h3>
+      <ul class="tight">
+        <li><b>Structure:</b> stay stiff under gravity, wind and temperature. Many dishes bend on purpose into a new perfect parabola (homologous design).</li>
+        <li><b>Pointing:</b> aim within about a tenth of the beam width. Alt-azimuth mounts and precise encoders do this.</li>
+        <li><b>Cooling:</b> cryogenic refrigerators hold the first amplifier near 15 K.</li>
+        <li><b>Quiet site:</b> phones, Wi-Fi and satellites cause radio interference (RFI), so sites are remote and protected.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Where is the feed?</h3>
+      <ul class="tight">
+        <li><b>Prime focus:</b> receiver sits in front of the dish. Simple, but the support legs block some signal.</li>
+        <li><b>Cassegrain:</b> a small secondary mirror sends the beam back to the dish centre. Easier access for heavy receivers.</li>
+        <li><b>Gregorian / offset:</b> clear aperture with no blockage. Cleaner beam, harder structure.</li>
+      </ul>
+    </div>
+    <div class="card wide">
+      <span class="tag t-phys">Physics</span><span class="tag t-eng">Engineering</span><h3 style="display:inline">Linking dishes into one huge telescope</h3>
+      <p class="small" style="margin:6px 0 0">An interferometer combines separated dishes. Resolution depends on the distance between them (the baseline), not the dish size: θ ≈ λ / B.</p>
+      <div class="grid" style="margin-top:6px">
+        <div>
+          <label class="ctl" for="iB">Baseline <b id="iBv"></b></label>
+          <input id="iB" type="range" min="0.5" max="7.2" step="0.01" value="4.5">
+          <label class="ctl" for="iF">Observing frequency</label>
+          <select id="iF"><option value="1.4">1.4 GHz</option><option value="5">5 GHz</option><option value="22">22 GHz</option><option value="230">230 GHz</option></select>
+          <div class="kv" style="margin-top:10px"><span>Finest detail</span><b id="iR"></b></div>
+        </div>
+        <div id="iLad"></div>
+      </div>
+    </div>
+    <div class="card wide scroll">
+      <h3>Real telescopes</h3>
+      <table>
+        <tr><th>Telescope</th><th>Size</th><th>What is special</th></tr>
+        <tr><td>Green Bank Telescope, USA</td><td>100 × 110 m</td><td>Offset dish with no blockage; about 2,000 panels adjusted by actuators</td></tr>
+        <tr><td>FAST, China</td><td>500 m aperture</td><td>Dish built into a natural valley; panels reshaped by cables</td></tr>
+        <tr><td>VLA, USA</td><td>27 dishes of 25 m</td><td>Y-shaped array of movable dishes, up to 36 km across</td></tr>
+        <tr><td>ALMA, Chile</td><td>66 dishes</td><td>High, dry site at 5,000 m for millimetre waves</td></tr>
+        <tr><td>Arecibo, Puerto Rico</td><td>305 m</td><td>Fixed bowl in a sinkhole; collapsed in December 2020</td></tr>
+        <tr><td>SKA, Australia and South Africa</td><td>Thousands of antennas</td><td>Under construction; huge data processing challenge</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- USES -->
+<section id="p-uses" hidden>
+  <h2>What radio telescopes are used for</h2>
+  <p class="lead">Radio waves pass through dust and gas, and carry information that visible light cannot.</p>
+  <div class="grid">
+    <div class="card"><h3>Galaxy rotation and dark matter</h3><p class="small" style="margin:0">Hydrogen 21 cm line Doppler shifts show how fast galaxies spin, which reveals unseen mass.</p></div>
+    <div class="card"><h3>Pulsars</h3><p class="small" style="margin:0">Spinning neutron stars pulse like clocks. Timing arrays of pulsars look for gravitational waves.</p></div>
+    <div class="card"><h3>Cosmic microwave background</h3><p class="small" style="margin:0">Faint afterglow of the early universe, measured at 2.7 K.</p></div>
+    <div class="card"><h3>Black hole imaging</h3><p class="small" style="margin:0">Dishes across the globe at 230 GHz act as one Earth-sized telescope (Event Horizon Telescope).</p></div>
+    <div class="card"><h3>Fast radio bursts</h3><p class="small" style="margin:0">Millisecond flashes from distant galaxies, still an active mystery.</p></div>
+    <div class="card"><h3>Molecules in space</h3><p class="small" style="margin:0">Spectral lines of CO, water, ammonia and complex organics map star-forming clouds.</p></div>
+    <div class="card"><h3>Spacecraft and planets</h3><p class="small" style="margin:0">Large dishes talk to distant probes (Deep Space Network) and bounce radar off asteroids.</p></div>
+    <div class="card"><h3>SETI and the Sun</h3><p class="small" style="margin:0">Searches for artificial signals, and monitoring of solar radio bursts that affect space weather.</p></div>
+    <div class="card wide">
+      <span class="tag t-phys">Physics</span><h3 style="display:inline">Doppler: from frequency shift to speed</h3>
+      <p class="small" style="margin:6px 0 0">Hydrogen emits at 1420.406 MHz at rest. Move the slider to the frequency you observe.</p>
+      <label class="ctl" for="dpF">Observed frequency <b id="dpFv"></b></label>
+      <input id="dpF" type="range" min="1418" max="1423" step="0.005" value="1420">
+      <div class="kv"><span>Speed along the line of sight</span><b id="dpV"></b></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section id="p-notes" hidden>
+  <h2>Notes</h2>
+  <p class="lead">Short written explanations for each topic, kept here so the other tabs stay visual.</p>
+  <div class="card">
+    <details open><summary>How a radio telescope works in one paragraph</summary><p>A dish gathers radio waves and focuses them on a feed horn. The horn passes the signal to a low-noise amplifier, then a mixer shifts it to a lower frequency. A digitiser samples it, and a computer splits it into frequency channels and averages over time. The averaged power in each channel, as the telescope points at different places, becomes a spectrum or an image.</p></details>
+    <details><summary>Why radio and not just visible light?</summary><p>Different physical processes shine at different wavelengths. Radio shows cold gas, magnetic fields, fast electrons and the earliest light of the universe. It also passes through dust that blocks visible light, and it works in daytime and through most weather.</p></details>
+    <details><summary>Why is the dish a parabola?</summary><p>A parabola has the property that every ray travelling parallel to its axis reflects to a single focus, and all those paths have equal length. That means the waves arrive at the feed in phase and add up instead of cancelling.</p></details>
+    <details><summary>Why does noise matter so much?</summary><p>A cosmic source delivers a tiny amount of power. Every real amplifier adds its own random noise, usually much larger than the signal. Engineers describe this noise as a temperature. The first amplifier matters most because the gain in front of later stages shrinks their noise contribution.</p></details>
+    <details><summary>Why average for so long?</summary><p>Noise is random and signals are steady. Averaging N independent measurements cuts the noise by √N. The radiometer equation, ΔT = Tsys / √(Bτ), says how bandwidth B and time τ combine. To halve the noise you need four times the observing time.</p></details>
+    <details><summary>Why are radio dishes so large?</summary><p>Two reasons. A larger area collects more power, helping to detect faint sources. And because radio wavelengths are long, a large diameter is needed for sharp resolution (θ ≈ 1.2 λ/D). Arrays of dishes get even sharper images by using distance between dishes as the effective diameter.</p></details>
+    <details><summary>Why does cable loss before the amplifier matter so much?</summary><p>A lossy cable at the input adds its own thermal noise and also weakens the signal, and nothing has amplified the signal yet to hide it. Put the same cable after a good LNA and the LNA's gain makes the cable's noise negligible. This is the Friis cascade rule: later stages count for less, early stages count for everything.</p></details>
+    <details><summary>What does a PID controller do?</summary><p>It looks at the pointing error, the difference between where the dish should point and where the encoder says it points. P pushes in proportion to the error, I adds up the error over time to remove a lasting offset such as a steady wind load, and D reacts to speed to damp overshoot. The three terms are added and sent to the motor driver many times per second.</p></details>
+    <details><summary>What is pulsar folding?</summary><p>A pulsar's pulses are far below the noise in any single rotation. If you know the period, you cut the data into one-period pieces and add them up. Noise averages down while the pulse adds up. If your trial period is slightly wrong, the pulses drift across the pieces and smear out, which is how a period search finds the true value.</p></details>
+    <details><summary>Why is the FFT so important?</summary><p>A direct Fourier transform of N samples needs about N² multiplications. The fast Fourier transform needs about (N/2)·log₂N. For 4096 channels that is roughly 700 times fewer operations, which is what makes real-time spectrometers possible.</p></details>
+    <details><summary>Glossary</summary><p><b>Jansky (Jy):</b> unit of flux density, 10⁻²⁶ W m⁻² Hz⁻¹. <b>Tsys:</b> system noise temperature. <b>HPBW:</b> half-power beam width. <b>LNA:</b> low-noise amplifier. <b>LO:</b> local oscillator. <b>IF:</b> intermediate frequency. <b>RFI:</b> radio-frequency interference. <b>FFT:</b> fast Fourier transform. <b>Baseline:</b> distance between two dishes in an array. <b>NF:</b> noise figure. <b>PID:</b> proportional-integral-derivative controller. <b>PLL:</b> phase-locked loop. <b>Dicke switch:</b> fast switch between antenna and reference load. <b>MAD:</b> median absolute deviation. <b>DM:</b> dispersion measure. <b>CLEAN:</b> deconvolution algorithm for radio images. <b>RA / Dec:</b> sky coordinates. <b>Az / El:</b> dish angles around and above the horizon.</p></details>
+  </div>
+</section>
+
+</div></main>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const C=299792458, KB=1.380649e-23, NS='http://www.w3.org/2000/svg';
+const f1=(n,d)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+function sig(n){ if(n>=100)return f1(n,0); if(n>=10)return f1(n,1); return f1(n,2); }
+function fmtTime(s){ return s<60? sig(s)+' s' : s<3600? sig(s/60)+' min' : sig(s/3600)+' h'; }
+function fmtFreq(g){ return g<0.001? sig(g*1e6)+' kHz' : g<1? sig(g*1000)+' MHz' : sig(g)+' GHz'; }
+function fmtLen(m){ return m>=1? sig(m)+' m' : m>=0.01? sig(m*100)+' cm' : sig(m*1000)+' mm'; }
+function fmtAngArcsec(a){ if(a>=60) return sig(a/60)+' arcmin'; if(a>=1) return sig(a)+' arcsec'; if(a>=1e-3) return sig(a*1e3)+' mas'; return sig(a*1e6)+' μas'; }
+function fmtJy(j){ return j>=1? sig(j)+' Jy' : j>=1e-3? sig(j*1e3)+' mJy' : sig(j*1e6)+' μJy'; }
+function el(tag,attrs,parent){ const e=document.createElementNS(NS,tag); for(const k in attrs)e.setAttribute(k,attrs[k]); if(parent)parent.appendChild(e); return e; }
+function svgText(parent,x,y,txt,anchor,extra){
+  const t=el('text',{x:x,y:y,'text-anchor':anchor||'start'},parent);
+  if(extra) for(const k in extra) t.style.setProperty(k,extra[k]);
+  t.textContent=txt; return t;
+}
+
+/* ---------- navigation ---------- */
+const IDS=['overview','physics','antenna','electronics','circuits','signal','algorithms','control','engineering','uses','notes'];
+function show(){
+  let id=location.hash.slice(1); if(!IDS.includes(id)) id='overview';
+  IDS.forEach(k=>{ $('p-'+k).hidden=(k!==id); });
+  document.querySelectorAll('#tabs a').forEach(a=>{
+    if(a.getAttribute('href')==='#'+id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+  });
+  const cur=document.querySelector('#tabs a[aria-current]'); if(cur&&cur.scrollIntoView) cur.scrollIntoView({inline:'center',block:'nearest'});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);
+
+/* ---------- overview chain ---------- */
+const STAGES=[
+ {n:'Sky source',d:'phys',go:'physics',t:'Radio waves arrive',x:'A galaxy, pulsar or cloud of hydrogen emits radio waves. By the time they reach Earth the power is extremely small: a bright source is only a few janskys, each 10⁻²⁶ W per square metre per hertz.'},
+ {n:'Dish',d:'eng',go:'antenna',t:'Collect and focus',x:'A parabolic reflector sends every ray to one focus, with all signals in phase. Larger diameter means more collected power and a narrower beam.'},
+ {n:'Feed horn',d:'elec',go:'circuits',t:'Guide into the receiver',x:'A horn at the focus gathers the focused waves and passes them into a waveguide, a metal pipe that carries them to the amplifier with little loss.'},
+ {n:'Low-noise amplifier',d:'elec',go:'circuits',t:'Boost without adding noise',x:'The first amplifier, often cooled to about 15 K. Its noise sets the sensitivity of the entire telescope, so it gets the best components.'},
+ {n:'Mixer + oscillator',d:'elec',go:'circuits',t:'Shift to a lower frequency',x:'Mixing the signal with a local oscillator gives the difference frequency (IF). The sky information is preserved but now easy to handle.'},
+ {n:'Digitiser (ADC)',d:'elec',go:'signal',t:'Turn voltage into numbers',x:'An analogue-to-digital converter samples the voltage at least twice per cycle of the highest frequency, millions to billions of times per second.'},
+ {n:'FFT backend',d:'elec',go:'algorithms',t:'Spectrum and averaging',x:'A fast Fourier transform splits the stream into frequency channels. Averaging many spectra pushes noise down until the faint signal appears.'},
+ {n:'Data and images',d:'phys',go:'uses',t:'Science result',x:'Spectra, time series and maps. The result is interpreted as gas motion, pulsar timing, structure of a galaxy, and more.'}
+];
+let sel=0;
+function drawChain(){
+  const c=$('chain'); c.innerHTML='';
+  STAGES.forEach((s,i)=>{
+    const b=document.createElement('button'); b.type='button'; b.className='stage d-'+s.d; b.setAttribute('aria-pressed',i===sel);
+    b.innerHTML='<small>STEP '+(i+1)+'</small><strong>'+s.n+'</strong>';
+    b.onclick=()=>{sel=i;drawChain();};
+    c.appendChild(b);
+  });
+  const s=STAGES[sel], tn={phys:'Physics',elec:'Electronics',eng:'Engineering'}[s.d];
+  $('stageBox').innerHTML='<span class="tag t-'+s.d+'">'+tn+'</span><h3 style="display:inline">'+s.t+'</h3><p style="margin:8px 0 10px">'+s.x+'</p><div class="btns" style="margin-top:0"><button type="button" id="goBtn">Open the '+s.go+' section</button></div>';
+  $('goBtn').onclick=()=>{location.hash=s.go;};
+}
+
+/* ---------- physics ---------- */
+(function(){
+  const svg=$('win'), X=lf=>12+(lf-6)*24, Y=t=>120-t*90;
+  const pts=[[6,0],[6.99,0],[7,0.9],[7.5,1],[10.2,1],[10.35,0.75],[10.5,1],[10.7,0.9],[10.78,0.15],[10.9,0.9],[11.2,0.9],[11.27,0.3],[11.4,0.7],[11.7,0.5],[12.1,0.3],[12.4,0.1],[12.6,0.35],[12.9,0.1],[13.2,0.3],[13.5,0.05],[14.2,0],[14.55,0],[14.6,0.95],[14.9,0.95],[14.95,0],[20,0]];
+  const d=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+  el('path',{d:d+' L'+X(20)+' '+Y(0)+' L'+X(6)+' '+Y(0)+' Z',fill:'var(--phys)','fill-opacity':'.22',stroke:'none'},svg);
+  el('path',{d:d,fill:'none',stroke:'var(--phys)','stroke-width':'1.6'},svg);
+  el('line',{x1:12,x2:348,y1:120,y2:120,stroke:'var(--muted)','stroke-width':'1'},svg);
+  [[6,'1 MHz'],[9,'1 GHz'],[12,'1 THz'],[15,'1 PHz'],[18,'1 EHz']].forEach(t=>{
+    el('line',{x1:X(t[0]),x2:X(t[0]),y1:120,y2:124,stroke:'var(--muted)'},svg); svgText(svg,X(t[0]),135,t[1],'middle');
+  });
+  [[9.2,'Radio'],[13,'Infrared'],[14.75,'Vis'],[16,'UV'],[18,'X-ray'],[19.6,'γ']].forEach(b=>svgText(svg,X(b[0]),155,b[1],'middle',{'font-weight':'600'}));
+  svgText(svg,X(9.2),22,'Radio window','middle',{fill:'var(--phys)','font-weight':'600'});
+  svgText(svg,X(14.75),22,'Visible window','middle',{fill:'var(--phys)','font-weight':'600'});
+})();
+const PRE=[['FM radio',100e6],['Hydrogen line',1420.405751e6],['Wi-Fi',2.4e9],['CO line',115.27e9],['Black-hole imaging',230e9]];
+function cv(){
+  const f=parseFloat($('cvF').value)*parseFloat($('cvU').value);
+  $('cvL').textContent=f>0? fmtLen(C/f):'—';
+}
+PRE.forEach(p=>{
+  const b=document.createElement('button'); b.type='button'; b.textContent=p[0];
+  b.onclick=()=>{ if(p[1]>=1e9){$('cvU').value='1e9';$('cvF').value=p[1]/1e9;} else {$('cvU').value='1e6';$('cvF').value=p[1]/1e6;} cv(); };
+  $('cvPre').appendChild(b);
+});
+$('cvF').oninput=cv; $('cvU').onchange=cv;
+
+/* ---------- antenna ---------- */
+const S={D:25,fGHz:1.4204,eta:0.6};
+(function(){
+  const svg=$('dishSvg'), vx=180, vy=170, f=75, par=dx=>vy-dx*dx/(4*f);
+  let d=''; for(let dx=-140;dx<=140;dx+=5) d+=(dx===-140?'M':'L')+(vx+dx)+' '+par(dx).toFixed(1)+' ';
+  el('path',{d:d,fill:'none',stroke:'var(--eng)','stroke-width':'4','stroke-linecap':'round'},svg);
+  [-120,-80,-40,40,80,120].forEach(dx=>{
+    el('line',{x1:vx+dx,x2:vx+dx,y1:30,y2:par(dx),stroke:'var(--phys)','stroke-opacity':'.55','stroke-width':'1.3'},svg);
+    el('line',{x1:vx+dx,y1:par(dx),x2:vx,y2:vy-f,stroke:'var(--phys)','stroke-width':'1.5'},svg);
+  });
+  el('rect',{x:vx-6,y:vy-f-7,width:12,height:10,fill:'var(--elec)',rx:2},svg);
+  svgText(svg,vx+12,vy-f-4,'feed at focus');
+  svgText(svg,8,16,'incoming plane wave');
+  svgText(svg,vx,186,'parabolic reflector','middle');
+})();
+const FP=[['1.42 GHz (hydrogen)',1.4204],['5 GHz',5],['22 GHz',22],['100 GHz',100]];
+FP.forEach(p=>{ const b=document.createElement('button'); b.type='button'; b.textContent=p[0]; b.onclick=()=>{$('dF').value=Math.log10(p[1]);updAntenna();}; $('fPre').appendChild(b); });
+function updAntenna(){
+  const D=+$('dD').value, f=Math.pow(10,+$('dF').value); S.D=D; S.fGHz=f;
+  const lam=C/(f*1e9), hp=1.2*lam/D, hpArc=hp*180/Math.PI*3600, hpMin=hpArc/60; S.hpArc=hpArc;
+  const Ae=S.eta*Math.PI*D*D/4, G=S.eta*Math.pow(Math.PI*D/lam,2), tol=lam/16*1000;
+  $('dDv').textContent=D+' m'; $('dFv').textContent=fmtFreq(f);
+  $('aL').textContent=fmtLen(lam); $('aB').textContent=fmtAngArcsec(hpArc);
+  $('aA').textContent=Ae>=1000? f1(Ae,0)+' m²' : sig(Ae)+' m²';
+  $('aG').textContent=sig(10*Math.log10(G))+' dBi';
+  $('aT').textContent=(tol>=1? sig(tol):f1(tol,2))+' mm';
+  const svg=$('beamSvg'); svg.innerHTML='';
+  const X=a=>20+(a+90)/180*320, Y=v=>110-v*80;
+  el('rect',{x:X(-15.5),y:Y(1)-14,width:X(15.5)-X(-15.5),height:110-Y(1)+14,fill:'var(--muted)','fill-opacity':'.16'},svg);
+  svgText(svg,X(0),18,'Moon (31′)','middle');
+  el('line',{x1:20,x2:340,y1:110,y2:110,stroke:'var(--muted)'},svg);
+  [-90,-45,0,45,90].forEach(a=>{ el('line',{x1:X(a),x2:X(a),y1:110,y2:114,stroke:'var(--muted)'},svg); svgText(svg,X(a),126,a+'′','middle'); });
+  el('line',{x1:20,x2:340,y1:Y(.5),y2:Y(.5),stroke:'var(--muted)','stroke-dasharray':'3 3','stroke-opacity':'.7'},svg);
+  svgText(svg,342,Y(.5)-3,'half power','end');
+  let p=''; for(let a=-90;a<=90;a+=0.25){ const v=Math.exp(-4*Math.LN2*Math.pow(a/hpMin,2)); p+=(a===-90?'M':'L')+X(a).toFixed(1)+' '+Y(v).toFixed(1)+' '; }
+  el('path',{d:p,fill:'none',stroke:'var(--phys)','stroke-width':'2'},svg);
+  svgText(svg,20,146,'Angle from pointing direction (arcmin), Gaussian beam');
+  updElec(); updControl();
+}
+$('dD').oninput=updAntenna; $('dF').oninput=updAntenna;
+
+/* ---------- electronics ---------- */
+function updElec(){
+  const ta=+$('eTa').value, tl=+$('eTl').value, g=+$('eG').value, later=1000/Math.pow(10,g/10), ts=ta+tl+later;
+  $('eTav').textContent=ta+' K'; $('eTlv').textContent=tl+' K'; $('eGv').textContent=g+' dB';
+  const row=(name,v,col)=>'<div class="small" style="display:flex;justify-content:space-between"><span>'+name+'</span><span class="mono">'+sig(v)+' K</span></div><div class="bar" style="background:'+col+';width:'+Math.max(1,v/ts*100)+'%"></div>';
+  $('eBars').innerHTML=row('Sky and spillover',ta,'var(--phys)')+row('LNA',tl,'var(--elec)')+row('Later stages ÷ LNA gain',later,'var(--eng)');
+  $('eTs').textContent=sig(ts)+' K';
+  const Bx=+$('eB').value, tx=+$('eT').value, B=Math.pow(10,Bx)*1e6, t=Math.pow(10,tx);
+  $('eBv').textContent=(B>=1e9? sig(B/1e9)+' GHz' : sig(B/1e6)+' MHz'); $('eTv').textContent=fmtTime(t);
+  const dT=ts/Math.sqrt(B*t), Ae=S.eta*Math.PI*S.D*S.D/4, dS=2*KB*dT/Ae/1e-26;
+  $('eD').textContent=S.D+' m dish at '+fmtFreq(S.fGHz);
+  $('eDT').textContent=dT<1? sig(dT*1000)+' mK' : sig(dT)+' K';
+  $('eDS').textContent=fmtJy(dS);
+}
+['eTa','eTl','eG','eB','eT'].forEach(i=>$(i).oninput=updElec);
+$('cryo').onclick=()=>{$('eTl').value=15;updElec();};
+$('warm').onclick=()=>{$('eTl').value=60;updElec();};
+function updMix(){
+  const rf=parseFloat($('mRF').value), lo=parseFloat($('mLO').value);
+  if(isNaN(rf)||isNaN(lo)){ $('mIF').textContent='—'; $('mIM').textContent='—'; return; }
+  $('mIF').textContent=f1(Math.abs(rf-lo),1)+' MHz'; $('mIM').textContent=f1(2*lo-rf,1)+' MHz';
+}
+$('mRF').oninput=updMix; $('mLO').oninput=updMix;
+
+/* ---------- signal ---------- */
+function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+const NCH=256, R=rng(7), Z=[]; for(let i=0;i<NCH;i++){ const u=R()||1e-9,v=R(); Z.push(Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)); }
+const AMP=20, WID=8;
+const truth=i=>AMP*Math.exp(-0.5*Math.pow((i-NCH/2)/WID,2));
+function updSpec(){
+  const t=Math.pow(10,+$('sT').value), sg=30/Math.sqrt(40e3*t)*1000;
+  $('sTv').textContent=fmtTime(t); $('sN').textContent=sig(sg)+' mK';
+  const snr=AMP/sg; $('sS').textContent=sig(snr);
+  const vd=$('sV'); vd.className='pill '+(snr>=5?'ok':snr>=3?'':'no'); vd.textContent=snr>=5?'Clear detection':snr>=3?'Marginal':'Buried in noise';
+  const vals=Z.map((z,i)=>truth(i)+sg*z); let m=0; vals.forEach(v=>{m=Math.max(m,Math.abs(v));}); m=Math.max(m,AMP)*1.15;
+  const svg=$('spec'); svg.innerHTML='';
+  const X=i=>28+i/(NCH-1)*320, Y=v=>80-v/m*60;
+  el('line',{x1:28,x2:348,y1:Y(0),y2:Y(0),stroke:'var(--muted)','stroke-opacity':'.6'},svg);
+  svgText(svg,24,Y(m)+4,'+'+sig(m),'end'); svgText(svg,24,Y(-m)+4,'−'+sig(m),'end'); svgText(svg,24,Y(0)+4,'0','end'); svgText(svg,28,13,'mK');
+  let p=''; vals.forEach((v,i)=>{ p+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)+' '; });
+  el('path',{d:p,fill:'none',stroke:'var(--phys)','stroke-width':'1.2'},svg);
+  let q=''; for(let i=0;i<NCH;i++) q+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(truth(i)).toFixed(1)+' ';
+  el('path',{d:q,fill:'none',stroke:'var(--elec)','stroke-width':'1.6','stroke-dasharray':'4 3'},svg);
+  svgText(svg,188,166,'Frequency channel →','middle');
+}
+$('sT').oninput=updSpec;
+function updDig(){
+  const B=Math.max(1,parseFloat($('gB').value)||1), bits=+$('gBits').value, N=+$('gN').value;
+  $('gBitsv').textContent=bits+' bits';
+  $('gFs').textContent=sig(2*B)+' MS/s';
+  $('gDR').textContent=sig(6.02*bits+1.76)+' dB';
+  const cw=B*1000/N; $('gCW').textContent=cw>=1000? sig(cw/1000)+' MHz' : sig(cw)+' kHz';
+  $('gVR').textContent=sig(C/1000*(cw*1e3)/1420.405751e6)+' km/s';
+}
+['gB','gBits'].forEach(i=>$(i).oninput=updDig); $('gN').onchange=updDig;
+
+/* ---------- engineering: interferometer ---------- */
+const REFS=[['Moon disc',1860],['Jupiter disc',45],['Hubble Space Telescope',0.05],['M87 black hole shadow',4.2e-5]];
+function updInt(){
+  const e=+$('iB').value, Bm=Math.pow(10,e), f=+$('iF').value, lam=C/(f*1e9);
+  const th=lam/Bm*206265;
+  $('iBv').textContent=Bm>=1000? sig(Bm/1000)+' km' : sig(Bm)+' m';
+  $('iR').textContent=fmtAngArcsec(th);
+  $('iLad').innerHTML='<div class="small" style="margin-bottom:4px">Can it resolve…</div>'+REFS.map(r=>{
+    const ok=th<=r[1]; return '<div class="kv"><span>'+r[0]+'</span><span class="pill '+(ok?'ok':'no')+'">'+(ok?'resolves':'blurred')+'</span></div>';
+  }).join('');
+}
+$('iB').oninput=updInt; $('iF').onchange=updInt;
+
+/* ---------- uses: doppler ---------- */
+function updDop(){
+  const f=+$('dpF').value, f0=1420.405751, v=C/1000*(f0-f)/f0;
+  $('dpFv').textContent=f1(f,3)+' MHz';
+  $('dpV').textContent=Math.abs(v)<0.05? 'at rest' : sig(Math.abs(v))+' km/s '+(v>0?'receding':'approaching');
+}
+$('dpF').oninput=updDop;
+
+/* ---------- shared svg helpers ---------- */
+function box(svg,x,y,w,h,label,col,sub){
+  el('rect',{x:x,y:y,width:w,height:h,rx:4,fill:'var(--surface2)',stroke:col,'stroke-width':1.6},svg);
+  svgText(svg,x+w/2,y+h/2+(sub?-1:3.5),label,'middle',{fill:'var(--fg)','font-weight':'600'});
+  if(sub) svgText(svg,x+w/2,y+h/2+10,sub,'middle',{'font-size':'8.5px'});
+}
+function arrow(svg,x1,y1,x2,y2){
+  el('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:'var(--muted)','stroke-width':1.4},svg);
+  const a=Math.atan2(y2-y1,x2-x1), s=5;
+  el('path',{d:'M'+x2+' '+y2+' L'+(x2-s*Math.cos(a-0.5))+' '+(y2-s*Math.sin(a-0.5))+' L'+(x2-s*Math.cos(a+0.5))+' '+(y2-s*Math.sin(a+0.5))+' Z',fill:'var(--muted)'},svg);
+}
+function wire(svg,x1,y1,x2,y2){ el('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:'var(--fg)','stroke-width':1.5},svg); }
+function gnd(svg,x,y){ wire(svg,x,y,x,y+3); wire(svg,x-8,y+3,x+8,y+3); wire(svg,x-5,y+7,x+5,y+7); wire(svg,x-2,y+11,x+2,y+11); }
+function capac(svg,x,y){ wire(svg,x-3,y-8,x-3,y+8); wire(svg,x+3,y-8,x+3,y+8); }
+function dot(svg,x,y){ el('circle',{cx:x,cy:y,r:2.5,fill:'var(--fg)'},svg); }
+function median(a){ const s=a.slice().sort((p,q)=>p-q), m=s.length>>1; return s.length%2? s[m] : (s[m-1]+s[m])/2; }
+function pill(ok,txt){ return '<span class="pill '+(ok?'ok':'no')+'">'+txt+'</span>'; }
+function fmtDeg(v){ return (v>=1? f1(v,1) : v>=0.01? f1(v,3) : f1(v,4))+'°'; }
+
+/* ---------- circuits ---------- */
+function drawCircuits(){
+  const s=$('rxSvg'), A='var(--elec)', E='var(--eng)';
+  box(s,8,70,70,34,'Feed horn',E,'collects');
+  box(s,98,70,70,34,'Filter',A,'band-pass');
+  box(s,188,70,70,34,'LNA',A,'cooled');
+  box(s,278,70,70,34,'Mixer',A,'RF to IF');
+  box(s,278,8,70,30,'LO (PLL)',A);
+  box(s,278,140,70,34,'IF filter',A,'narrow band');
+  box(s,188,140,70,34,'IF amp',A,'gain');
+  box(s,98,140,70,34,'ADC',A,'to numbers');
+  box(s,8,140,70,34,'FPGA / PC',E,'FFT, average');
+  arrow(s,78,87,98,87); arrow(s,168,87,188,87); arrow(s,258,87,278,87);
+  arrow(s,313,38,313,70); arrow(s,313,104,313,140);
+  arrow(s,278,157,258,157); arrow(s,188,157,168,157); arrow(s,98,157,78,157);
+  svgText(s,8,60,'Radio frequency, about 1.4 GHz');
+  svgText(s,8,132,'Intermediate frequency and digital');
+
+  const g=$('lnaSvg'), A2='var(--elec)';
+  wire(g,198,80,198,116); wire(g,205,80,205,116);
+  wire(g,205,86,222,86); wire(g,222,86,222,66);
+  wire(g,205,110,222,110); wire(g,222,110,222,126);
+  wire(g,198,98,116,98);
+  wire(g,222,66,222,54); wire(g,222,30,222,20);
+  el('rect',{x:215,y:30,width:14,height:24,fill:'none',stroke:A2,'stroke-width':1.6},g);
+  svgText(g,234,45,'RF choke'); svgText(g,222,13,'+Vdd','middle');
+  wire(g,222,66,255,66); wire(g,265,66,300,66); capac(g,262,66); wire(g,255,66,259,66);
+  svgText(g,304,69,'RF out'); svgText(g,262,52,'Cb','middle');
+  el('rect',{x:215,y:126,width:14,height:20,fill:'none',stroke:A2,'stroke-width':1.6},g);
+  svgText(g,234,140,'Ls'); wire(g,222,146,222,150); gnd(g,222,150);
+  svgText(g,4,101,'RF in'); wire(g,36,98,53,98); capac(g,56,98); wire(g,59,98,80,98);
+  svgText(g,56,84,'Cb','middle');
+  el('rect',{x:80,y:92,width:36,height:12,fill:'none',stroke:A2,'stroke-width':1.6},g);
+  svgText(g,98,86,'L match','middle');
+  wire(g,150,98,150,66); wire(g,150,44,150,34);
+  el('rect',{x:144,y:44,width:12,height:22,fill:'none',stroke:A2,'stroke-width':1.6},g);
+  svgText(g,150,27,'Vg bias','middle'); svgText(g,162,58,'Rb');
+  dot(g,150,98); dot(g,222,66);
+  svgText(g,236,100,'HEMT');
+}
+const PREL=[['10.7 MHz IF',10.7e6,1e-6],['70 MHz IF',70e6,1e-7],['1420 MHz',1420e6,5e-9]];
+PREL.forEach(p=>{
+  const b=document.createElement('button'); b.type='button'; b.textContent=p[0];
+  b.onclick=()=>{ const C2=1/(Math.pow(2*Math.PI*p[1],2)*p[2]); $('lcL').value=Math.log10(p[2]); $('lcC').value=Math.log10(C2); updLC(); };
+  $('lcPre').appendChild(b);
+});
+function updLC(){
+  const L=Math.pow(10,+$('lcL').value), Cc=Math.pow(10,+$('lcC').value), Q=+$('lcQ').value;
+  const f0=1/(2*Math.PI*Math.sqrt(L*Cc));
+  $('lcLv').textContent= L>=1e-6? sig(L*1e6)+' μH' : sig(L*1e9)+' nH';
+  $('lcCv').textContent= Cc>=1e-9? sig(Cc*1e9)+' nF' : sig(Cc*1e12)+' pF';
+  $('lcQv').textContent=Q;
+  $('lcF').textContent=fmtFreq(f0/1e9); $('lcBW').textContent=fmtFreq(f0/Q/1e9);
+  const svg=$('lcSvg'); svg.innerHTML='';
+  const X=r=>20+(r-0.5)*320, Y=h=>105-h*85;
+  el('line',{x1:20,x2:340,y1:105,y2:105,stroke:'var(--muted)'},svg);
+  el('line',{x1:20,x2:340,y1:Y(0.7071),y2:Y(0.7071),stroke:'var(--muted)','stroke-dasharray':'3 3','stroke-opacity':'.7'},svg);
+  svgText(svg,340,Y(0.7071)-3,'−3 dB','end');
+  let p=''; for(let k=0;k<=320;k+=2){ const r=0.5+k/320, h=1/Math.sqrt(1+Q*Q*Math.pow(r-1/r,2)); p+=(k?'L':'M')+X(r).toFixed(1)+' '+Y(h).toFixed(1)+' '; }
+  el('path',{d:p,fill:'none',stroke:'var(--elec)','stroke-width':2},svg);
+  [0.5,1,1.5].forEach(r=>{ el('line',{x1:X(r),x2:X(r),y1:105,y2:109,stroke:'var(--muted)'},svg); svgText(svg,X(r),122,fmtFreq(r*f0/1e9),'middle'); });
+}
+['lcL','lcC','lcQ'].forEach(i=>$(i).oninput=updLC);
+
+function cascade(st){ let F=1,G=1; st.forEach(s=>{ F+=(Math.pow(10,s.nf/10)-1)/G; G*=Math.pow(10,s.g/10); }); return {F:F,Te:290*(F-1)}; }
+function updFriis(){
+  const loss=+$('frL').value, nf=+$('frN').value, g=+$('frG').value;
+  $('frLv').textContent=f1(loss,2)+' dB'; $('frNv').textContent=f1(nf,2)+' dB'; $('frGv').textContent=g+' dB';
+  const mix={g:-7,nf:7}, ifa={g:20,nf:3}, lna={g:g,nf:nf}, cab={g:-loss,nf:loss};
+  const a=cascade([cab,lna,mix,ifa]), b=cascade([lna,cab,mix,ifa]);
+  $('frA').textContent=sig(a.Te)+' K ('+f1(10*Math.log10(a.F),2)+' dB)';
+  $('frB').textContent=sig(b.Te)+' K ('+f1(10*Math.log10(b.F),2)+' dB)';
+  $('frS').textContent= loss<0.05? 'No cable loss, so both orders are the same.' : 'Moving the cable after the LNA saves '+sig(a.Te-b.Te)+' K of receiver noise.';
+}
+['frL','frN','frG'].forEach(i=>$(i).oninput=updFriis);
+
+function updDicke(){
+  const d=+$('dkD').value/100, N=NCH;
+  $('dkDv').textContent=f1(d*100,1)+' %';
+  const svg=$('dkSvg'); svg.innerHTML='';
+  const X=i=>30+i/(N-1)*320;
+  [[57,'Total-power receiver',0],[152,'Dicke-switched receiver',1]].forEach(row=>{
+    const cy=row[0], Y=v=>cy-v/1.5*34;
+    el('rect',{x:X(102),y:cy-40,width:X(154)-X(102),height:80,fill:'var(--phys)','fill-opacity':'.14'},svg);
+    el('line',{x1:30,x2:350,y1:cy,y2:cy,stroke:'var(--muted)','stroke-opacity':'.6'},svg);
+    svgText(svg,30,cy-43,row[1],'start',{'font-weight':'600',fill:'var(--fg)'});
+    svgText(svg,X(128),cy-43,'0.5 K source','middle');
+    svgText(svg,26,Y(1)+3,'+1','end'); svgText(svg,26,Y(-1)+3,'−1','end'); svgText(svg,26,cy+3,'0','end');
+    let p='';
+    for(let i=0;i<N;i++){
+      const g=1+d*(0.7*Math.sin(2*Math.PI*1.3*i/N+0.5)+0.3*Math.sin(2*Math.PI*3.1*i/N));
+      const src=(i>=102&&i<=154)?0.5:0;
+      const v=row[2]===0? (30+src)*g-30+0.08*Z[i] : src*g+0.11*Z[(i+97)%N];
+      p+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)+' ';
+    }
+    el('path',{d:p,fill:'none',stroke:row[2]?'var(--phys)':'var(--elec)','stroke-width':1.2},svg);
+  });
+}
+$('dkD').oninput=updDicke;
+
+/* ---------- control ---------- */
+function drawCtl(){
+  const s=$('ctlSvg'), A='var(--elec)', E='var(--eng)';
+  box(s,4,40,56,40,'Target',E,'Az / El');
+  el('circle',{cx:84,cy:60,r:8,fill:'var(--surface2)',stroke:'var(--muted)','stroke-width':1.4},s);
+  svgText(s,70,52,'+','end',{'font-weight':'600'}); svgText(s,80,81,'−','end',{'font-weight':'600'});
+  box(s,104,40,48,40,'PID',A,'P + I + D');
+  box(s,164,40,52,40,'Driver',A,'amplifier');
+  box(s,228,40,60,40,'Motor',A,'gearbox');
+  box(s,300,40,56,40,'Dish',E,'inertia');
+  arrow(s,60,60,76,60); arrow(s,92,60,104,60); arrow(s,152,60,164,60); arrow(s,216,60,228,60); arrow(s,288,60,300,60);
+  arrow(s,328,22,328,40); svgText(s,328,14,'wind','middle');
+  wire(s,328,80,328,108); wire(s,328,108,84,108); arrow(s,84,108,84,68);
+  svgText(s,206,103,'Encoder: measured angle','middle');
+  svgText(s,94,38,'error','middle');
+}
+function simPID(kp,ki,kd,gust){
+  const dt=0.005, n=2000, b=1.2;
+  let th=0,w=0,I=0,ymax=0,lastBad=0,eP=0,cP=0,gE=0;
+  const y=new Array(n+1);
+  for(let k=0;k<=n;k++){
+    const t=k*dt, tgt=t>=1?10:0, e=tgt-th;
+    if(Math.abs(e)<2) I=Math.max(-100,Math.min(100,I+ki*e*dt));
+    const u=Math.max(-100,Math.min(100,kp*e+I-kd*w));
+    const d=(gust&&t>=6&&t<7)?-25:0;
+    y[k]=th;
+    if(t>=1&&t<6){ if(th>ymax)ymax=th; if(Math.abs(th-10)>0.2)lastBad=t; }
+    if(t>=5.5&&t<6){ eP+=Math.abs(th-10); cP++; }
+    if(t>=6&&t<9){ const a=Math.abs(th-10); if(a>gE)gE=a; }
+    w+=(-b*w+u+d)*dt; th+=w*dt;
+  }
+  return {y:y,dt:dt,os:Math.max(0,(ymax-10)/10*100),settle:lastBad>=5.99?null:Math.max(0,lastBad-1),pre:eP/cP,gust:gE};
+}
+function updPID(){
+  const kp=+$('pKp').value, ki=+$('pKi').value, kd=+$('pKd').value, gust=$('pG').checked;
+  $('pKpv').textContent=f1(kp,1); $('pKiv').textContent=f1(ki,1); $('pKdv').textContent=f1(kd,1);
+  const r=simPID(kp,ki,kd,gust), lim=S.hpArc/3600/10;
+  let lo=0,hi=12; r.y.forEach(v=>{ if(v>hi)hi=v; if(v<lo)lo=v; });
+  hi=Math.min(hi,60)+1; lo=Math.max(lo,-30)-1;
+  const svg=$('pSvg'); svg.innerHTML='';
+  const X=t=>34+t/10*316, Y=v=>Math.max(14,Math.min(168,160-(v-lo)/(hi-lo)*140));
+  if(gust) el('rect',{x:X(6),y:14,width:X(7)-X(6),height:154,fill:'var(--bad)','fill-opacity':'.12'},svg);
+  [0,2,4,6,8,10].forEach(t=>{ el('line',{x1:X(t),x2:X(t),y1:168,y2:172,stroke:'var(--muted)'},svg); svgText(svg,X(t),183,t+'','middle'); });
+  el('line',{x1:34,x2:350,y1:168,y2:168,stroke:'var(--muted)','stroke-opacity':'.6'},svg);
+  el('line',{x1:34,x2:350,y1:Y(0),y2:Y(0),stroke:'var(--muted)','stroke-opacity':'.4'},svg);
+  svgText(svg,30,Y(0)+3,'0°','end'); svgText(svg,30,Y(10)+3,'10°','end');
+  svgText(svg,192,196,'time (s)','middle');
+  el('path',{d:'M'+X(0)+' '+Y(0)+' L'+X(1)+' '+Y(0)+' L'+X(1)+' '+Y(10)+' L'+X(10)+' '+Y(10),fill:'none',stroke:'var(--muted)','stroke-width':1.3,'stroke-dasharray':'4 3'},svg);
+  let p=''; for(let k=0;k<r.y.length;k+=4){ p+=(k?'L':'M')+X(k*r.dt).toFixed(1)+' '+Y(r.y[k]).toFixed(1)+' '; }
+  el('path',{d:p,fill:'none',stroke:'var(--eng)','stroke-width':2},svg);
+  if(gust) svgText(svg,(X(6)+X(7))/2,24,'gust','middle');
+  $('pOS').textContent=f1(r.os,1)+' %';
+  $('pST').innerHTML= r.settle===null? pill(false,'not settled') : f1(r.settle,1)+' s';
+  $('pLim').textContent=fmtDeg(lim);
+  $('pErr').innerHTML=pill(r.pre<=lim,fmtDeg(r.pre));
+  $('pGust').innerHTML= gust? pill(r.gust<=lim,fmtDeg(r.gust)) : 'gust off';
+}
+['pKp','pKi','pKd'].forEach(i=>$(i).oninput=updPID); $('pG').onchange=updPID;
+function updSid(){
+  const dec=+$('sdDec').value, hp=S.hpArc, rate=15.041*Math.cos(dec*Math.PI/180);
+  $('sdDecv').textContent=dec+'°';
+  $('sdBeam').textContent=fmtAngArcsec(hp);
+  $('sdRate').textContent=sig(rate)+' arcsec/s';
+  $('sdT').textContent= rate<0.05? 'stays in beam' : fmtTime(hp/rate);
+  $('sdU').textContent= rate<0.05? 'not needed' : fmtTime(hp/10/rate);
+}
+$('sdDec').oninput=updSid;
+function updControl(){ updPID(); updSid(); }
+
+/* ---------- algorithms ---------- */
+const RFI={40:25,90:8,145:60,200:12,225:5};
+const rfiV=Z.map((z,i)=>z+(RFI[i]||0));
+function updRFI(){
+  const k=+$('rfK').value, m=$('rfM').value;
+  $('rfKv').textContent=f1(k,1)+'σ';
+  let c,sd;
+  if(m==='mad'){ c=median(rfiV); sd=1.4826*median(rfiV.map(v=>Math.abs(v-c))); }
+  else { c=rfiV.reduce((a,b)=>a+b,0)/NCH; sd=Math.sqrt(rfiV.reduce((a,b)=>a+(b-c)*(b-c),0)/NCH); }
+  const thr=c+k*sd;
+  const svg=$('rfSvg'); svg.innerHTML='';
+  const X=i=>28+i/(NCH-1)*320, Y=v=>135-(Math.max(-4,Math.min(30,v))+4)/34*110;
+  el('line',{x1:28,x2:348,y1:Y(0),y2:Y(0),stroke:'var(--muted)','stroke-opacity':'.5'},svg);
+  svgText(svg,24,Y(0)+3,'0','end'); svgText(svg,24,Y(30)+3,'30+','end'); svgText(svg,28,13,'power (noise units)');
+  let p=''; rfiV.forEach((v,i)=>{ p+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)+' '; });
+  el('path',{d:p,fill:'none',stroke:'var(--phys)','stroke-width':1.1},svg);
+  if(thr<=30){ el('line',{x1:28,x2:348,y1:Y(thr),y2:Y(thr),stroke:'var(--elec)','stroke-width':1.5,'stroke-dasharray':'5 3'},svg); svgText(svg,348,Y(thr)-4,'threshold','end'); }
+  else svgText(svg,348,24,'threshold is off the scale','end');
+  let found=0,fp=0;
+  rfiV.forEach((v,i)=>{ if(v>thr){ el('circle',{cx:X(i),cy:Y(v),r:3,fill:'var(--bad)'},svg); if(i in RFI)found++; else fp++; } });
+  svgText(svg,188,160,'Frequency channel →','middle');
+  $('rfFound').textContent=found+' of 5'; $('rfFalse').textContent=fp;
+  const ok=(found===5&&fp===0);
+  $('rfV').innerHTML=pill(ok, ok? 'All removed, no good data lost' : found<5? 'Missed '+(5-found)+' interference' : fp+' good channels lost');
+}
+$('rfK').oninput=updRFI; $('rfM').onchange=updRFI;
+
+const FN=20000, FDT=0.01, P0=0.70312, fT=new Float64Array(FN), fX=new Float64Array(FN);
+(function(){
+  const r=rng(11);
+  for(let i=0;i<FN;i+=2){ const u=r()||1e-9, v=r(), m=Math.sqrt(-2*Math.log(u)); fX[i]=m*Math.cos(2*Math.PI*v); if(i+1<FN) fX[i+1]=m*Math.sin(2*Math.PI*v); }
+  for(let i=0;i<FN;i++){ fT[i]=i*FDT; const q=fT[i]/P0, d=(q-Math.floor(q))-0.5; fX[i]+=0.5*Math.exp(-0.5*Math.pow(d/0.02,2)); }
+})();
+function foldProfile(P){
+  const nb=64, s=new Float64Array(nb), c=new Float64Array(nb), inv=1/P;
+  for(let i=0;i<FN;i++){ const q=fT[i]*inv, b=((q-Math.floor(q))*nb)|0; s[b]+=fX[i]; c[b]++; }
+  for(let b=0;b<nb;b++) s[b]= c[b]? s[b]/c[b] : 0;
+  return s;
+}
+function profVar(p){ let m=0; for(let i=0;i<p.length;i++)m+=p[i]; m/=p.length; let q=0; for(let i=0;i<p.length;i++)q+=(p[i]-m)*(p[i]-m); return q/p.length; }
+function updFold(){
+  const P=+$('fP').value, prof=foldProfile(P);
+  $('fPv').textContent=f1(P,5)+' s'; $('fN').textContent=Math.round(FN*FDT/P);
+  const arr=Array.from(prof), c=median(arr), sd=1.4826*median(arr.map(v=>Math.abs(v-c))), mx=Math.max.apply(null,arr);
+  const snr=(mx-c)/sd;
+  $('fSN').textContent=f1(snr,1);
+  $('fV').innerHTML=pill(snr>=8, snr>=8? 'Pulsar found' : snr>=5? 'Hint of a pulse' : 'Smeared out');
+  const svg=$('fSvg'); svg.innerHTML='';
+  const Y=v=>110-(v+0.2)/0.8*90;
+  el('line',{x1:20,x2:340,y1:Y(0),y2:Y(0),stroke:'var(--muted)','stroke-opacity':'.6'},svg);
+  svgText(svg,16,Y(0.4)+3,'0.4','end'); svgText(svg,16,Y(0)+3,'0','end');
+  for(let b=0;b<64;b++){ const v=prof[b], y0=Y(0), y1=Y(v); el('rect',{x:20+b*5,y:Math.min(y0,y1),width:4,height:Math.max(0.5,Math.abs(y1-y0)),fill:'var(--phys)'},svg); }
+  svgText(svg,20,128,'phase 0'); svgText(svg,340,128,'1','end'); svgText(svg,180,144,'Rotation phase at the trial period','middle');
+  svgText(svg,20,12,'Folded profile (average per phase bin)');
+}
+$('fP').oninput=updFold;
+$('fGo').onclick=()=>{
+  let best=0.69, bv=-1;
+  for(let P=0.69;P<=0.715;P+=0.00002){ const v=profVar(foldProfile(P)); if(v>bv){bv=v;best=P;} }
+  const c0=best;
+  for(let P=c0-0.00004;P<=c0+0.00004;P+=0.00001){ const v=profVar(foldProfile(P)); if(v>bv){bv=v;best=P;} }
+  $('fP').value=best.toFixed(5); updFold();
+};
+
+function updYf(){
+  const th=parseFloat($('yfH').value), tc=parseFloat($('yfC').value), yd=+$('yfY').value, y=Math.pow(10,yd/10);
+  $('yfYv').textContent=f1(yd,1)+' dB'; $('yfYl').textContent=f1(y,2);
+  if(isNaN(th)||isNaN(tc)||th<=tc||tc<0||y>=th/tc){
+    $('yfR').textContent='—'; $('yfNF').textContent='—';
+    $('yfMsg').textContent= (th>tc&&tc>=0)? 'Not physical: Y cannot exceed Thot ÷ Tcold = '+f1(th/tc,2)+' ('+f1(10*Math.log10(th/tc),1)+' dB).' : 'Hot load must be warmer than the cold load.';
+    return;
+  }
+  const tr=(th-y*tc)/(y-1);
+  $('yfR').textContent=sig(tr)+' K'; $('yfNF').textContent=f1(10*Math.log10(1+tr/290),2)+' dB';
+  $('yfMsg').textContent='A larger Y means a quieter receiver.';
+}
+['yfH','yfC','yfY'].forEach(i=>$(i).oninput=updYf);
+
+function big(n){ if(n>=1e9)return f1(n/1e9,1)+' billion'; if(n>=1e6)return f1(n/1e6,1)+' million'; if(n>=1e3)return f1(n/1e3,1)+' thousand'; return f1(n,0); }
+function updFFTc(){
+  const k=+$('fcK').value, N=Math.pow(2,k), d=N*N, f=N/2*k;
+  $('fcKv').textContent=N.toLocaleString('en-US');
+  $('fcDFT').textContent=big(d); $('fcFFT').textContent=big(f); $('fcX').textContent=f1(d/f,0)+'×';
+}
+$('fcK').oninput=updFFTc;
+function updDM(){
+  const dm=+$('dmDM').value, b=$('dmB').value.split(',').map(Number), dt=4.149*dm*(1/(b[0]*b[0])-1/(b[1]*b[1]));
+  $('dmDMv').textContent=dm+' pc/cm³';
+  $('dmT').textContent= dt>=1000? f1(dt/1000,2)+' s' : f1(dt,1)+' ms';
+}
+$('dmDM').oninput=updDM; $('dmB').onchange=updDM;
+
+/* ---------- init ---------- */
+drawChain(); drawCircuits(); drawCtl(); cv(); updAntenna(); updMix(); updSpec(); updDig(); updInt(); updDop();
+updLC(); updFriis(); updDicke(); updRFI(); updFold(); updYf(); updFFTc(); updDM(); show();
+})();
+</script>
+
+</body></html>
