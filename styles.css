@@ -19,6 +19,7 @@
     --text-body: #334155;        /* Rich Slate for paragraph text */
     --text-muted: #64748B;       /* Muted Slate for secondary text */
 
+    --brand-orange: #C2410C;    /* ElectroTalk logo and wordmark accent */
     --accent-gold: #1D4ED8;      /* Primary highlight color (Cobalt Tech Blue) */
     --accent-gold-hover: #0284C7;/* Electric Cyan-Blue on hover / gradient */
     --accent-blue: #2563EB;      /* Facebook / secondary blue */
@@ -158,8 +159,11 @@ main {
     letter-spacing: -0.01em;
 }
 
+.brand-accent {
+    color: var(--brand-orange);
+}
+
 .brand i {
-    color: var(--accent-gold);
     transition: transform 0.25s ease;
 }
 
@@ -722,6 +726,7 @@ main {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
+    min-height: 200px;
     background: #F1F5F9;
     border: 1px solid var(--border-color);
     border-radius: 12px;
@@ -729,6 +734,7 @@ main {
 }
 
 .video-stage iframe {
+    display: none;
     width: 100%;
     height: 100%;
     border: 0;
@@ -1000,7 +1006,7 @@ main {
     flex-shrink: 0;
 }
 
-.email-box {
+.contact-box {
     margin-top: 18px;
     padding: 14px 16px;
     border-radius: 12px;
@@ -1013,12 +1019,12 @@ main {
     gap: 10px;
 }
 
-.email-box span {
+.contact-box span {
     font-size: 0.9rem;
     color: var(--text-muted);
 }
 
-.email-box a {
+.contact-box a {
     color: var(--accent-gold);
     font-weight: 600;
 }
@@ -1037,6 +1043,44 @@ main {
     border: 1px solid var(--border-color);
     font-size: 0.85rem;
     color: var(--text-body);
+}
+
+.portfolio-actions {
+    margin-top: 18px;
+}
+
+.portfolio-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.portfolio-card h3 i {
+    margin-right: 6px;
+    color: var(--accent-gold);
+}
+
+.portfolio-card .btn {
+    margin-top: auto;
+}
+
+.project-preview {
+    width: 100%;
+}
+
+.project-preview summary {
+    color: var(--accent-gold);
+    cursor: pointer;
+}
+
+.project-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
 }
 
 /* === 13. FOOTER === */

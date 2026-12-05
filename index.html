@@ -29,7 +29,7 @@
     <header class="navbar">
         <div class="container navbar-inner">
             <a href="#home" data-page-link="home" class="brand">
-                <i class="fa-solid fa-microchip"></i>
+                <i class="fa-solid fa-microchip brand-accent" aria-hidden="true"></i>
                 <span>ElectroTalk</span>
             </a>
 
@@ -131,7 +131,7 @@
                 <!-- 1A. Compact Top Welcome Hero -->
                 <div class="hero">
                     <span class="hero-badge">Engineering &bull; Physics &bull; Electronics</span>
-                    <h1>Welcome to <span class="text-gradient">ElectroTalk</span></h1>
+                    <h1>Welcome to <span class="brand-accent">ElectroTalk</span></h1>
                     <p>
                         A personal learning space for sharing electronics projects, physics ideas,
                         AI simulation dashboards, and practical knowledge for students and curious minds.
@@ -166,7 +166,7 @@
                             </div>
                             <div class="channel-card-footer">
                                 <span class="click-hint">
-                                    <i class="fa-solid fa-circle-play"></i> Click to watch videos on site
+                                    <i class="fa-solid fa-circle-play"></i> View YouTube content
                                 </span>
                                 <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
                                     Open YouTube <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -224,42 +224,21 @@
                                     <iframe id="youtube-iframe" title="ElectroTalk YouTube Player" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
                                     <div id="video-placeholder" class="video-placeholder">
                                         <i class="fa-brands fa-youtube"></i>
-                                        <h4>YouTube Videos Coming Soon</h4>
-                                        <p>
-                                            Videos uploaded to <strong>@HeyElectroTalk</strong> will play right here on the site.
-                                            (In <code>index.html</code>, paste your YouTube link into <code>data-youtube-id</code>.)
-                                        </p>
-                                        <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
-                                            Visit @HeyElectroTalk on YouTube
+                                        <h4>ElectroTalk on YouTube</h4>
+                                        <p>Visit the channel for electronics tutorials and physics demonstrations.</p>
+                                        <a href="https://www.youtube.com/@HeyElectroTalk/videos" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+                                            Browse the channel’s videos
                                         </a>
                                     </div>
                                 </div>
 
-                                <!-- Video List (Click any item to watch on site)
-                                     HOW TO ADD A YOUTUBE VIDEO:
-                                     1. Copy one <button class="video-item" ...> block below.
-                                     2. Paste your YouTube video URL (or 11-letter video ID) inside data-youtube-id="".
-                                     3. Update the title and short description! -->
+                                <!-- Add video buttons above the lab link using the example in README.md. -->
                                 <div class="video-list">
-                                    <button type="button" class="video-item active" data-youtube-id="COMING_SOON">
-                                        <i class="fa-solid fa-play-circle"></i>
-                                        <div>
-                                            <strong>First ElectroTalk Video (Coming Soon)</strong>
-                                            <span>Paste your YouTube URL in index.html when uploaded</span>
-                                        </div>
-                                    </button>
-
-                                    <button type="button" class="video-item" data-youtube-id="COMING_SOON">
-                                        <i class="fa-solid fa-play-circle"></i>
-                                        <div>
-                                            <strong>Upcoming Tutorial / Lab Demo</strong>
-                                            <span>Electronics &amp; physics explained visually</span>
-                                        </div>
-                                    </button>
-
-                                    <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="margin-top: 4px;">
-                                        <i class="fa-brands fa-youtube"></i> View All Videos on YouTube
-                                    </a>
+                                    <article class="card portfolio-card">
+                                        <h3>Try the Shift Register Lab</h3>
+                                        <p>Send eight bits one at a time, then latch them to update the parallel outputs together.</p>
+                                        <a href="dashboards/SN74HC595%20Shift%20Register%20Lab.html" class="btn btn-outline btn-sm">Open the lab</a>
+                                    </article>
                                 </div>
                             </div>
                         </div>
@@ -458,7 +437,7 @@
                         <div class="eyebrow">Knowledge &amp; Hobby Corner</div>
                         <h2>Books, Projects &amp; Learning Notes</h2>
                         <p class="section-subtitle">
-                            Books I learn from, hobby electronics builds, and useful references for anyone
+                            Books, browser-based projects, and useful references for anyone
                             exploring engineering, physics, and electronics.
                         </p>
                     </div>
@@ -473,37 +452,28 @@
                     <article class="card dashboard-card">
                         <div>
                             <span class="tag tag-book">Books</span>
-                            <h3>Recommended Books</h3>
-                            <p>
-                                Add your favorite textbooks and beginner-friendly guides for electronics,
-                                circuit design, and physics here.
-                            </p>
+                            <h3>Digital Circuits</h3>
+                            <p>An online textbook from All About Circuits covering binary numbers, logic gates, and registers.</p>
                         </div>
-                        <span style="font-size: 0.85rem; color: var(--accent-gold);">Edit inside index.html &rarr; #page-resources</span>
+                        <a href="https://www.allaboutcircuits.com/textbook/digital/" class="btn btn-outline btn-sm">Read the digital circuits textbook</a>
                     </article>
 
                     <article class="card dashboard-card">
                         <div>
                             <span class="tag tag-electronics">Hobby Projects</span>
-                            <h3>Workbench Builds</h3>
-                            <p>
-                                Share small breadboard experiments, DIY circuits, PCB ideas, and practical builds
-                                you test in your spare time.
-                            </p>
+                            <h3>SN74HC595 Shift Register Lab</h3>
+                            <p>Experiment with the chip’s data input, shift clock, and latch clock in your browser.</p>
                         </div>
-                        <span style="font-size: 0.85rem; color: var(--accent-gold);">Edit inside index.html &rarr; #page-resources</span>
+                        <a href="dashboards/SN74HC595%20Shift%20Register%20Lab.html" class="btn btn-outline btn-sm">Open the Shift Register Lab</a>
                     </article>
 
                     <article class="card dashboard-card">
                         <div>
                             <span class="tag tag-physics">Study Notes</span>
-                            <h3>Physics &amp; Engineering Notes</h3>
-                            <p>
-                                Quick formulas, intuition notes, and links to helpful simulations for students
-                                and self-learners.
-                            </p>
+                            <h3>From Radio Signal to Image</h3>
+                            <p>A radio telescope measures radio waves from the sky. The explorer shows how those measurements become an image.</p>
                         </div>
-                        <span style="font-size: 0.85rem; color: var(--accent-gold);">Edit inside index.html &rarr; #page-resources</span>
+                        <a href="dashboards/Radio%20Telescope%20Explorer.html" class="btn btn-outline btn-sm">Open Radio Telescope Explorer</a>
                     </article>
                 </div>
             </div>
@@ -547,10 +517,15 @@
                             to make engineering and physics feel approachable rather than intimidating.
                         </p>
 
-                        <!-- REPLACE WITH YOUR EMAIL ADDRESS BELOW -->
-                        <div class="email-box">
-                            <span><i class="fa-solid fa-envelope" style="color: var(--accent-gold); margin-right: 8px;"></i>Contact Email</span>
-                            <a href="mailto:your-email@example.com">your-email@example.com</a>
+                        <div class="portfolio-actions">
+                            <a href="#portfolio" data-page-link="portfolio" class="btn btn-gold btn-sm">
+                                Explore my portfolio <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+
+                        <div class="contact-box">
+                            <span>Get in touch</span>
+                            <a href="https://web.facebook.com/profile.php?id=61583480042767" target="_blank" rel="noopener noreferrer">ElectroTalk on Facebook</a>
                         </div>
                     </div>
 
@@ -558,7 +533,7 @@
                     <div class="card">
                         <div class="about-card-head">
                             <div class="avatar-badge">
-                                <i class="fa-solid fa-microchip"></i>
+                                <i class="fa-solid fa-microchip brand-accent" aria-hidden="true"></i>
                             </div>
                             <div>
                                 <div class="eyebrow">About This Website</div>
@@ -586,6 +561,74 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5: NAVEEN'S PORTFOLIO (#portfolio) -->
+        <section class="page" id="page-portfolio" aria-labelledby="portfolio-title">
+            <div class="container">
+                <a href="#about" data-page-link="about" class="btn btn-outline btn-sm">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to About
+                </a>
+
+                <div class="hero">
+                    <h1 id="portfolio-title">Hi, I’m <span class="text-gradient">Naveen Sampath</span></h1>
+                    <p>I build for the web, explore entrepreneurial ideas, and share what I learn about electronics and physics through ElectroTalk.</p>
+                    <div class="hero-buttons">
+                        <a href="#dashboards" data-page-link="dashboards" class="btn btn-gold">Explore my simulations</a>
+                        <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                            <i class="fa-brands fa-youtube" aria-hidden="true"></i> Watch ElectroTalk on YouTube
+                        </a>
+                    </div>
+                </div>
+
+                <section class="section-block" aria-labelledby="portfolio-interests">
+                    <div class="section-header">
+                        <h2 id="portfolio-interests">What I do</h2>
+                    </div>
+                    <div class="grid-2">
+                        <article class="card portfolio-card">
+                            <h3><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Thinking and experimenting</h3>
+                            <p>I ask how things work and use circuit builds and simulations to test my understanding.</p>
+                        </article>
+                        <article class="card portfolio-card">
+                            <h3><i class="fa-solid fa-seedling" aria-hidden="true"></i> Entrepreneurship</h3>
+                            <p>I’m interested in how a problem worth solving can become a product people find useful.</p>
+                        </article>
+                        <article class="card portfolio-card">
+                            <h3><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</h3>
+                            <p>ElectroTalk is my channel for electronics, physics, and practical demonstrations.</p>
+                        </article>
+                        <article class="card portfolio-card">
+                            <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Web development</h3>
+                            <p>I use HTML, CSS, and JavaScript to build ElectroTalk and make interactive learning tools available in the browser.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="section-block" aria-labelledby="portfolio-projects">
+                    <div class="section-header">
+                        <h2 id="portfolio-projects">Featured projects</h2>
+                    </div>
+                    <div class="grid-2">
+                        <article class="card portfolio-card">
+                            <h3>Radio Telescope Explorer</h3>
+                            <p>Follow a radio signal from the sky through the stages that turn it into an image.</p>
+                            <a href="dashboards/Radio%20Telescope%20Explorer.html" class="btn btn-outline btn-sm">Open Radio Telescope Explorer</a>
+                        </article>
+                        <article class="card portfolio-card">
+                            <h3>SN74HC595 Shift Register Lab</h3>
+                            <p>This browser-based lab shows the chip’s internal registers and all 16 pins. Set the serial input (SER), pulse the shift clock (SRCLK), and watch the new bit enter the shift register.</p>
+                            <p><strong>Try this.</strong> Shift a few bits, then pulse the latch clock (RCLK). The outputs update together because the chip holds them in a separate storage register.</p>
+                            <details class="project-preview">
+                                <summary>Preview the lab diagram</summary>
+                                <img src="dashboards/shift-register-preview.svg" width="1000" height="610" loading="lazy"
+                                    alt="Shift register and storage register holding the same eight bits after a latch pulse">
+                            </details>
+                            <a href="dashboards/SN74HC595%20Shift%20Register%20Lab.html" class="btn btn-outline btn-sm">Open the Shift Register Lab</a>
+                        </article>
+                    </div>
+                </section>
             </div>
         </section>
 
@@ -623,7 +666,7 @@
     <footer class="site-footer">
         <div class="container footer-inner">
             <div class="brand" style="font-size: 1.15rem;">
-                <i class="fa-solid fa-microchip"></i>
+                <i class="fa-solid fa-microchip brand-accent" aria-hidden="true"></i>
                 <span>ElectroTalk</span>
             </div>
 
@@ -637,10 +680,6 @@
                 </a>
                 <a href="https://web.facebook.com/profile.php?id=61583480042767" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                     <i class="fa-brands fa-facebook"></i>
-                </a>
-                <!-- REPLACE WITH YOUR EMAIL ADDRESS -->
-                <a href="mailto:your-email@example.com" aria-label="Email">
-                    <i class="fa-solid fa-envelope"></i>
                 </a>
             </div>
         </div>

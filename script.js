@@ -58,7 +58,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     window.addEventListener('hashchange', syncPageFromHash);
-    syncPageFromHash();
 
     // ------------------------------------------------------------------------
     // 2. THREE-LINE MENU DRAWER (Slide-out Page Browser)
@@ -91,6 +90,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') closeDrawer();
     });
+
+    syncPageFromHash();
 
     // ------------------------------------------------------------------------
     // 3. YOUTUBE & FACEBOOK CHANNEL CONTENT SWITCHER
@@ -198,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5. DASHBOARD CATEGORY FILTER (Physics / Electronics / Engineering)
     // ------------------------------------------------------------------------
     const filterButtons = document.querySelectorAll('.filter-btn');
-    const dashboardCards = document.querySelectorAll('.dashboard-card');
+    const dashboardCards = document.querySelectorAll('#page-dashboards .dashboard-card');
 
     filterButtons.forEach((btn) => {
         btn.addEventListener('click', () => {

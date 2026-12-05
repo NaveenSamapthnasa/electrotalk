@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 610">
+<title>Shift Register Lab after latching the sample byte</title>
+<style>:root{--bg:#fafaf7;--fg:#1f1f1c;--mut:#6b6a63;--card:#fff;--bd:#d8d6cc;--hi:#1d9e75;--lo:#9a988f;--z:#ba7517;--acc:#378add;--tint:#d6e8fa;--chip:#f3f1ea;}text{font-family:system-ui,sans-serif}</style>
+<rect width="1000" height="610" fill="var(--bg)"/>
+<rect x="130" y="30" width="800" height="470" rx="10" fill="var(--chip)" stroke="var(--fg)" stroke-width="2"/>
+<path d="M510 30 a20 20 0 0 0 40 0" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="530" y="22" font-size="14" fill="var(--mut)" text-anchor="middle">SN74HC595</text>
+<text x="8" y="52" font-size="12" fill="var(--fg)" font-weight="600" text-decoration="overline">SRCLR</text>
+<g data-a="clr">
+<title>Click to toggle</title>
+<rect x="8" y="58" width="52" height="24" rx="12" fill="var(--hi)"/>
+<circle cx="48" cy="70" r="9" fill="#fff"/>
+<text x="22" y="74" font-size="11" fill="#fff" text-anchor="middle">1</text>
+</g>
+<line x1="60" y1="70" x2="130" y2="70" stroke="var(--hi)" stroke-width="2.5" />
+<text x="96" y="64" font-size="11" fill="var(--mut)" text-anchor="middle">10</text>
+<text x="8" y="98" font-size="12" fill="var(--fg)" font-weight="600">SRCLK</text>
+<g data-a="clk">
+<title>Click to pulse a rising edge</title>
+<circle cx="34" cy="120" r="15" fill="var(--card)" stroke="var(--acc)" stroke-width="2.5"/>
+<text x="34" y="125" text-anchor="middle" font-size="14" fill="var(--acc)">▲</text>
+</g>
+<line x1="49" y1="120" x2="130" y2="120" stroke="var(--lo)" stroke-width="2.5" />
+<text x="100" y="114" font-size="11" fill="var(--mut)" text-anchor="middle">11</text>
+<text x="8" y="160" font-size="12" fill="var(--fg)" font-weight="600">SER</text>
+<g data-a="ser">
+<title>Click to toggle</title>
+<rect x="8" y="166" width="52" height="24" rx="12" fill="var(--lo)"/>
+<circle cx="20" cy="178" r="9" fill="#fff"/>
+<text x="44" y="182" font-size="11" fill="#fff" text-anchor="middle">0</text>
+</g>
+<line x1="60" y1="178" x2="130" y2="178" stroke="var(--lo)" stroke-width="2.5" />
+<text x="96" y="172" font-size="11" fill="var(--mut)" text-anchor="middle">14</text>
+<text x="8" y="228" font-size="12" fill="var(--fg)" font-weight="600">RCLK</text>
+<g data-a="lat">
+<title>Click to pulse a rising edge</title>
+<circle cx="34" cy="250" r="15" fill="var(--card)" stroke="var(--acc)" stroke-width="2.5"/>
+<text x="34" y="255" text-anchor="middle" font-size="14" fill="var(--acc)">▲</text>
+</g>
+<line x1="49" y1="250" x2="130" y2="250" stroke="var(--lo)" stroke-width="2.5" />
+<text x="100" y="244" font-size="11" fill="var(--mut)" text-anchor="middle">12</text>
+<text x="8" y="348" font-size="12" fill="var(--fg)" font-weight="600" text-decoration="overline">OE</text>
+<g data-a="oe">
+<title>Click to toggle</title>
+<rect x="8" y="354" width="52" height="24" rx="12" fill="var(--lo)"/>
+<circle cx="20" cy="366" r="9" fill="#fff"/>
+<text x="44" y="370" font-size="11" fill="#fff" text-anchor="middle">0</text>
+</g>
+<line x1="60" y1="366" x2="130" y2="366" stroke="var(--lo)" stroke-width="2.5" />
+<text x="96" y="360" font-size="11" fill="var(--mut)" text-anchor="middle">13</text>
+<line x1="130" y1="70" x2="872" y2="70" stroke="var(--hi)" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="130" y1="120" x2="872" y2="120" stroke="var(--lo)" stroke-width="2" />
+<line x1="130" y1="178" x2="200" y2="178" stroke="var(--lo)" stroke-width="2.5" />
+<line x1="130" y1="250" x2="872" y2="250" stroke="var(--lo)" stroke-width="2" />
+<line x1="130" y1="366" x2="872" y2="366" stroke="var(--lo)" stroke-width="2" />
+<text x="440" y="114" font-size="11" fill="var(--mut)">SRCLK (shift clock)</text>
+<text x="440" y="244" font-size="11" fill="var(--mut)">RCLK (storage clock)</text>
+<text x="440" y="64" font-size="11" fill="var(--mut)">SRCLR (clears shift register only)</text>
+<text x="440" y="360" font-size="11" fill="var(--mut)">OE (low = outputs enabled)</text>
+<line x1="212" y1="120" x2="212" y2="150" stroke="var(--lo)" stroke-width="1.5" />
+<line x1="244" y1="70" x2="244" y2="150" stroke="var(--hi)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="200" y="150" width="56" height="56" rx="6" fill="var(--card)" stroke="var(--lo)" stroke-width="3"/>
+<text x="205" y="166" font-size="9" fill="var(--mut)">D</text>
+<text x="247" y="166" font-size="9" fill="var(--mut)">R</text>
+<path d="M200 190 l7 4 l-7 4" fill="none" stroke="var(--mut)"/>
+<text x="228" y="184" font-size="10" fill="var(--mut)" text-anchor="middle">SR A</text>
+<text x="228" y="201" font-size="17" fill="var(--lo)" font-weight="700" text-anchor="middle">0</text>
+<line x1="256" y1="178" x2="288" y2="178" stroke="var(--lo)" stroke-width="2.5" />
+<line x1="228" y1="206" x2="228" y2="300" stroke="var(--lo)" stroke-width="2.5" />
+<circle cx="228" cy="206" r="0"/>
+<line x1="244" y1="250" x2="244" y2="300" stroke="var(--lo)" stroke-width="1.5" />
+<rect x="200" y="300" width="56" height="56" rx="6" fill="var(--card)" stroke="var(--lo)" stroke-width="3"/>
+<text x="205" y="316" font-size="9" fill="var(--mut)">D</text>
+<path d="M200 340 l7 4 l-7 4" fill="none" stroke="var(--mut)"/>
+<text x="228" y="334" font-size="10" fill="var(--mut)" text-anchor="middle">ST A</text>
+<text x="228" y="351" font-size="17" fill="var(--lo)" font-weight="700" text-anchor="middle">0</text>
+<line x1="228" y1="356" x2="228" y2="376" stroke="var(--lo)" stroke-width="2.5" />
+<polygon points="212,376 244,376 228,404" fill="var(--card)" stroke="var(--lo)" stroke-width="2.5"/>
+<line x1="250" y1="366" x2="250" y2="390" stroke="var(--lo)" stroke-width="1.5" />
+<circle cx="250" cy="394" r="3" fill="var(--card)" stroke="var(--lo)"/>
+<line x1="228" y1="404" x2="228" y2="516" stroke="var(--lo)" stroke-width="2.5" />
+<text x="234" y="480" font-size="12" fill="var(--fg)" font-weight="600">QA</text>
+<text x="234" y="496" font-size="11" fill="var(--lo)">0</text>
+<text x="238" y="512" font-size="11" fill="var(--mut)">15</text>
+<circle cx="228" cy="540" r="10" fill="none" stroke="var(--lo)" stroke-width="2.5"/>
+<line x1="300" y1="120" x2="300" y2="150" stroke="var(--lo)" stroke-width="1.5" />
+<line x1="332" y1="70" x2="332" y2="150" stroke="var(--hi)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="288" y="150" width="56" height="56" rx="6" fill="var(--card)" stroke="var(--hi)" stroke-width="3"/>
+<text x="293" y="166" font-size="9" fill="var(--mut)">D</text>
+<text x="335" y="166" font-size="9" fill="var(--mut)">R</text>
+<path d="M288 190 l7 4 l-7 4" fill="none" stroke="var(--mut)"/>
+<text x="316" y="184" font-size="10" fill="var(--mut)" text-anchor="middle">SR B</text>
+<text x="316" y="201" font-size="17" fill="var(--hi)" font-weight="700" text-anchor="middle">1</text>
+<line x1="344" y1="178" x2="376" y2="178" stroke="var(--hi)" stroke-width="2.5" />
+<line x1="316" y1="206" x2="316" y2="300" stroke="var(--hi)" stroke-width="2.5" />
+<circle cx="316" cy="206" r="0"/>
+<line x1="332" y1="250" x2="332" y2="300" stroke="var(--lo)" stroke-width="1.5" />
+<rect x="288" y="300" width="56" height="56" rx="6" fill="var(--card)" stroke="var(--hi)" stroke-width="3"/>
+<text x="293" y="316" font-size="9" fill="var(--mut)">D</text>
+<path d="M288 340 l7 4 l-7 4" fill="none" stroke="var(--mut)"/>
+<text x="316" y="334" font-size="10" fill="var(--mut)" text-anchor="middle">ST B</text>
+<text x="316" y="351" font-size="17" fill="var(--hi)" font-weight="700" text-anchor="middle">1</text>
+<line x1="316" y1="356" x2="316" y2="376" stroke="var(--hi)" stroke-width="2.5" />
+<polygon points="300,376 332,376 316,404" fill="var(--card)" stroke="var(--hi)" stroke-width="2.5"/>
+<line x1="338" y1="366" x2="338" y2="390" stroke="var(--lo)" stroke-width="1.5" />
+<circle cx="338" cy="394" r="3" fill="var(--card)" stroke="var(--lo)"/>
+<line x1="316" y1="404" x2="316" y2="516" stroke="var(--hi)" stroke-width="2.5" />
+<text x="322" y="480" font-size="12" fill="var(--fg)" font-weight="600">QB</text>
+<text x="322" y="496" font-size="11" fill="var(--hi)">1</text>
+<text x="326" y="512" font-size="11" fill="var(--mut)">1</text>
+<circle cx="316" cy="540" r="10" fill="var(--hi)" stroke="var(--hi)" stroke-width="2.5"/>
+<line x1="388" y1="120" x2="388" y2="150" stroke="var(--lo)" stroke-width="1.5" />
+<line x1="420" y1="70" x2="420" y2="150" stroke="var(--hi)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="376" y="150" width="56" height="56" rx="6" fill="var(--card)" stroke="var(--lo)" stroke-width="3"/>
+<text x="381" y="166" font-size="9" fill="var(--mut)">D</text>
+<text x="423" y="166" font-size="9" fill="var(--mut)">R</text>
+<path d="M376 190 l7 4 l-7 4" fill="none" stroke="var(--mut)"/>
+<text x="404" y="184" font-size="10" fill="var(--mut)" text-anchor="middle">SR C</text>
+<text x="404" y="201" font-size="17" fill="var(--lo)" font-weight="700" text-anchor="middle">0</text>
+<line x1="432" y1="178" x2="464" y2="178" stroke="var(--lo)" stroke-width="2.5" />
+<line x1="404" y1="206" x2="404" y2="300" stroke="var(--lo)" stroke-width="2.5" />
+<circle cx="404" cy="206" r="0"/>
+<line x1="420" y1="250" x2="420" y2="300" stroke="var(--lo)" stroke-width="1.5" />
+<rect x="376" y="300" width="56" height="56" rx="6" fill="var(--card)" stroke="var(--lo)" stroke-width="3"/>
+<text x="381" y="316" font-size="9" fill="var(--mut)">D</text>
+<path d="M376 340 l7 4 l-7 4" fill="none" stroke="var(--mut)"/>
+<text x="404" y="334" font-size="10" fill="var(--mut)" text-anchor="middle">ST C</text>
+<text x="404" y="351" font-size="17" fill="var(--lo)" font-weight="700" text-anchor="middle">0</text>
+<line x1="404" y1="356" x2="404" y2="376" stroke="var(--lo)" stroke-width="2.5" />
+<polygon points="388,376 420,376 404,404" fill="var(--card)" stroke="var(--lo)" stroke-width="2.5"/>
+<line x1="426" y1="366" x2="426" y2="390" stroke="var(--lo)" stroke-width="1.5" />
+<circle cx="426" cy="394" r="3" fill="var(--card)" stroke="var(--lo)"/>
+<line x1="404" y1="404" x2="404" y2="516" stroke="var(--lo)" stroke-width="2.5" />
+<text x="410" y="480" font-size="12" fill="var(--fg)" font-weight="600">QC</text>
+<text x="410" y="496" font-size="11" fill="var(--lo)">0</text>
+<text x="414" y="512" font-size="11" fill="var(--mut)">2</text>
+<circle cx="404" cy="540" r="10" fill="none" stroke="var(--lo)" stroke-width="2.5"/>
+<line x1="476" y1="120" x2="476" y2="150" stroke="var(--lo)" stroke-width="1.5" />
+<line x1="508" y1="70" x2="508" y2="150" stroke="var(--hi)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="464" y="150" width="56" height="56" rx="6" fill="var(--card)" stroke="var(--lo)" stroke-width="3"/>
+<text x="469" y="166" font-size="9" fill="var(--mut)">D</text>
+<text x="511" y="166" font-size="9" fill="var(--mut)">R</text>
+<path d="M464 190 l7 4 l-7 4" fill="none" stroke="var(--mut)"/>
+<text x="492" y="184" font-size="10" fill="var(--mut)" text-anchor="middle">SR D</text>
+<text x="492" y="201" font-size="17" fill="var(--lo)" font-weight="700" text-anchor="middle">0</text>
+<line x1="520" y1="178" x2="552" y2="178" stroke="var(--lo)" stroke-width="2.5" />
+<line x1="492" y1="206" x2="492" y2="300" stroke="var(--lo)" stroke-width="2.5" />
+<circle cx="492" cy="206" r="0"/>
+<line x1="508" y1="250" x2="508" y2="300" stroke="var(--lo)" stroke-width="1.5" />
+<rect x="464" y="300" width="56" height="56" rx="6" fill="var(--card)" stroke="var(--lo)" stroke-width="3"/>
+<text x="469" y="316" font-size="9" fill="var(--mut)">D</text>
+<path d="M464 340 l7 4 l-7 4" fill="none" stroke="var(--mut)"/>
+<text x="492" y="334" font-size="10" fill="var(--mut)" text-anchor="middle">ST D</text>
+<text x="492" y="351" font-size="17" fill="var(--lo)" font-weight="700" text-anchor="middle">0</text>
+<line x1="492" y1="356" x2="492" y2="376" stroke="var(--lo)" stroke-width="2.5" />
+<polygon points="476,376 508,376 492,404" fill="var(--card)" stroke="var(--lo)" stroke-width="2.5"/>
+<line x1="514" y1="366" x2="514" y2="390" stroke="var(--lo)" stroke-width="1.5" />
+<circle cx="514" cy="394" r="3" fill="var(--card)" stroke="var(--lo)"/>
+<line x1="492" y1="404" x2="492" y2="516" stroke="var(--lo)" stroke-width="2.5" />
+<text x="498" y="480" font-size="12" fill="var(--fg)" font-weight="600">QD</text>
+<text x="498" y="496" font-size="11" fill="var(--lo)">0</text>
+<text x="502" y="512" font-size="11" fill="var(--mut)">3</text>
+<circle cx="492" cy="540" r="10" fill="none" stroke="var(--lo)" stroke-width="2.5"/>
+<line x1="564" y1="120" x2="564" y2="150" stroke="var(--lo)" stroke-width="1.5" />
+<line x1="596" y1="70" x2="596" y2="150" stroke="var(--hi)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="552" y="150" width="56" height="56" rx="6" fill="var(--card)" stroke="var(--hi)" stroke-width="3"/>
+<text x="557" y="166" font-size="9" fill="var(--mut)">D</text>
+<text x="599" y="166" font-size="9" fill="var(--mut)">R</text>
+<path d="M552 190 l7 4 l-7 4" fill="none" stroke="var(--mut)"/>
+<text x="580" y="184" font-size="10" fill="var(--mut)" text-anchor="middle">SR E</text>
+<text x="580" y="201" font-size="17" fill="var(--hi)" font-weight="700" text-anchor="middle">1</text>
+<line x1="608" y1="178" x2="640" y2="178" stroke="var(--hi)" stroke-width="2.5" />
+<line x1="580" y1="206" x2="580" y2="300" stroke="var(--hi)" stroke-width="2.5" />
+<circle cx="580" cy="206" r="0"/>
+<line x1="596" y1="250" x2="596" y2="300" stroke="var(--lo)" stroke-width="1.5" />
+<rect x="552" y="300" width="56" height="56" rx="6" fill="var(--card)" stroke="var(--hi)" stroke-width="3"/>
+<text x="557" y="316" font-size="9" fill="var(--mut)">D</text>
+<path d="M552 340 l7 4 l-7 4" fill="none" stroke="var(--mut)"/>
+<text x="580" y="334" font-size="10" fill="var(--mut)" text-anchor="middle">ST E</text>
+<text x="580" y="351" font-size="17" fill="var(--hi)" font-weight="700" text-anchor="middle">1</text>
+<line x1="580" y1="356" x2="580" y2="376" stroke="var(--hi)" stroke-width="2.5" />
+<polygon points="564,376 596,376 580,404" fill="var(--card)" stroke="var(--hi)" stroke-width="2.5"/>
+<line x1="602" y1="366" x2="602" y2="390" stroke="var(--lo)" stroke-width="1.5" />
+<circle cx="602" cy="394" r="3" fill="var(--card)" stroke="var(--lo)"/>
+<line x1="580" y1="404" x2="580" y2="516" stroke="var(--hi)" stroke-width="2.5" />
+<text x="586" y="480" font-size="12" fill="var(--fg)" font-weight="600">QE</text>
+<text x="586" y="496" font-size="11" fill="var(--hi)">1</text>
+<text x="590" y="512" font-size="11" fill="var(--mut)">4</text>
+<circle cx="580" cy="540" r="10" fill="var(--hi)" stroke="var(--hi)" stroke-width="2.5"/>
+<line x1="652" y1="120" x2="652" y2="150" stroke="var(--lo)" stroke-width="1.5" />
+<line x1="684" y1="70" x2="684" y2="150" stroke="var(--hi)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="640" y="150" width="56" height="56" rx="6" fill="var(--card)" stroke="var(--hi)" stroke-width="3"/>
+<text x="645" y="166" font-size="9" fill="var(--mut)">D</text>
+<text x="687" y="166" font-size="9" fill="var(--mut)">R</text>
+<path d="M640 190 l7 4 l-7 4" fill="none" stroke="var(--mut)"/>
+<text x="668" y="184" font-size="10" fill="var(--mut)" text-anchor="middle">SR F</text>
+<text x="668" y="201" font-size="17" fill="var(--hi)" font-weight="700" text-anchor="middle">1</text>
+<line x1="696" y1="178" x2="728" y2="178" stroke="var(--hi)" stroke-width="2.5" />
+<line x1="668" y1="206" x2="668" y2="300" stroke="var(--hi)" stroke-width="2.5" />
+<circle cx="668" cy="206" r="0"/>
+<line x1="684" y1="250" x2="684" y2="300" stroke="var(--lo)" stroke-width="1.5" />
+<rect x="640" y="300" width="56" height="56" rx="6" fill="var(--card)" stroke="var(--hi)" stroke-width="3"/>
+<text x="645" y="316" font-size="9" fill="var(--mut)">D</text>
+<path d="M640 340 l7 4 l-7 4" fill="none" stroke="var(--mut)"/>
+<text x="668" y="334" font-size="10" fill="var(--mut)" text-anchor="middle">ST F</text>
+<text x="668" y="351" font-size="17" fill="var(--hi)" font-weight="700" text-anchor="middle">1</text>
+<line x1="668" y1="356" x2="668" y2="376" stroke="var(--hi)" stroke-width="2.5" />
+<polygon points="652,376 684,376 668,404" fill="var(--card)" stroke="var(--hi)" stroke-width="2.5"/>
+<line x1="690" y1="366" x2="690" y2="390" stroke="var(--lo)" stroke-width="1.5" />
+<circle cx="690" cy="394" r="3" fill="var(--card)" stroke="var(--lo)"/>
+<line x1="668" y1="404" x2="668" y2="516" stroke="var(--hi)" stroke-width="2.5" />
+<text x="674" y="480" font-size="12" fill="var(--fg)" font-weight="600">QF</text>
+<text x="674" y="496" font-size="11" fill="var(--hi)">1</text>
+<text x="678" y="512" font-size="11" fill="var(--mut)">5</text>
+<circle cx="668" cy="540" r="10" fill="var(--hi)" stroke="var(--hi)" stroke-width="2.5"/>
+<line x1="740" y1="120" x2="740" y2="150" stroke="var(--lo)" stroke-width="1.5" />
+<line x1="772" y1="70" x2="772" y2="150" stroke="var(--hi)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="728" y="150" width="56" height="56" rx="6" fill="var(--card)" stroke="var(--lo)" stroke-width="3"/>
+<text x="733" y="166" font-size="9" fill="var(--mut)">D</text>
+<text x="775" y="166" font-size="9" fill="var(--mut)">R</text>
+<path d="M728 190 l7 4 l-7 4" fill="none" stroke="var(--mut)"/>
+<text x="756" y="184" font-size="10" fill="var(--mut)" text-anchor="middle">SR G</text>
+<text x="756" y="201" font-size="17" fill="var(--lo)" font-weight="700" text-anchor="middle">0</text>
+<line x1="784" y1="178" x2="816" y2="178" stroke="var(--lo)" stroke-width="2.5" />
+<line x1="756" y1="206" x2="756" y2="300" stroke="var(--lo)" stroke-width="2.5" />
+<circle cx="756" cy="206" r="0"/>
+<line x1="772" y1="250" x2="772" y2="300" stroke="var(--lo)" stroke-width="1.5" />
+<rect x="728" y="300" width="56" height="56" rx="6" fill="var(--card)" stroke="var(--lo)" stroke-width="3"/>
+<text x="733" y="316" font-size="9" fill="var(--mut)">D</text>
+<path d="M728 340 l7 4 l-7 4" fill="none" stroke="var(--mut)"/>
+<text x="756" y="334" font-size="10" fill="var(--mut)" text-anchor="middle">ST G</text>
+<text x="756" y="351" font-size="17" fill="var(--lo)" font-weight="700" text-anchor="middle">0</text>
+<line x1="756" y1="356" x2="756" y2="376" stroke="var(--lo)" stroke-width="2.5" />
+<polygon points="740,376 772,376 756,404" fill="var(--card)" stroke="var(--lo)" stroke-width="2.5"/>
+<line x1="778" y1="366" x2="778" y2="390" stroke="var(--lo)" stroke-width="1.5" />
+<circle cx="778" cy="394" r="3" fill="var(--card)" stroke="var(--lo)"/>
+<line x1="756" y1="404" x2="756" y2="516" stroke="var(--lo)" stroke-width="2.5" />
+<text x="762" y="480" font-size="12" fill="var(--fg)" font-weight="600">QG</text>
+<text x="762" y="496" font-size="11" fill="var(--lo)">0</text>
+<text x="766" y="512" font-size="11" fill="var(--mut)">6</text>
+<circle cx="756" cy="540" r="10" fill="none" stroke="var(--lo)" stroke-width="2.5"/>
+<line x1="828" y1="120" x2="828" y2="150" stroke="var(--lo)" stroke-width="1.5" />
+<line x1="860" y1="70" x2="860" y2="150" stroke="var(--hi)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="816" y="150" width="56" height="56" rx="6" fill="var(--card)" stroke="var(--hi)" stroke-width="3"/>
+<text x="821" y="166" font-size="9" fill="var(--mut)">D</text>
+<text x="863" y="166" font-size="9" fill="var(--mut)">R</text>
+<path d="M816 190 l7 4 l-7 4" fill="none" stroke="var(--mut)"/>
+<text x="844" y="184" font-size="10" fill="var(--mut)" text-anchor="middle">SR H</text>
+<text x="844" y="201" font-size="17" fill="var(--hi)" font-weight="700" text-anchor="middle">1</text>
+<line x1="844" y1="206" x2="844" y2="300" stroke="var(--hi)" stroke-width="2.5" />
+<circle cx="844" cy="206" r="0"/>
+<line x1="860" y1="250" x2="860" y2="300" stroke="var(--lo)" stroke-width="1.5" />
+<rect x="816" y="300" width="56" height="56" rx="6" fill="var(--card)" stroke="var(--hi)" stroke-width="3"/>
+<text x="821" y="316" font-size="9" fill="var(--mut)">D</text>
+<path d="M816 340 l7 4 l-7 4" fill="none" stroke="var(--mut)"/>
+<text x="844" y="334" font-size="10" fill="var(--mut)" text-anchor="middle">ST H</text>
+<text x="844" y="351" font-size="17" fill="var(--hi)" font-weight="700" text-anchor="middle">1</text>
+<line x1="844" y1="356" x2="844" y2="376" stroke="var(--hi)" stroke-width="2.5" />
+<polygon points="828,376 860,376 844,404" fill="var(--card)" stroke="var(--hi)" stroke-width="2.5"/>
+<line x1="866" y1="366" x2="866" y2="390" stroke="var(--lo)" stroke-width="1.5" />
+<circle cx="866" cy="394" r="3" fill="var(--card)" stroke="var(--lo)"/>
+<line x1="844" y1="404" x2="844" y2="516" stroke="var(--hi)" stroke-width="2.5" />
+<text x="850" y="480" font-size="12" fill="var(--fg)" font-weight="600">QH</text>
+<text x="850" y="496" font-size="11" fill="var(--hi)">1</text>
+<text x="854" y="512" font-size="11" fill="var(--mut)">7</text>
+<circle cx="844" cy="540" r="10" fill="var(--hi)" stroke="var(--hi)" stroke-width="2.5"/>
+<line x1="872" y1="178" x2="930" y2="178" stroke="var(--hi)" stroke-width="2.5" />
+<line x1="930" y1="178" x2="975" y2="178" stroke="var(--hi)" stroke-width="2.5" />
+<text x="880" y="168" font-size="12" fill="var(--fg)" font-weight="600">QH′</text>
+<text x="940" y="196" font-size="11" fill="var(--mut)">9</text>
+<circle cx="975" cy="178" r="9" fill="var(--hi)" stroke="var(--hi)" stroke-width="2.5"/>
+<text x="955" y="215" font-size="10" fill="var(--mut)">serial out</text>
+<line x1="890" y1="8" x2="890" y2="30" stroke="var(--fg)" stroke-width="2.5" />
+<text x="900" y="20" font-size="11" fill="var(--fg)" font-weight="600">VCC · pin 16</text>
+<line x1="160" y1="500" x2="160" y2="516" stroke="var(--fg)" stroke-width="2.5" />
+<text x="140" y="530" font-size="11" fill="var(--fg)" font-weight="600">GND · pin 8</text>
+<g data-a="send">
+<rect x="130" y="578" width="230" height="28" rx="8" fill="var(--card)" stroke="var(--acc)" stroke-width="1.5"/>
+<text x="245" y="597" text-anchor="middle" font-size="13" fill="var(--fg)">▶ Send 10110010 serially + latch</text>
+</g>
+<g data-a="rst">
+<rect x="372" y="578" width="80" height="28" rx="8" fill="var(--card)" stroke="var(--acc)" stroke-width="1.5"/>
+<text x="412" y="597" text-anchor="middle" font-size="13" fill="var(--fg)">Reset</text>
+</g>
+</svg>

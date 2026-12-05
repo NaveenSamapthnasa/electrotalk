@@ -16,14 +16,22 @@ It is organized so you can update content using **basic HTML** without needing t
 
 ## Quick How-To Guide
 
-### 1. Add Your Email Address
-Open `index.html` and search for `your-email@example.com` (there are 2 places: one in `#page-about` and one in the footer). Replace both with your real email address.
+### 1. Update the About Contact Link
+In `index.html`, find `.contact-box` in `#page-about` and update the link if the public ElectroTalk page moves.
 
 ### 2. Add a YouTube Video (Plays Directly on Your Site)
 In `index.html`, find `#panel-youtube` and look for `<div class="video-list">`:
-1. Copy one `<button type="button" class="video-item" data-youtube-id="...">` block.
-2. Paste your YouTube video link (e.g. `https://www.youtube.com/watch?v=ABC123xyz00`) or the 11-character video ID inside `data-youtube-id="..."`.
-3. Update the title and description inside `<strong>` and `<span>`.
+Paste this block above the lab link, then replace the example ID, title, and description with your video's details. You can use the full YouTube URL in place of the 11-character ID.
+
+```html
+<button type="button" class="video-item" data-youtube-id="ABC123xyz00">
+    <i class="fa-solid fa-play-circle" aria-hidden="true"></i>
+    <span>
+        <strong>Video title</strong>
+        <span>Short description</span>
+    </span>
+</button>
+```
 
 ### 3. Update Facebook Page Highlights
 In `index.html`, find `#panel-facebook` and look for `<div class="post-list">`.
