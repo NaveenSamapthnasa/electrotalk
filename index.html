@@ -1,356 +1,652 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Electro Talk | Scientific & Educational Electronics</title>
-    
-    <!-- Google Fonts -->
+    <title>ElectroTalk | Engineering, Physics & Electronics</title>
+
+    <!-- Google Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;700;800&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Tailwind CSS Setup -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Outfit', 'sans-serif'],
-                    },
-                    colors: {
-                        deepblue: {
-                            900: '#0B1120', // Very dark blue for background
-                            800: '#111827', // Lighter dark blue for cards
-                            700: '#1E293B', // Borders and hovers
-                        },
-                        gold: {
-                            DEFAULT: '#FBBF24', // Accent color
-                            dark: '#D97706',
-                        }
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <style>
-        /* Custom scrollbar for a premium feel */
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0B1120;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1E293B;
-            border-radius: 5px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #FBBF24;
-        }
-        
-        /* Gradient text utility */
-        .text-gradient {
-            background: linear-gradient(to right, #FBBF24, #FDE047);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Glassmorphism utility */
-        .glass {
-            background: rgba(17, 24, 39, 0.7);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-    </style>
+    <!-- Website Stylesheet (Colors & Layout live in styles.css) -->
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-deepblue-900 text-gray-300 font-sans antialiased overflow-x-hidden relative selection:bg-gold selection:text-deepblue-900">
+<body>
 
-    <!-- Ambient Background Glow -->
-    <div class="fixed top-[-20%] left-[-10%] w-[50%] h-[50%] bg-blue-600 rounded-full blur-[150px] opacity-20 pointer-events-none z-0 animate-pulse-slow"></div>
-    <div class="fixed bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-gold rounded-full blur-[150px] opacity-10 pointer-events-none z-0"></div>
+    <!-- Subtle ambient background glow -->
+    <div class="bg-glow bg-glow-blue" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-gold" aria-hidden="true"></div>
 
-    <!-- Navigation -->
-    <nav class="fixed w-full z-50 glass border-b border-deepblue-700 transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-2xl font-heading font-bold text-white flex items-center gap-2 group">
-                <i class="fa-solid fa-microchip text-gold group-hover:rotate-12 transition-transform duration-300"></i>
-                Electro Talk
+    <!-- =======================================================================
+         TOP NAVIGATION BAR
+         - Quick page links + YouTube/Facebook icons + Three-Line Menu button
+         - To add a new page to the top bar, copy one <a class="nav-link"> line
+           AND one <a class="drawer-link"> line inside the drawer below.
+         ======================================================================= -->
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="#home" data-page-link="home" class="brand">
+                <i class="fa-solid fa-microchip"></i>
+                <span>ElectroTalk</span>
             </a>
-            
-            <div class="hidden md:flex space-x-8 items-center font-medium text-sm tracking-wide">
-                <a href="#about" class="hover:text-gold transition-colors duration-300">About</a>
-                <a href="#latest-video" class="hover:text-gold transition-colors duration-300">Latest Video</a>
-                <a href="#gallery" class="hover:text-gold transition-colors duration-300">Artistic Electronics</a>
-                <a href="#outreach" class="hover:text-gold transition-colors duration-300">Workshops</a>
-            </div>
 
-            <div class="flex space-x-4">
-                <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-deepblue-800 flex items-center justify-center text-white hover:bg-red-600 hover:shadow-[0_0_15px_rgba(220,38,38,0.5)] transition-all duration-300 border border-deepblue-700">
-                    <i class="fa-brands fa-youtube text-lg"></i>
-                </a>
-                <a href="https://web.facebook.com/profile.php?id=61583480042767" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-deepblue-800 flex items-center justify-center text-white hover:bg-blue-600 hover:shadow-[0_0_15px_rgba(37,99,235,0.5)] transition-all duration-300 border border-deepblue-700">
-                    <i class="fa-brands fa-facebook-f text-lg"></i>
-                </a>
-            </div>
-        </div>
-    </nav>
+            <!-- Quick Page Links (Desktop) -->
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#home" data-page-link="home" class="nav-link active">Home</a>
+                <a href="#dashboards" data-page-link="dashboards" class="nav-link">Simulation Dashboards</a>
+                <a href="#resources" data-page-link="resources" class="nav-link">Books &amp; Projects</a>
+                <a href="#about" data-page-link="about" class="nav-link">About</a>
+            </nav>
 
-    <!-- Hero Section -->
-    <header class="relative z-10 min-h-screen flex items-center justify-center pt-20 px-6">
-        <div class="max-w-4xl mx-auto text-center">
-            <div class="inline-block mb-4 px-4 py-1.5 rounded-full border border-gold/30 bg-gold/10 text-gold text-sm font-semibold tracking-wider uppercase backdrop-blur-sm">
-                Scientific & Educational Brand
-            </div>
-            <h1 class="text-5xl md:text-7xl font-heading font-extrabold text-white leading-tight mb-6">
-                Discover the <br/>
-                <span class="text-gradient">Physics of Electronics</span>
-            </h1>
-            <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-                Electronics Tutorials, Physics Concepts & Laboratory Demonstrations. Empowering a global STEM audience to design, simulate, and understand complex circuitry.
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
-                <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-lg bg-gold text-deepblue-900 font-bold hover:bg-yellow-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(251,191,36,0.4)] transition-all duration-300 flex items-center gap-2">
-                    <i class="fa-brands fa-youtube text-xl"></i> Watch on YouTube
+            <!-- Social Shortcuts & Three-Line Menu Button -->
+            <div class="nav-actions">
+                <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="icon-btn yt" title="YouTube Channel" aria-label="YouTube Channel">
+                    <i class="fa-brands fa-youtube"></i>
                 </a>
-                <a href="#about" class="px-8 py-4 rounded-lg bg-deepblue-800 text-white font-medium hover:bg-deepblue-700 border border-deepblue-700 hover:border-gray-500 transition-all duration-300 flex items-center gap-2">
-                    Learn More <i class="fa-solid fa-arrow-down text-sm"></i>
+                <a href="https://web.facebook.com/profile.php?id=61583480042767" target="_blank" rel="noopener noreferrer" class="icon-btn fb" title="Facebook Page" aria-label="Facebook Page">
+                    <i class="fa-brands fa-facebook-f"></i>
                 </a>
+
+                <!-- Three-Line Menu Button (opens page browser drawer) -->
+                <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open page menu" aria-expanded="false" aria-controls="page-drawer">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- About Section -->
-    <section id="about" class="relative z-10 py-24 px-6 bg-deepblue-900 border-t border-deepblue-700/50">
-        <div class="max-w-6xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                <!-- Profile Image/Graphic -->
-                <div class="relative group">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-gold to-blue-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
-                    <div class="relative bg-deepblue-800 rounded-2xl p-2 border border-deepblue-700 aspect-square overflow-hidden flex items-center justify-center">
-                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Laboratory Setup" class="rounded-xl object-cover w-full h-full opacity-80 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700">
-                        <div class="absolute bottom-6 left-6 right-6 bg-deepblue-900/90 backdrop-blur-md p-4 rounded-xl border border-deepblue-700">
-                            <h3 class="text-white font-heading font-bold text-xl">Naveen Sampath</h3>
-                            <p class="text-gold text-sm mt-1">Creator of Electro Talk</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Bio Content -->
-                <div>
-                    <h2 class="text-sm font-bold text-gold tracking-widest uppercase mb-2">About The Creator</h2>
-                    <h3 class="text-3xl md:text-4xl font-heading font-bold text-white mb-6">Bridging the gap between theory and practical engineering.</h3>
-                    <p class="text-gray-400 leading-relaxed mb-6">
-                        As a University Laboratory Demonstrator in the Department of Physics and Electronics at the University of Kelaniya, I am passionate about decoding complex physical concepts for a global engineering audience.
-                    </p>
-                    <p class="text-gray-400 leading-relaxed mb-8">
-                        My research background spans nanophotonics and the development of Cu₂O metamaterial absorbers. Through "Electro Talk", I share insights ranging from foundational circuit theory to advanced simulations.
-                    </p>
-
-                    <!-- Tech Stack / Skills -->
-                    <h4 class="text-white font-semibold mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-screwdriver-wrench text-gold"></i> Technical Proficiency
-                    </h4>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="px-4 py-2 rounded-lg bg-deepblue-800 border border-deepblue-700 text-sm font-medium text-gray-300 hover:border-gold hover:text-gold transition-colors cursor-default">LTspice</span>
-                        <span class="px-4 py-2 rounded-lg bg-deepblue-800 border border-deepblue-700 text-sm font-medium text-gray-300 hover:border-gold hover:text-gold transition-colors cursor-default">KiCad</span>
-                        <span class="px-4 py-2 rounded-lg bg-deepblue-800 border border-deepblue-700 text-sm font-medium text-gray-300 hover:border-gold hover:text-gold transition-colors cursor-default">MATLAB</span>
-                        <span class="px-4 py-2 rounded-lg bg-deepblue-800 border border-deepblue-700 text-sm font-medium text-gray-300 hover:border-gold hover:text-gold transition-colors cursor-default">Ansys HFSS</span>
-                        <span class="px-4 py-2 rounded-lg bg-deepblue-800 border border-deepblue-700 text-sm font-medium text-gray-300 hover:border-gold hover:text-gold transition-colors cursor-default">Nanophotonics</span>
-                    </div>
-                </div>
-            </div>
+    <!-- =======================================================================
+         THREE-LINE MENU DRAWER (Browse all pages inside the website)
+         ======================================================================= -->
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+    <aside id="page-drawer" class="page-drawer" aria-hidden="true" aria-label="Website pages">
+        <div class="drawer-header">
+            <span class="drawer-title">Browse ElectroTalk</span>
+            <button id="drawer-close" class="drawer-close" type="button" aria-label="Close menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
-    </section>
 
-    <!-- Latest Video Section -->
-    <section id="latest-video" class="relative z-10 py-24 px-6 bg-deepblue-800/50">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-12">
-                <h2 class="text-sm font-bold text-gold tracking-widest uppercase mb-2">Featured Project</h2>
-                <h3 class="text-3xl md:text-4xl font-heading font-bold text-white">Latest YouTube Tutorial</h3>
-            </div>
+        <nav class="drawer-list">
+            <a href="#home" data-page-link="home" class="drawer-link active">
+                <div class="drawer-link-icon"><i class="fa-solid fa-house"></i></div>
+                <div>
+                    <strong>Home</strong>
+                    <span>YouTube, Facebook &amp; latest updates</span>
+                </div>
+            </a>
 
-            <div class="bg-deepblue-900 rounded-2xl border border-deepblue-700 overflow-hidden shadow-2xl hover:border-gold/50 transition-colors duration-500 group">
-                <div class="grid grid-cols-1 md:grid-cols-2">
-                    <!-- Video Thumbnail Placeholder -->
-                    <div class="relative h-64 md:h-auto bg-black overflow-hidden flex items-center justify-center">
-                        <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Oscilloscope Waveform" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700">
-                        <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="relative z-10 w-20 h-20 rounded-full bg-gold/90 text-deepblue-900 flex items-center justify-center text-3xl hover:bg-white hover:scale-110 transition-all duration-300 shadow-[0_0_30px_rgba(251,191,36,0.6)] cursor-pointer">
-                            <i class="fa-solid fa-play ml-1"></i>
+            <a href="#dashboards" data-page-link="dashboards" class="drawer-link">
+                <div class="drawer-link-icon"><i class="fa-solid fa-sliders"></i></div>
+                <div>
+                    <strong>Simulation Dashboards</strong>
+                    <span>Physics, Electronics &amp; Engineering AI tools</span>
+                </div>
+            </a>
+
+            <a href="#resources" data-page-link="resources" class="drawer-link">
+                <div class="drawer-link-icon"><i class="fa-solid fa-book-open"></i></div>
+                <div>
+                    <strong>Books &amp; Projects</strong>
+                    <span>Hobbies, study notes &amp; reading list</span>
+                </div>
+            </a>
+
+            <a href="#about" data-page-link="about" class="drawer-link">
+                <div class="drawer-link-icon"><i class="fa-solid fa-user"></i></div>
+                <div>
+                    <strong>About</strong>
+                    <span>About Naveen Sampath &amp; ElectroTalk</span>
+                </div>
+            </a>
+
+            <!-- TO ADD A NEW PAGE TO THIS MENU:
+                 Copy one <a href="#your-page" ...> block above and change "your-page"
+                 to match your new <section id="page-your-page"> at the bottom! -->
+        </nav>
+
+        <div class="drawer-footer">
+            <p>Open learning space for Engineering, Physics &amp; Electronics.</p>
+        </div>
+    </aside>
+
+    <!-- =======================================================================
+         MAIN WEBSITE PAGES
+         Each <section class="page" id="page-..."> is a separate page view.
+         Only the active page is shown on screen.
+         ======================================================================= -->
+    <main>
+
+        <!-- ===================================================================
+             PAGE 1: HOME (#home)
+             =================================================================== -->
+        <section class="page active" id="page-home">
+            <div class="container">
+
+                <!-- 1A. Compact Top Welcome Hero -->
+                <div class="hero">
+                    <span class="hero-badge">Engineering &bull; Physics &bull; Electronics</span>
+                    <h1>Welcome to <span class="text-gradient">ElectroTalk</span></h1>
+                    <p>
+                        A personal learning space for sharing electronics projects, physics ideas,
+                        AI simulation dashboards, and practical knowledge for students and curious minds.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                            <i class="fa-brands fa-youtube"></i> Watch on YouTube
+                        </a>
+                        <a href="https://web.facebook.com/profile.php?id=61583480042767" target="_blank" rel="noopener noreferrer" class="btn btn-facebook">
+                            <i class="fa-brands fa-facebook"></i> Follow on Facebook
                         </a>
                     </div>
-                    
-                    <!-- Video Description -->
-                    <div class="p-8 md:p-10 flex flex-col justify-center">
-                        <div class="flex items-center gap-2 mb-4">
-                            <span class="px-3 py-1 bg-red-500/10 text-red-400 border border-red-500/20 rounded text-xs font-bold uppercase tracking-wider">New Release</span>
-                            <span class="text-gray-500 text-sm"><i class="fa-regular fa-clock"></i> 8 Min Watch</span>
+                </div>
+
+                <!-- 1B. Side-by-Side Channels: YouTube (Left) & Facebook (Right) -->
+                <div class="section-block">
+                    <div class="grid-2">
+                        <!-- LEFT CARD: YouTube Channel -->
+                        <div class="card channel-card selected" id="card-youtube" data-channel="youtube" role="button" tabindex="0">
+                            <div class="channel-card-top">
+                                <div class="channel-icon youtube">
+                                    <i class="fa-brands fa-youtube"></i>
+                                </div>
+                                <div>
+                                    <h3>YouTube Channel</h3>
+                                    <div class="channel-handle">@HeyElectroTalk</div>
+                                    <p>
+                                        Step-by-step electronics tutorials, physics concepts, circuit simulations,
+                                        and practical demonstrations explained simply.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="channel-card-footer">
+                                <span class="click-hint">
+                                    <i class="fa-solid fa-circle-play"></i> Click to watch videos on site
+                                </span>
+                                <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                    Open YouTube <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
                         </div>
-                        <h4 class="text-2xl font-heading font-bold text-white mb-4 group-hover:text-gold transition-colors">Wien Bridge Oscillator: Theory, Calculations & LTspice Simulation</h4>
-                        <p class="text-gray-400 mb-6 text-sm leading-relaxed">
-                            Discover how to generate a crystal-clear analog sine wave without an external signal generator. We break down the Barkhausen Stability Criterion, the frequency-selective RC feedback network, and build the full circuit step-by-step inside LTspice.
+
+                        <!-- RIGHT CARD: Facebook Page -->
+                        <div class="card channel-card" id="card-facebook" data-channel="facebook" role="button" tabindex="0">
+                            <div class="channel-card-top">
+                                <div class="channel-icon facebook">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                </div>
+                                <div>
+                                    <h3>Facebook Page</h3>
+                                    <div class="channel-handle">ElectroTalk Official Page</div>
+                                    <p>
+                                        Quick circuit tips, hobby build photos, short physics notes,
+                                        and community updates shared regularly on Facebook.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="channel-card-footer">
+                                <span class="click-hint">
+                                    <i class="fa-solid fa-newspaper"></i> Click to view page content
+                                </span>
+                                <a href="https://web.facebook.com/profile.php?id=61583480042767" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                    Open Facebook <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 1C. Interactive Content Viewer Directly Under the Cards -->
+                    <div class="media-viewer" id="media-viewer">
+                        <div class="viewer-tabs">
+                            <div class="tab-group">
+                                <button type="button" class="tab-btn active" data-media-tab="youtube">
+                                    <i class="fa-brands fa-youtube"></i> YouTube Videos
+                                </button>
+                                <button type="button" class="tab-btn" data-media-tab="facebook">
+                                    <i class="fa-brands fa-facebook"></i> Facebook Page Content
+                                </button>
+                            </div>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">
+                                Click a channel card above or switch tabs here
+                            </span>
+                        </div>
+
+                        <!-- YOUTUBE CONTENT PANEL -->
+                        <div class="media-panel active" id="panel-youtube">
+                            <div class="youtube-layout">
+                                <!-- Embedded On-Site Video Player -->
+                                <div class="video-stage">
+                                    <iframe id="youtube-iframe" title="ElectroTalk YouTube Player" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+                                    <div id="video-placeholder" class="video-placeholder">
+                                        <i class="fa-brands fa-youtube"></i>
+                                        <h4>YouTube Videos Coming Soon</h4>
+                                        <p>
+                                            Videos uploaded to <strong>@HeyElectroTalk</strong> will play right here on the site.
+                                            (In <code>index.html</code>, paste your YouTube link into <code>data-youtube-id</code>.)
+                                        </p>
+                                        <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+                                            Visit @HeyElectroTalk on YouTube
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Video List (Click any item to watch on site)
+                                     HOW TO ADD A YOUTUBE VIDEO:
+                                     1. Copy one <button class="video-item" ...> block below.
+                                     2. Paste your YouTube video URL (or 11-letter video ID) inside data-youtube-id="".
+                                     3. Update the title and short description! -->
+                                <div class="video-list">
+                                    <button type="button" class="video-item active" data-youtube-id="COMING_SOON">
+                                        <i class="fa-solid fa-play-circle"></i>
+                                        <div>
+                                            <strong>First ElectroTalk Video (Coming Soon)</strong>
+                                            <span>Paste your YouTube URL in index.html when uploaded</span>
+                                        </div>
+                                    </button>
+
+                                    <button type="button" class="video-item" data-youtube-id="COMING_SOON">
+                                        <i class="fa-solid fa-play-circle"></i>
+                                        <div>
+                                            <strong>Upcoming Tutorial / Lab Demo</strong>
+                                            <span>Electronics &amp; physics explained visually</span>
+                                        </div>
+                                    </button>
+
+                                    <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="margin-top: 4px;">
+                                        <i class="fa-brands fa-youtube"></i> View All Videos on YouTube
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FACEBOOK CONTENT PANEL -->
+                        <div class="media-panel" id="panel-facebook">
+                            <div class="facebook-layout">
+                                <!-- Live Facebook Page Embed -->
+                                <div class="fb-embed-box">
+                                    <iframe
+                                        class="fb-embed-frame"
+                                        title="ElectroTalk Facebook Page Feed"
+                                        src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fweb.facebook.com%2Fprofile.php%3Fid%3D61583480042767&tabs=timeline&width=420&height=380&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false"
+                                        scrolling="no"
+                                        frameborder="0"
+                                        allowfullscreen="true"
+                                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                                    </iframe>
+                                    <p class="fb-note">
+                                        If your browser blocks embedded Facebook feeds, read the highlights on the right or
+                                        <a href="https://web.facebook.com/profile.php?id=61583480042767" target="_blank" rel="noopener noreferrer" style="color: var(--accent-gold); text-decoration: underline;">open Facebook directly</a>.
+                                    </p>
+                                </div>
+
+                                <!-- Editable Facebook Highlights
+                                     HOW TO ADD A FACEBOOK POST HIGHLIGHT:
+                                     Copy one <div class="post-card"> block below and change the title, text, and link. -->
+                                <div class="post-list">
+                                    <div class="post-card">
+                                        <div class="post-card-meta">
+                                            <span><i class="fa-brands fa-facebook"></i> Page Highlight</span>
+                                            <span>Electronics</span>
+                                        </div>
+                                        <h4>Welcome to ElectroTalk on Facebook</h4>
+                                        <p>
+                                            Follow our Facebook page for daily circuit bites, workbench updates,
+                                            and upcoming simulation dashboard announcements.
+                                        </p>
+                                    </div>
+
+                                    <div class="post-card">
+                                        <div class="post-card-meta">
+                                            <span><i class="fa-brands fa-facebook"></i> Study Note</span>
+                                            <span>Physics &amp; Engineering</span>
+                                        </div>
+                                        <h4>Interactive Learning Tools Coming Up</h4>
+                                        <p>
+                                            Building visual dashboards to make electronics and physics easier to
+                                            explore for students and hobbyists.
+                                        </p>
+                                    </div>
+
+                                    <a href="https://web.facebook.com/profile.php?id=61583480042767" target="_blank" rel="noopener noreferrer" class="btn btn-facebook btn-sm" style="width: fit-content;">
+                                        <i class="fa-brands fa-facebook"></i> Open Full Facebook Page
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1D. Quick Links to Browse Other Website Pages -->
+                <div class="section-block">
+                    <div class="section-header">
+                        <div>
+                            <div class="eyebrow">Explore the Site</div>
+                            <h2>Learn, Simulate &amp; Build</h2>
+                        </div>
+                    </div>
+
+                    <div class="grid-3">
+                        <a href="#dashboards" data-page-link="dashboards" class="card explore-card">
+                            <div class="explore-icon"><i class="fa-solid fa-sliders"></i></div>
+                            <h3>Simulation Dashboards</h3>
+                            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                                Interactive AI-built learning dashboards for Physics, Electronics, and Engineering.
+                            </p>
+                            <span class="click-hint">Open Dashboards <i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+
+                        <a href="#resources" data-page-link="resources" class="card explore-card">
+                            <div class="explore-icon"><i class="fa-solid fa-book-open"></i></div>
+                            <h3>Books &amp; Projects</h3>
+                            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                                Recommended books, hobby builds, and personal notes you can use to learn faster.
+                            </p>
+                            <span class="click-hint">Open Books &amp; Projects <i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+
+                        <a href="#about" data-page-link="about" class="card explore-card">
+                            <div class="explore-icon"><i class="fa-solid fa-user"></i></div>
+                            <h3>About Naveen &amp; Site</h3>
+                            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                                Who runs ElectroTalk, why this site exists, and how to get in touch.
+                            </p>
+                            <span class="click-hint">Open About <i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             PAGE 2: SIMULATION DASHBOARDS (#dashboards)
+             =================================================================== -->
+        <section class="page" id="page-dashboards">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <div class="eyebrow">Interactive AI Learning Tools</div>
+                        <h2>Simulation Dashboards</h2>
+                        <p class="section-subtitle">
+                            Visual dashboards created to explore Physics, Electronics, and Engineering concepts interactively.
+                            Open any dashboard below to experiment and learn.
                         </p>
-                        <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-gold font-semibold hover:text-white transition-colors w-max">
-                            Watch Full Tutorial <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                    <a href="#home" data-page-link="home" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Home
+                    </a>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="filter-bar" role="group" aria-label="Filter dashboards by subject">
+                    <button type="button" class="filter-btn active" data-filter="all">All</button>
+                    <button type="button" class="filter-btn" data-filter="physics">Physics</button>
+                    <button type="button" class="filter-btn" data-filter="electronics">Electronics</button>
+                    <button type="button" class="filter-btn" data-filter="engineering">Engineering</button>
+                </div>
+
+                <!-- ===========================================================
+                     HOW TO ADD A NEW SIMULATION DASHBOARD (VERY EASY!):
+                     1. Put your AI-generated HTML file inside the "dashboards/" folder
+                        (for example: dashboards/rc-circuit.html).
+                     2. Copy ONE <article class="card dashboard-card" ...> block below.
+                     3. Set data-category="physics" OR "electronics" OR "engineering".
+                     4. Change the tag class (tag-physics, tag-electronics, or tag-engineering),
+                        title, description, and href="dashboards/your-file.html".
+                     =========================================================== -->
+                <div class="grid-3">
+                    <!-- Example Card 1: Electronics (Links to starter template you can customize!) -->
+                    <article class="card dashboard-card" data-category="electronics">
+                        <div>
+                            <span class="tag tag-electronics">Electronics</span>
+                            <h3>Starter Dashboard Template</h3>
+                            <p>
+                                A ready-to-use interactive Ohm's Law &amp; template page inside <code>dashboards/</code>.
+                                Duplicate this file whenever you build a new AI dashboard!
+                            </p>
+                        </div>
+                        <a href="dashboards/template-dashboard.html" class="btn btn-gold btn-sm">
+                            Launch Dashboard <i class="fa-solid fa-arrow-up-right-from-square"></i>
                         </a>
+                    </article>
+
+                    <!-- Example Card 2: Physics -->
+                    <article class="card dashboard-card" data-category="physics">
+                        <div>
+                            <span class="tag tag-physics">Physics</span>
+                            <h3>Physics Visualizer (Add Yours)</h3>
+                            <p>
+                                Space for waves, optics, electromagnetism, or mechanics simulations
+                                built to understand physics visually.
+                            </p>
+                        </div>
+                        <a href="dashboards/template-dashboard.html" class="btn btn-outline btn-sm">
+                            Open Template <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </article>
+
+                    <!-- Example Card 3: Engineering -->
+                    <article class="card dashboard-card" data-category="engineering">
+                        <div>
+                            <span class="tag tag-engineering">Engineering</span>
+                            <h3>Engineering Lab Tool (Add Yours)</h3>
+                            <p>
+                                Space for signal analysis, control systems, power calculations,
+                                or design calculators.
+                            </p>
+                        </div>
+                        <a href="dashboards/template-dashboard.html" class="btn btn-outline btn-sm">
+                            Open Template <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             PAGE 3: BOOKS, HOBBY PROJECTS & NOTES (#resources)
+             =================================================================== -->
+        <section class="page" id="page-resources">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <div class="eyebrow">Knowledge &amp; Hobby Corner</div>
+                        <h2>Books, Projects &amp; Learning Notes</h2>
+                        <p class="section-subtitle">
+                            Books I learn from, hobby electronics builds, and useful references for anyone
+                            exploring engineering, physics, and electronics.
+                        </p>
+                    </div>
+                    <a href="#home" data-page-link="home" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Home
+                    </a>
+                </div>
+
+                <!-- HOW TO ADD A BOOK OR PROJECT:
+                     Copy one <article class="card dashboard-card"> block and edit the text/link. -->
+                <div class="grid-3">
+                    <article class="card dashboard-card">
+                        <div>
+                            <span class="tag tag-book">Books</span>
+                            <h3>Recommended Books</h3>
+                            <p>
+                                Add your favorite textbooks and beginner-friendly guides for electronics,
+                                circuit design, and physics here.
+                            </p>
+                        </div>
+                        <span style="font-size: 0.85rem; color: var(--accent-gold);">Edit inside index.html &rarr; #page-resources</span>
+                    </article>
+
+                    <article class="card dashboard-card">
+                        <div>
+                            <span class="tag tag-electronics">Hobby Projects</span>
+                            <h3>Workbench Builds</h3>
+                            <p>
+                                Share small breadboard experiments, DIY circuits, PCB ideas, and practical builds
+                                you test in your spare time.
+                            </p>
+                        </div>
+                        <span style="font-size: 0.85rem; color: var(--accent-gold);">Edit inside index.html &rarr; #page-resources</span>
+                    </article>
+
+                    <article class="card dashboard-card">
+                        <div>
+                            <span class="tag tag-physics">Study Notes</span>
+                            <h3>Physics &amp; Engineering Notes</h3>
+                            <p>
+                                Quick formulas, intuition notes, and links to helpful simulations for students
+                                and self-learners.
+                            </p>
+                        </div>
+                        <span style="font-size: 0.85rem; color: var(--accent-gold);">Edit inside index.html &rarr; #page-resources</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             PAGE 4: ABOUT ME & ABOUT THIS WEBSITE (#about)
+             =================================================================== -->
+        <section class="page" id="page-about">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <div class="eyebrow">Who &amp; Why</div>
+                        <h2>About</h2>
+                    </div>
+                    <a href="#home" data-page-link="home" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Home
+                    </a>
+                </div>
+
+                <div class="grid-2">
+                    <!-- LEFT: About Naveen Sampath -->
+                    <div class="card">
+                        <div class="about-card-head">
+                            <div class="avatar-badge">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div>
+                                <div class="eyebrow">Creator</div>
+                                <h3>Naveen Sampath</h3>
+                            </div>
+                        </div>
+
+                        <p style="margin-bottom: 14px;">
+                            Hi, I'm <strong>Naveen Sampath</strong> — an electronics and physics enthusiast who loves
+                            figuring out how things work, tinkering with circuits as a hobby, and turning tricky
+                            technical concepts into clear, visual explanations.
+                        </p>
+                        <p>
+                            I enjoy experimenting with simulations, hands-on builds, and modern AI learning tools
+                            to make engineering and physics feel approachable rather than intimidating.
+                        </p>
+
+                        <!-- REPLACE WITH YOUR EMAIL ADDRESS BELOW -->
+                        <div class="email-box">
+                            <span><i class="fa-solid fa-envelope" style="color: var(--accent-gold); margin-right: 8px;"></i>Contact Email</span>
+                            <a href="mailto:your-email@example.com">your-email@example.com</a>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: About ElectroTalk Website -->
+                    <div class="card">
+                        <div class="about-card-head">
+                            <div class="avatar-badge">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <div>
+                                <div class="eyebrow">About This Website</div>
+                                <h3>What is ElectroTalk?</h3>
+                            </div>
+                        </div>
+
+                        <p style="margin-bottom: 14px;">
+                            <strong>ElectroTalk</strong> is a personal space to share my hobbies, projects,
+                            and the tools I use to learn — including AI-powered simulation dashboards,
+                            books, videos, and study notes.
+                        </p>
+                        <p>
+                            It is built as an open, friendly place for students and anyone curious to come,
+                            explore, and learn about <strong>Engineering</strong>, <strong>Physics</strong>,
+                            and <strong>Electronics</strong> at their own pace.
+                        </p>
+
+                        <div class="topic-pills">
+                            <span class="topic-pill">Physics</span>
+                            <span class="topic-pill">Electronics</span>
+                            <span class="topic-pill">Engineering</span>
+                            <span class="topic-pill">Simulation Dashboards</span>
+                            <span class="topic-pill">Books &amp; Projects</span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Artistic Electronics (Facebook Gallery) -->
-    <section id="gallery" class="relative z-10 py-24 px-6 bg-deepblue-900 border-t border-deepblue-700/50">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-                <div>
-                    <h2 class="text-sm font-bold text-gold tracking-widest uppercase mb-2">Facebook Page Integration</h2>
-                    <h3 class="text-3xl md:text-4xl font-heading font-bold text-white">Artistic Electronics</h3>
-                    <p class="text-gray-400 mt-4 max-w-xl">Curated macro photography, lab setups, and circuit aesthetics. Follow our Facebook page for daily visual engineering inspiration.</p>
-                </div>
-                <a href="https://web.facebook.com/profile.php?id=61583480042767" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-500 transition-colors flex items-center gap-2 whitespace-nowrap">
-                    <i class="fa-brands fa-facebook"></i> Follow on Facebook
-                </a>
+        <!-- ===================================================================
+             HOW TO ADD A BRAND-NEW PAGE TO THIS WEBSITE (2 EASY STEPS!)
+             -------------------------------------------------------------------
+             Step 1: Copy the template below, paste it right here inside <main>,
+                     and give it a unique id like id="page-notes".
+
+             <section class="page" id="page-notes">
+                 <div class="container">
+                     <div class="section-header">
+                         <div>
+                             <div class="eyebrow">Category</div>
+                             <h2>My New Page Title</h2>
+                         </div>
+                         <a href="#home" data-page-link="home" class="btn btn-outline btn-sm">Back to Home</a>
+                     </div>
+                     <div class="card">
+                         <p>Put your content here!</p>
+                     </div>
+                 </div>
+             </section>
+
+             Step 2: Add a link to it in the top navbar (.nav-links) and/or inside
+                     the three-line menu drawer (.drawer-list) using:
+                     <a href="#notes" data-page-link="notes" class="drawer-link">...</a>
+             =================================================================== -->
+
+    </main>
+
+    <!-- =======================================================================
+         FOOTER
+         ======================================================================= -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="brand" style="font-size: 1.15rem;">
+                <i class="fa-solid fa-microchip"></i>
+                <span>ElectroTalk</span>
             </div>
 
-            <!-- CSS Grid Masonry Layout -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Item 1 -->
-                <div class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-deepblue-800 border border-deepblue-700">
-                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="PCB Macro" class="w-full h-full object-cover opacity-80 group-hover:scale-110 group-hover:opacity-100 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-deepblue-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
-                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
-                        <p class="text-white font-heading font-bold">PCB Trace Routing</p>
-                    </div>
-                </div>
-                
-                <!-- Item 2 -->
-                <div class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-deepblue-800 border border-deepblue-700">
-                    <img src="https://images.unsplash.com/photo-1592503254549-270440061587?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Microprocessor" class="w-full h-full object-cover opacity-80 group-hover:scale-110 group-hover:opacity-100 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-deepblue-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
-                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
-                        <p class="text-white font-heading font-bold">Silicon Architecture</p>
-                    </div>
-                </div>
-
-                <!-- Item 3 -->
-                <div class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-deepblue-800 border border-deepblue-700">
-                    <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lab Equipment" class="w-full h-full object-cover opacity-80 group-hover:scale-110 group-hover:opacity-100 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-deepblue-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
-                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
-                        <p class="text-white font-heading font-bold">Signal Analysis</p>
-                    </div>
-                </div>
-
-                <!-- Item 4 -->
-                <div class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-deepblue-800 border border-deepblue-700 lg:col-span-2">
-                    <img src="https://images.unsplash.com/photo-1517077304055-6e89abf09285?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Soldering Setup" class="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-100 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-deepblue-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
-                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
-                        <p class="text-white font-heading font-bold text-xl">Hardware Assembly & Prototyping</p>
-                    </div>
-                </div>
-
-                <!-- Item 5 -->
-                <div class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-deepblue-800 border border-deepblue-700">
-                    <img src="https://images.unsplash.com/photo-1608564697071-f0910020d2a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Components" class="w-full h-full object-cover opacity-80 group-hover:scale-110 group-hover:opacity-100 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-deepblue-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
-                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
-                        <p class="text-white font-heading font-bold">Discrete Components</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Workshops & Outreach -->
-    <section id="outreach" class="relative z-10 py-24 px-6 bg-deepblue-800/50 border-t border-deepblue-700/50">
-        <div class="max-w-6xl mx-auto text-center mb-16">
-            <h2 class="text-sm font-bold text-gold tracking-widest uppercase mb-2">Community Impact</h2>
-            <h3 class="text-3xl md:text-4xl font-heading font-bold text-white mb-4">Workshops & Outreach</h3>
-            <p class="text-gray-400 max-w-2xl mx-auto">Committed to expanding STEM education through hands-on learning experiences, recognized by the University of Kelaniya.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            <!-- Workshop Card 1 -->
-            <div class="bg-deepblue-900 p-8 rounded-2xl border border-deepblue-700 hover:border-gold/30 hover:-translate-y-2 transition-all duration-300">
-                <div class="w-14 h-14 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-2xl mb-6">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
-                <h4 class="text-xl font-heading font-bold text-white mb-3">A/L Electronics Workshops</h4>
-                <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                    Coordinating advanced level electronics practical workshops to bridge the gap between theoretical syllabus physics and real-world hardware design for students.
-                </p>
-                <div class="text-xs font-bold text-deepblue-400 uppercase tracking-wide flex items-center gap-2">
-                    <i class="fa-solid fa-building-columns"></i> University of Kelaniya
-                </div>
-            </div>
-
-            <!-- Workshop Card 2 -->
-            <div class="bg-deepblue-900 p-8 rounded-2xl border border-deepblue-700 hover:border-gold/30 hover:-translate-y-2 transition-all duration-300">
-                <div class="w-14 h-14 rounded-xl bg-gold/10 text-gold flex items-center justify-center text-2xl mb-6">
-                    <i class="fa-solid fa-solar-panel"></i>
-                </div>
-                <h4 class="text-xl font-heading font-bold text-white mb-3">Solar PV System Training</h4>
-                <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                    Conducting specialized workshops on the fundamentals, design, and practical implementation of Solar Photovoltaic systems for modern energy solutions.
-                </p>
-                <div class="text-xs font-bold text-deepblue-400 uppercase tracking-wide flex items-center gap-2">
-                    <i class="fa-solid fa-building-columns"></i> University of Kelaniya
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="relative z-10 bg-deepblue-900 border-t border-deepblue-700 py-12 px-6">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-2 text-xl font-heading font-bold text-white">
-                <i class="fa-solid fa-microchip text-gold"></i>
-                Electro Talk
-            </div>
-            
-            <p class="text-gray-500 text-sm text-center">
-                &copy; 2026 Naveen Sampath. All rights reserved. Scientific & Educational Brand.
+            <p class="footer-copy">
+                &copy; 2026 Naveen Sampath. Sharing Engineering, Physics &amp; Electronics.
             </p>
 
-            <div class="flex space-x-6 text-gray-400">
-                <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">
-                    <i class="fa-brands fa-youtube text-xl"></i>
+            <div class="footer-links">
+                <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
                 </a>
-                <a href="https://web.facebook.com/profile.php?id=61583480042767" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">
-                    <i class="fa-brands fa-facebook text-xl"></i>
+                <a href="https://web.facebook.com/profile.php?id=61583480042767" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook"></i>
                 </a>
-                <a href="#" class="hover:text-gold transition-colors">
-                    <i class="fa-solid fa-envelope text-xl"></i>
+                <!-- REPLACE WITH YOUR EMAIL ADDRESS -->
+                <a href="mailto:your-email@example.com" aria-label="Email">
+                    <i class="fa-solid fa-envelope"></i>
                 </a>
             </div>
         </div>
     </footer>
 
-    <script>
-        // Simple script to add a glassmorphism background to navbar on scroll
-        window.addEventListener('scroll', () => {
-            const nav = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                nav.classList.add('shadow-lg');
-                nav.style.backgroundColor = 'rgba(11, 17, 32, 0.8)';
-            } else {
-                nav.classList.remove('shadow-lg');
-                nav.style.backgroundColor = 'rgba(17, 24, 39, 0.7)';
-            }
-        });
-    </script>
+    <!-- Website Interactive Script -->
+    <script src="script.js"></script>
 </body>
 </html>
