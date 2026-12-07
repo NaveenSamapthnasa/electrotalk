@@ -11,7 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Website Stylesheet (Colors & Layout live in styles.css) -->
+    <!-- Shared theme and main site layout -->
+    <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -137,6 +138,9 @@
                         AI simulation dashboards, and practical knowledge for students and curious minds.
                     </p>
                     <div class="hero-buttons">
+                        <a href="#dashboards" data-page-link="dashboards" class="btn btn-gold">
+                            <i class="fa-solid fa-flask" aria-hidden="true"></i> Explore the Dashboards
+                        </a>
                         <a href="https://www.youtube.com/@HeyElectroTalk" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
                             <i class="fa-brands fa-youtube"></i> Watch on YouTube
                         </a>
@@ -409,18 +413,31 @@
                         </a>
                     </article>
 
-                    <!-- Dashboard 3: Starter Template (Physics / Ohm's Law) -->
+                    <article class="card dashboard-card" data-category="electronics">
+                        <div>
+                            <span class="tag tag-electronics">Electronics</span>
+                            <h3>RF &amp; Telecom Visual Lab Bench</h3>
+                            <p>
+                                Follow a radio signal through five simulated stages, from amplification to the transmitting
+                                antenna. See how the signal changes on an oscilloscope and spectrum analyzer.
+                            </p>
+                        </div>
+                        <a href="dashboards/rf_telecom_visual_lab_bench.html" class="btn btn-outline btn-sm">
+                            Open the RF Lab Bench <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    </article>
+
+                    <!-- Ohm's Law & Power Explorer -->
                     <article class="card dashboard-card" data-category="physics">
                         <div>
                             <span class="tag tag-physics">Physics</span>
-                            <h3>Ohm's Law Explorer (Template)</h3>
+                            <h3>Ohm's Law &amp; Power Explorer</h3>
                             <p>
-                                Interactive voltage, resistance, current, and power simulator inside
-                                <code>dashboards/</code>. Duplicate this file whenever you add a new dashboard.
+                                Adjust voltage and resistance to see how current and power change in real time.
                             </p>
                         </div>
                         <a href="dashboards/template-dashboard.html" class="btn btn-outline btn-sm">
-                            Launch Dashboard <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            Open Ohm's Law Explorer <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                         </a>
                     </article>
                 </div>
@@ -474,6 +491,15 @@
                             <p>A radio telescope measures radio waves from the sky. The explorer shows how those measurements become an image.</p>
                         </div>
                         <a href="dashboards/Radio%20Telescope%20Explorer.html" class="btn btn-outline btn-sm">Open Radio Telescope Explorer</a>
+                    </article>
+
+                    <article class="card dashboard-card">
+                        <div>
+                            <span class="tag tag-physics">Study Notes</span>
+                            <h3>RF &amp; Telecom Visual Lab Bench</h3>
+                            <p>Explore RF basics with a simulated circuit, oscilloscope, and spectrum analyzer.</p>
+                        </div>
+                        <a href="dashboards/rf_telecom_visual_lab_bench.html" class="btn btn-outline btn-sm">Open the RF Lab Bench</a>
                     </article>
                 </div>
             </div>

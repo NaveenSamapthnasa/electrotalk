@@ -1,0 +1,3056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RF &amp; Telecom Visual Lab Bench | ElectroTalk</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="lab.css">
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS — DEEP OBSIDIAN MODERN RF LAB WORKBENCH
+       ========================================================================= */
+    :root {
+      --bg-obsidian: #0b0f17;
+      --bg-panel: #121826;
+      --bg-panel-top: #172033;
+      --bg-screen: #070b12;
+      --hairline: #23304a;
+      --hairline-hi: #34476b;
+
+      --txt-hi: #f1f5f9;
+      --txt-mid: #94a3b8;
+      --txt-dim: #64748b;
+
+      /* Glowing Phosphor Accents */
+      --yellow: #fbbf24;
+      --yellow-glow: rgba(251, 191, 36, 0.22);
+      --cyan: #22d3ee;
+      --cyan-glow: rgba(34, 211, 238, 0.22);
+      --emerald: #34d399;
+      --emerald-glow: rgba(52, 211, 153, 0.22);
+      --magenta: #f472b6;
+      --magenta-glow: rgba(244, 114, 182, 0.22);
+      --red: #f87171;
+      --red-glow: rgba(248, 113, 113, 0.24);
+
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 13px;
+      --font-sans: var(--font-body);
+      --lab-width: 1640px;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(ellipse at 12% 0%, rgba(34, 211, 238, 0.06), transparent 46%),
+        radial-gradient(ellipse at 88% 0%, rgba(244, 114, 182, 0.05), transparent 46%);
+      color: var(--txt-hi);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================================
+       1. COMPACT TOP BAR & 5 STAGE STEPPER PILLS
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .topbar-inner {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 10px clamp(12px, 3vw, 24px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Stage Stepper Pills */
+    .stage-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      min-width: 0;
+      max-width: 100%;
+      scrollbar-width: thin;
+      padding: 4px;
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: #0d1320;
+      color: var(--txt-mid);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .stage-pill:hover {
+      border-color: var(--hairline-hi);
+      color: var(--txt-hi);
+      background: #141d2f;
+    }
+
+    .stage-pill.done {
+      border-color: rgba(52, 211, 153, 0.42);
+      color: #a7f3d0;
+    }
+
+    .stage-pill.active {
+      background: linear-gradient(180deg, rgba(34, 211, 238, 0.2), rgba(18, 24, 38, 0.95));
+      border-color: var(--cyan);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.28);
+    }
+
+    .stage-pill svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    .stage-arrow-sep {
+      color: #334155;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      user-select: none;
+    }
+
+    /* Top Action Buttons */
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .tbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      min-height: 31px;
+      border-radius: 7px;
+      border: 1px solid var(--hairline-hi);
+      background: #141d2e;
+      color: var(--txt-hi);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .tbtn:hover { border-color: var(--cyan); color: #ffffff; }
+
+    .tbtn.auto-on {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #052e16;
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.5);
+    }
+
+    .tbtn.sound-on {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: #271502;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.48);
+    }
+
+    /* =========================================================================
+       2. MAIN WORKBENCH GRID (~58% LEFT / ~42% RIGHT)
+       ========================================================================= */
+    .bench-shell {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 10px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1060px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Brushed Dark Instrument Card */
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-bar {
+      padding: 7px 12px;
+      background: linear-gradient(180deg, var(--bg-panel-top), var(--bg-panel));
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 38px;
+      flex-wrap: wrap;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .led.cyan { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+    .led.emerald { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+    .led.magenta { background: var(--magenta); box-shadow: 0 0 8px var(--magenta); }
+    .led.yellow { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
+
+    .card-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--txt-hi);
+    }
+
+    .card-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Stage Diff Chips (Icons + Part Tags Only) */
+    .diff-chip {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      letter-spacing: 0.03em;
+    }
+    .diff-chip.add { background: var(--emerald-glow); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.55); }
+    .diff-chip.rem { background: var(--red-glow); color: var(--red); border: 1px solid rgba(248, 113, 113, 0.5); text-decoration: line-through; }
+    .diff-chip.mod { background: var(--magenta-glow); color: var(--magenta); border: 1px solid rgba(244, 114, 182, 0.55); }
+    .diff-chip.rf  { background: var(--cyan-glow); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.55); }
+
+    /* =========================================================================
+       SCHEMATIC STAGE & FLOATING TEST-POINT PROBE HUD
+       ========================================================================= */
+    .schematic-wrap {
+      position: relative;
+      background: var(--bg-screen);
+      padding: 6px;
+      height: 288px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .schematic-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      user-select: none;
+    }
+
+    @keyframes dashMove {
+      to { stroke-dashoffset: -28; }
+    }
+    .pulse-flow { animation: dashMove 0.75s linear infinite; }
+    .pulse-flow-slow { animation: dashMove 1.4s linear infinite; }
+
+    @keyframes haloBeat {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.95; }
+    }
+    .new-halo { animation: haloBeat 1.5s ease-in-out infinite; }
+
+    @keyframes emArc {
+      0% { opacity: 0.95; stroke-width: 2.6; }
+      100% { opacity: 0.06; stroke-width: 1; }
+    }
+    .em-1 { animation: emArc 1.3s ease-out infinite; }
+    .em-2 { animation: emArc 1.3s ease-out 0.43s infinite; }
+    .em-3 { animation: emArc 1.3s ease-out 0.86s infinite; }
+
+    .tp-node {
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    .tp-node:hover circle.tp-ring {
+      stroke-width: 2.8;
+      filter: drop-shadow(0 0 6px var(--cyan));
+    }
+
+    /* Floating Mini-Scope Probe Badge (Zero Text Walls) */
+    .probe-hud {
+      position: absolute;
+      z-index: 20;
+      pointer-events: none;
+      background: rgba(11, 15, 23, 0.95);
+      border: 1px solid var(--cyan);
+      border-radius: 9px;
+      padding: 6px 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 14px rgba(34, 211, 238, 0.25);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 132px;
+      transform: translate(-50%, -115%);
+    }
+    .probe-hud.show { display: flex; }
+
+    .probe-hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+    .probe-hud-id { color: var(--cyan); }
+    .probe-hud-val { color: var(--yellow); }
+
+    .probe-hud canvas {
+      display: block;
+      width: 120px;
+      height: 36px;
+      background: #05080e;
+      border-radius: 4px;
+      border: 1px solid #1e293b;
+    }
+
+    /* =========================================================================
+       CANVAS VIEWPORTS (LIVE PHYSICS + OSCILLOSCOPE + SPECTRUM)
+       ========================================================================= */
+    .canvas-stage {
+      position: relative;
+      background: var(--bg-screen);
+      padding: 6px;
+    }
+
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      height: 274px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #1c273d;
+      background: var(--bg-screen);
+    }
+
+    .canvas-box.tall-physics {
+      height: 288px;
+    }
+
+    .canvas-box canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Compact Instrument Overlay Badges */
+    .hud-row {
+      position: absolute;
+      top: 7px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .hud-badge {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(7, 11, 18, 0.85);
+      border: 1px solid var(--hairline-hi);
+      color: var(--txt-mid);
+      letter-spacing: 0.03em;
+    }
+    .hud-badge.cyan { color: var(--cyan); border-color: rgba(34, 211, 238, 0.5); }
+    .hud-badge.emerald { color: var(--emerald); border-color: rgba(52, 211, 153, 0.55); }
+    .hud-badge.magenta { color: var(--magenta); border-color: rgba(244, 114, 182, 0.6); box-shadow: 0 0 10px rgba(244, 114, 182, 0.25); }
+    .hud-badge.red { color: var(--red); border-color: rgba(248, 113, 113, 0.7); background: rgba(69, 10, 10, 0.78); }
+
+    /* Compact Instrument Tool Chips */
+    .mini-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--hairline-hi);
+      background: #0d1320;
+      color: var(--txt-mid);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .mini-chip.ch1-on { border-color: rgba(251, 191, 36, 0.65); color: var(--yellow); background: var(--yellow-glow); }
+    .mini-chip.ch2-on { border-color: rgba(34, 211, 238, 0.65); color: var(--cyan); background: var(--cyan-glow); }
+    .mini-chip.on { border-color: var(--cyan); color: #ffffff; background: rgba(34, 211, 238, 0.22); }
+
+    .mini-zoom {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--txt-mid);
+    }
+    .mini-zoom input[type="range"] {
+      width: 66px;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .seg-mini {
+      display: inline-flex;
+      background: #0a0f18;
+      border: 1px solid var(--hairline);
+      border-radius: 5px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-mini button {
+      border: none;
+      background: transparent;
+      color: var(--txt-mid);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .seg-mini button.active {
+      background: #1f2e48;
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       3. STAGE CONTROLS + LIVE FORMULAS
+       ========================================================================= */
+    .control-dock {
+      background: var(--bg-panel);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 10px 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .dock-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      flex: 1 1 540px;
+    }
+
+    .ctrl-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 126px;
+      flex: 1 1 130px;
+      max-width: 205px;
+    }
+
+    .ctrl-slot.wide {
+      max-width: 245px;
+      flex: 1 1 190px;
+    }
+
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+    }
+    .ctrl-name { color: var(--txt-mid); letter-spacing: 0.04em; }
+    .ctrl-val { color: var(--txt-hi); }
+
+    input[type="range"].knob-slider {
+      width: 100%;
+      height: 6px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: #080c14;
+      border: 1px solid var(--hairline-hi);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    .btn-strip {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .wave-btn {
+      flex: 1;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--hairline-hi);
+      background: #0c121e;
+      color: var(--txt-mid);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .wave-btn:hover { border-color: var(--yellow); color: var(--txt-hi); }
+    .wave-btn.active { background: var(--yellow-glow); border-color: var(--yellow); color: var(--yellow); }
+    .wave-btn.mag-preset:hover, .wave-btn.mag-preset.active {
+      background: var(--magenta-glow); border-color: var(--magenta); color: var(--magenta);
+    }
+
+    /* Live Symbolic Formula Chips */
+    .formula-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .fchip {
+      background: #080d16;
+      border: 1px solid var(--hairline-hi);
+      border-left: 3px solid var(--cyan);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--txt-hi);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .fchip .sym { color: var(--txt-mid); font-weight: 600; }
+    .fchip .num { color: var(--cyan); }
+    .fchip.emerald { border-left-color: var(--emerald); }
+    .fchip.emerald .num { color: var(--emerald); }
+    .fchip.magenta { border-left-color: var(--magenta); }
+    .fchip.magenta .num { color: var(--magenta); }
+    .fchip.yellow { border-left-color: var(--yellow); }
+    .fchip.yellow .num { color: var(--yellow); }
+    .fchip.red { border-left-color: var(--red); }
+    .fchip.red .num { color: var(--red); }
+
+    .stage-pill, .tbtn {
+      min-height: 36px;
+      border-color: var(--border-color);
+      background: var(--bg-card-hover);
+      color: var(--text-body);
+    }
+
+    .stage-pill:hover, .tbtn:hover {
+      background: var(--bg-card);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .stage-pill.active {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: var(--bg-card);
+      box-shadow: none;
+    }
+
+
+    .rf-intro {
+      padding-block: clamp(22px, 3vw, 38px);
+    }
+
+    .topbar-inner {
+      gap: 6px 12px;
+      padding-block: 6px;
+    }
+
+    .stage-pills {
+      position: relative;
+      flex: 1;
+    }
+
+    .stage-pill, .tbtn {
+      flex-shrink: 0;
+      font: 600 0.875rem/1.15 var(--font-sans);
+    }
+
+    #bench { scroll-margin-top: 110px; }
+
+    .bench-shell {
+      gap: 14px;
+      --lab-focus: var(--accent-gold);
+    }
+
+    .stage-guide {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 20px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .stage-guide h2 {
+      margin: 0 0 5px;
+      color: var(--text-heading);
+      font: 700 1.25rem/1.2 var(--font-heading);
+    }
+
+    .control-dock, .card {
+      background: var(--bg-card);
+      border-color: var(--border-color);
+      box-shadow: 0 4px 14px rgb(15 23 42 / 0.07);
+    }
+
+    .dock-controls, .formula-strip { min-width: 0; }
+
+    .card-bar {
+      padding: 9px 12px;
+      background: var(--bg-card);
+      border-color: var(--border-color);
+    }
+
+    .card-label {
+      margin: 0;
+      color: var(--text-heading);
+      font: 700 1rem/1.2 var(--font-heading);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .card-label span { font-size: 0.81em; color: var(--text-muted); }
+
+    .control-dock {
+      --cyan: var(--accent-gold);
+      --emerald: #067647;
+      --magenta: #9d174d;
+      --yellow: #92400e;
+      --red: #b91c1c;
+    }
+
+    .ctrl-name, .mini-zoom { color: var(--text-body); }
+    .ctrl-val, .fchip { color: var(--text-heading); }
+
+    .control-dock .fchip, .wave-btn, .mini-chip, .seg-mini {
+      background: var(--bg-card-hover);
+      border-color: var(--border-color);
+    }
+
+    .control-dock .fchip { border-inline-start-color: var(--accent-gold); }
+    .control-dock .fchip.emerald { border-inline-start-color: var(--emerald); }
+    .control-dock .fchip.magenta { border-inline-start-color: var(--magenta); }
+    .control-dock .fchip.yellow { border-inline-start-color: var(--yellow); }
+    .control-dock .fchip.red { border-inline-start-color: var(--red); }
+    .fchip .sym, .wave-btn, .mini-chip, .seg-mini button { color: var(--text-body); }
+    .wave-btn:hover { color: var(--text-heading); }
+    .mini-chip.ch1-on { color: #92400e; }
+    .mini-chip.ch2-on, .mini-chip.on { color: var(--accent-gold); }
+    .seg-mini button.active { background: var(--accent-gold); color: white; }
+    .card-bar .diff-chip.rf { color: #075985; }
+    .card-bar .diff-chip.add { color: #067647; }
+    .card-bar .diff-chip.mod { color: #9d174d; }
+    .card-bar .diff-chip.rem { color: #b91c1c; }
+
+    input[type="range"].knob-slider {
+      height: 22px;
+      appearance: auto;
+      accent-color: var(--accent-gold);
+      background: transparent;
+      border: 0;
+      margin: 0;
+    }
+    input[type="range"].knob-slider.yellow { accent-color: var(--yellow); }
+    input[type="range"].knob-slider.emerald { accent-color: var(--emerald); }
+    input[type="range"].knob-slider.magenta { accent-color: var(--magenta); }
+
+    .main-grid {
+      align-items: start;
+      gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .stage-pills { order: 1; flex-basis: 100%; }
+      .top-actions { margin-inline-start: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-flow, .pulse-flow-slow, .new-halo, .em-1, .em-2, .em-3 {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .schematic-wrap, .canvas-box, .canvas-box.tall-physics { height: 245px; }
+      .stage-pills { order: 1; flex: 1 1 100%; }
+      .bench-shell { padding-block: 8px 14px; }
+      .formula-strip { justify-content: flex-start; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="lab-nav" aria-label="ElectroTalk navigation">
+    <div class="lab-nav-inner">
+      <a class="lab-wordmark" href="../index.html#home"><span>Electro</span>Talk</a>
+      <div class="lab-links">
+        <a class="lab-button" href="../index.html#home">Home</a>
+        <a class="lab-button lab-button-primary" href="../index.html#dashboards">All dashboards</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       1. COMPACT TOP BAR + 5 VISUAL STAGE STEPPER PILLS
+       ========================================================================= -->
+  <header class="lab-intro rf-intro">
+    <h1>RF &amp; Telecom Visual Lab Bench</h1>
+    <p>Take a radio-frequency signal from the first amplifier to an FM transmitter. Change one setting at a time and compare what happens on the oscilloscope and spectrum analyzer.</p>
+    <div class="lab-links">
+      <a class="lab-button lab-button-primary" href="#bench">Start experimenting</a>
+      <a class="lab-button" href="Radio%20Telescope%20Explorer.html">Explore a radio receiver</a>
+    </div>
+  </header>
+
+  <div class="topbar lab-frame">
+    <div class="topbar-inner">
+      <nav class="stage-pills" id="stagePills" aria-label="RF lab stages">
+        <button type="button" class="stage-pill active" data-stage="1" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 4 19 12 5 20 5 4"/></svg>
+          1. Amplify
+        </button>
+        <span class="stage-arrow-sep">&rarr;</span>
+        <button type="button" class="stage-pill" data-stage="2" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 18c4 0 5-14 8-14s4 14 8 14"/></svg>
+          2. Tune
+        </button>
+        <span class="stage-arrow-sep">&rarr;</span>
+        <button type="button" class="stage-pill" data-stage="3" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>
+          3. Oscillate
+        </button>
+        <span class="stage-arrow-sep">&rarr;</span>
+        <button type="button" class="stage-pill" data-stage="4" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12c2-7 3 7 5 0s1.5 7 3 0 1-7 2 0 1.5 7 3 0 2-7 4 0 2 7 3 0"/></svg>
+          4. Modulate
+        </button>
+        <span class="stage-arrow-sep">&rarr;</span>
+        <button type="button" class="stage-pill" data-stage="5" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20V8"/><path d="M8 8l4 4 4-4"/><path d="M5 5a10 10 0 0 0 0 10"/><path d="M19 5a10 10 0 0 1 0 10"/></svg>
+          5. Transmit
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="tbtn" id="btnAuto" aria-pressed="false">Auto tour</button>
+        <button type="button" class="tbtn" id="btnSound" aria-pressed="false">Sound</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. MAIN DUAL-COLUMN VISUAL WORKSPACE
+       ========================================================================= -->
+  <main class="bench-shell lab-frame" id="bench">
+    <section class="lab-activity stage-guide" aria-label="Current experiment">
+      <div aria-live="polite">
+        <h2 id="exerciseTitle">Amplify a waveform</h2>
+        <p><strong>Try it.</strong> <span id="exerciseTry">Keep Sine selected and raise the gain.</span></p>
+        <p><strong>Watch for.</strong> <span id="exerciseWatch">The output grows, then flattens at the peaks. New peaks in the spectrum show the distortion.</span></p>
+      </div>
+      <button class="lab-button" id="nextStage" type="button">Next: Tune</button>
+    </section>
+    <section class="control-dock" aria-label="Stage controls and live formulas">
+      <div class="dock-controls" id="dockControls"></div>
+      <div class="formula-strip" id="formulaStrip"></div>
+    </section>
+
+    <section class="main-grid" aria-label="Live instruments">
+      <div class="card">
+        <div class="card-bar">
+          <div class="card-title-group">
+            <span class="led emerald"></span>
+            <h2 class="card-label" id="schTitle">Circuit · transistor amplifier</h2>
+          </div>
+          <div class="card-tools" id="schDiffChips"></div>
+        </div>
+
+        <div class="schematic-wrap" id="schematicWrap">
+          <div id="schematicHost" style="width:100%;height:100%;"></div>
+          <!-- Floating Test-Point Mini-Scope HUD -->
+          <div class="probe-hud" id="probeHud">
+            <div class="probe-hud-top">
+              <span class="probe-hud-id" id="probeId">TP1</span>
+              <span class="probe-hud-val" id="probeVal">1.0 Vpp</span>
+            </div>
+            <canvas id="probeCanvas" width="240" height="72"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-bar">
+          <div class="card-title-group">
+            <span class="led cyan"></span>
+            <h2 class="card-label">Oscilloscope <span>· voltage over time</span></h2>
+          </div>
+          <div class="card-tools">
+            <button type="button" class="mini-chip ch1-on" id="btnCh1" aria-label="Oscilloscope input channel" aria-pressed="true">CH1</button>
+            <button type="button" class="mini-chip ch2-on" id="btnCh2" aria-label="Oscilloscope output channel" aria-pressed="true">CH2</button>
+            <div class="mini-zoom">
+              <span>ZOOM</span>
+              <input type="range" id="rngZoom" aria-label="Oscilloscope zoom" min="0.5" max="3.0" step="0.1" value="1.2" />
+            </div>
+            <button type="button" class="mini-chip" id="btnPause" aria-label="Pause waveform animation" aria-pressed="false">&#10074;&#10074;</button>
+          </div>
+        </div>
+
+        <div class="canvas-stage">
+          <div class="canvas-box" id="scopeWrap">
+            <canvas id="scopeCanvas" role="img" aria-label="Oscilloscope plot of signal voltage over time"></canvas>
+            <div class="hud-row">
+              <span class="hud-badge cyan" id="scopeBadgeL">TRIG RUN</span>
+              <span class="hud-badge" id="scopeBadgeR">v(t)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-bar">
+          <div class="card-title-group">
+            <span class="led yellow"></span>
+            <h2 class="card-label" id="physTitle">Physics · adding harmonics</h2>
+          </div>
+          <div class="card-tools" id="physLegendChips"></div>
+        </div>
+
+        <div class="canvas-stage">
+          <div class="canvas-box tall-physics" id="physWrap">
+            <canvas id="physCanvas" role="img" aria-labelledby="physTitle"></canvas>
+            <div class="hud-row">
+              <span class="hud-badge cyan" id="physBadgeL">HARMONIC SUM</span>
+              <span class="hud-badge emerald" id="physBadgeR">LIVE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-bar">
+          <div class="card-title-group">
+            <span class="led magenta"></span>
+            <h2 class="card-label">Spectrum <span>· signal by frequency</span></h2>
+          </div>
+          <div class="card-tools">
+            <div class="seg-mini" id="specScaleSeg">
+              <button type="button" data-scale="lin" class="active">LIN</button>
+              <button type="button" data-scale="db">dB</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-stage">
+          <div class="canvas-box" id="specWrap">
+            <canvas id="specCanvas" role="img" aria-label="Spectrum plot of the signal by frequency"></canvas>
+            <div class="hud-row">
+              <span class="hud-badge cyan" id="specBadgeL">1024-PT FFT</span>
+              <span class="hud-badge magenta" id="specBadgeR" style="display:none;">J₀ = 0 NULL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * RF & TELECOM VISUAL LAB BENCH — PURE VANILLA JS VISUAL ENGINE
+     * =========================================================================
+     * Strict Zero-Prose Architecture:
+     *  - Morphing IEEE/IEC SVG Schematic + Animated Signal Pulses + TP1–TP4 Probes
+     *  - 5 Custom Real-Time Physics Canvases (Fourier Epicycles, LC E/B Slosh,
+     *    Barkhausen Phase Ring, FM Varactor Junction Squeeze, λ/4 EM Radiation)
+     *  - Dual High-DPI Instruments (Oscilloscope + 1024-pt Radix-2 FFT / Bessel)
+     *  - Safe Web Audio API Synthesizer (OFF by default)
+     */
+    (function () {
+      'use strict';
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const C_LIGHT = 299792458;
+
+      // Color palette matching Harmonics between Fourier Physics & Spectrum Analyzer
+      const HARM_COLORS = {
+        1: '#22d3ee', // Fundamental (Cyan)
+        2: '#fbbf24', // 2nd (Yellow)
+        3: '#f472b6', // 3rd (Magenta)
+        4: '#fb923c', // 4th (Orange)
+        5: '#34d399', // 5th (Emerald)
+        7: '#a78bfa'  // 7th (Violet)
+      };
+
+      // =======================================================================
+      // CENTRAL STATE
+      // =======================================================================
+      const S = {
+        stage: 1,            // 1..5
+        autoTour: false,
+        autoTimer: null,
+        soundOn: false,
+
+        // Stage 1: Baseband & Amp
+        wave: 'square',      // Start on 'sine' or 'square'? Let's start on 'sine' with crisp wave toggle!
+        fm: 5.0,             // kHz (1..15)
+        gain: 6.0,           // |Av| (1..18)
+        drive: 0.55,         // Vp (0.1..1.5)
+
+        // Stage 2: Tuned LC Tank
+        L_nH: 100,           // nH (60..160)
+        C_pF: 25.3,          // pF (15..45) -> 100.0 MHz
+        Q: 24,               // 5..65
+        fin: 100.0,          // MHz (88..108)
+
+        // Stage 3: Oscillator Loop Gain
+        loopGain: 1.40,      // A*beta (0.5..2.0)
+        oscAmp: 1.0,         // Dynamic envelope amplitude (0..1)
+        oscHistory: new Float32Array(120).fill(1.0),
+
+        // Stage 4–5: FM Modulation
+        df: 25.0,            // kHz (0..75)
+
+        // Instruments
+        ch1: true,
+        ch2: true,
+        zoom: 1.2,
+        paused: false,
+        specScale: 'lin',
+
+        // Test-point probe hover/click state
+        activeProbe: null,   // { id, xPct, yPct }
+
+        // Animation clock
+        t: 0,
+        lastTs: 0,
+
+        // Cached Stage 1 FFT harmonics for synchronized Fourier Epicycles + Spectrum
+        fftBins: null,
+        fftHarmonics: []
+      };
+      S.wave = 'sine';
+
+      // =======================================================================
+      // EXACT SIGNAL & MATH KERNELS
+      // =======================================================================
+      function getFcMHz() {
+        return 1 / (2 * Math.PI * Math.sqrt((S.L_nH * 1e-9) * (S.C_pF * 1e-12))) / 1e6;
+      }
+
+      function getBeta() {
+        return S.df / Math.max(0.1, S.fm);
+      }
+
+      function tankH(fMHz, fcMHz, Q) {
+        if (fMHz <= 0 || fcMHz <= 0) return 0;
+        const d = Q * (fMHz / fcMHz - fcMHz / fMHz);
+        return 1 / Math.sqrt(1 + d * d);
+      }
+
+      // Exact Bessel J_n(beta) via composite midpoint quadrature (machine accuracy, zero overflow)
+      function besselJ(n, beta) {
+        const absN = Math.abs(n);
+        const sign = (n < 0 && (absN & 1)) ? -1 : 1;
+        const M = Math.max(64, Math.min(480, Math.ceil(3.5 * (Math.abs(beta) + absN + 10))));
+        const step = Math.PI / M;
+        let sum = 0;
+        for (let k = 0; k < M; k++) {
+          const th = (k + 0.5) * step;
+          sum += Math.cos(absN * th - beta * Math.sin(th));
+        }
+        return sign * (sum / M);
+      }
+
+      function evalBaseband(phi) {
+        if (S.wave === 'sine') return Math.sin(phi);
+        if (S.wave === 'dual') return 0.62 * Math.sin(phi) + 0.38 * Math.sin(3 * phi);
+        // Band-limited square wave
+        let v = 0;
+        for (let k = 1; k <= 15; k += 2) v += (1 / k) * Math.sin(k * phi);
+        return (4 / Math.PI) * v * 0.92;
+      }
+
+      function evalBjtOut(vIn) {
+        const rail = 3.8;
+        const raw = -S.gain * vIn;
+        if (Math.abs(raw) <= rail * 0.86) return raw;
+        const sgn = raw >= 0 ? 1 : -1;
+        const ex = Math.abs(raw) - rail * 0.86;
+        const k = rail * 0.14;
+        return sgn * (rail * 0.86 + k * Math.tanh(ex / k));
+      }
+
+      // Genuine In-Place Radix-2 Cooley-Tukey FFT
+      function fftRadix2(re, im) {
+        const N = re.length;
+        let j = 0;
+        for (let i = 0; i < N; i++) {
+          if (i < j) {
+            let tmp = re[i]; re[i] = re[j]; re[j] = tmp;
+            tmp = im[i]; im[i] = im[j]; im[j] = tmp;
+          }
+          let m = N >> 1;
+          while (m >= 1 && j >= m) { j -= m; m >>= 1; }
+          j += m;
+        }
+        for (let size = 2; size <= N; size <<= 1) {
+          const half = size >> 1;
+          const step = -2 * Math.PI / size;
+          for (let i = 0; i < N; i += size) {
+            for (let k = 0; k < half; k++) {
+              const ang = k * step;
+              const wr = Math.cos(ang), wi = Math.sin(ang);
+              const a = i + k, b = a + half;
+              const tr = wr * re[b] - wi * im[b];
+              const ti = wr * im[b] + wi * re[b];
+              re[b] = re[a] - tr; im[b] = im[a] - ti;
+              re[a] += tr; im[a] += ti;
+            }
+          }
+        }
+      }
+
+      /**
+       * Computes live 1024-pt Radix-2 FFT + Fourier series coefficients for Stage 1
+       * so the Fourier Epicycle Visualizer & Spectrum Analyzer stay 100% mathematically synced.
+       */
+      function computeStage1Fourier() {
+        const N = 1024;
+        const fs = 128; // kHz
+        const re = new Float64Array(N);
+        const im = new Float64Array(N);
+
+        for (let i = 0; i < N; i++) {
+          const tMs = i / fs;
+          const phi = 2 * Math.PI * S.fm * tMs;
+          const out = evalBjtOut(S.drive * evalBaseband(phi));
+          const win = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (N - 1)));
+          re[i] = out * win;
+        }
+        fftRadix2(re, im);
+
+        const maxF = 60;
+        const maxBin = Math.min(N / 2 - 1, Math.floor((maxF / fs) * N));
+        const mags = new Float64Array(maxBin + 1);
+        for (let b = 1; b <= maxBin; b++) {
+          mags[b] = (4 / N) * Math.hypot(re[b], im[b]);
+        }
+        S.fftBins = { mags, fs, N, maxF, maxBin };
+
+        // Extract exact Fourier sine/cosine coefficients over 1 full cycle for phasor epicycles
+        const M = 256;
+        const samples = new Float64Array(M);
+        for (let i = 0; i < M; i++) {
+          const phi = (2 * Math.PI * i) / M;
+          samples[i] = evalBjtOut(S.drive * evalBaseband(phi));
+        }
+
+        const harms = [];
+        for (let k = 1; k <= 7; k++) {
+          let a = 0, b = 0;
+          for (let i = 0; i < M; i++) {
+            const ang = (2 * Math.PI * k * i) / M;
+            a += samples[i] * Math.cos(ang);
+            b += samples[i] * Math.sin(ang);
+          }
+          a = (2 / M) * a;
+          b = (2 / M) * b;
+          const amp = Math.hypot(a, b);
+          const phase = Math.atan2(a, b); // such that amp*sin(k*phi + phase)
+          if (amp > 0.06 || k === 1) {
+            harms.push({ k, amp, phase, color: HARM_COLORS[k] || '#94a3b8' });
+          }
+        }
+        S.fftHarmonics = harms;
+      }
+
+      // =======================================================================
+      // OPTIONAL WEB AUDIO API SYNTHESIZER (Safe Low Volume, OFF by Default)
+      // =======================================================================
+      const aud = {
+        ctx: null, master: null, osc: null, modOsc: null, modGain: null,
+        filter: null, shaper: null, noise: null, noiseGain: null
+      };
+
+      function makeSoftClipCurve(amount) {
+        const n = 256;
+        const curve = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          const x = (i * 2) / n - 1;
+          curve[i] = Math.tanh(x * amount) / Math.tanh(amount);
+        }
+        return curve;
+      }
+
+      function initAudioGraph() {
+        if (aud.ctx) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        aud.ctx = new AC();
+
+        aud.master = aud.ctx.createGain();
+        aud.master.gain.value = 0;
+        aud.master.connect(aud.ctx.destination);
+
+        aud.filter = aud.ctx.createBiquadFilter();
+        aud.filter.type = 'allpass';
+        aud.filter.connect(aud.master);
+
+        aud.shaper = aud.ctx.createWaveShaper();
+        aud.shaper.curve = makeSoftClipCurve(1.0);
+        aud.shaper.connect(aud.filter);
+
+        aud.osc = aud.ctx.createOscillator();
+        aud.osc.type = 'sine';
+        aud.osc.connect(aud.shaper);
+
+        // FM modulator oscillator -> osc.frequency
+        aud.modOsc = aud.ctx.createOscillator();
+        aud.modGain = aud.ctx.createGain();
+        aud.modGain.gain.value = 0;
+        aud.modOsc.connect(aud.modGain);
+        aud.modGain.connect(aud.osc.frequency);
+
+        // Gentle noise buffer for oscillator collapse (Stage 3 A*beta < 1)
+        const buf = aud.ctx.createBuffer(1, aud.ctx.sampleRate, aud.ctx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * 0.25;
+        aud.noise = aud.ctx.createBufferSource();
+        aud.noise.buffer = buf;
+        aud.noise.loop = true;
+        aud.noiseGain = aud.ctx.createGain();
+        aud.noiseGain.gain.value = 0;
+        aud.noise.connect(aud.noiseGain);
+        aud.noiseGain.connect(aud.master);
+
+        aud.osc.start();
+        aud.modOsc.start();
+        aud.noise.start();
+      }
+
+      function syncAudio() {
+        if (!S.soundOn) {
+          if (aud.ctx && aud.master) {
+            aud.master.gain.setTargetAtTime(0, aud.ctx.currentTime, 0.04);
+          }
+          return;
+        }
+        try {
+          initAudioGraph();
+          if (aud.ctx.state === 'suspended') aud.ctx.resume();
+          const now = aud.ctx.currentTime;
+          const fc = getFcMHz();
+
+          aud.noiseGain.gain.setTargetAtTime(0, now, 0.04);
+
+          if (S.stage === 1) {
+            aud.filter.type = 'lowpass';
+            aud.filter.frequency.setTargetAtTime(3200, now, 0.04);
+            aud.modGain.gain.setTargetAtTime(0, now, 0.04);
+            aud.osc.type = S.wave === 'square' ? 'square' : (S.wave === 'dual' ? 'sawtooth' : 'sine');
+            const fAud = 160 + S.fm * 34;
+            aud.osc.frequency.setTargetAtTime(fAud, now, 0.03);
+            const clipRatio = Math.max(1, (S.drive * S.gain) / 3.4);
+            aud.shaper.curve = makeSoftClipCurve(Math.min(8, clipRatio * 1.4));
+            aud.master.gain.setTargetAtTime(0.05, now, 0.04);
+          } else if (S.stage === 2) {
+            aud.osc.type = 'sawtooth'; // harmonic rich so bandpass sweep is clearly audible
+            aud.modGain.gain.setTargetAtTime(0, now, 0.04);
+            aud.shaper.curve = makeSoftClipCurve(1.0);
+            const fInAud = 240 + (S.fin - 88) * 32;
+            const fTankAud = 240 + (fc - 88) * 32;
+            aud.osc.frequency.setTargetAtTime(Math.max(150, fInAud), now, 0.03);
+            aud.filter.type = 'bandpass';
+            aud.filter.frequency.setTargetAtTime(Math.max(160, Math.min(2000, fTankAud)), now, 0.03);
+            aud.filter.Q.setTargetAtTime(Math.max(1, S.Q * 0.25), now, 0.03);
+            const h = tankH(S.fin, fc, S.Q);
+            aud.master.gain.setTargetAtTime(0.015 + h * 0.055, now, 0.04);
+          } else if (S.stage === 3) {
+            aud.filter.type = 'allpass';
+            aud.modGain.gain.setTargetAtTime(0, now, 0.04);
+            aud.shaper.curve = makeSoftClipCurve(1.0);
+            aud.osc.type = 'sine';
+            const fCarAud = 300 + (fc - 88) * 28;
+            aud.osc.frequency.setTargetAtTime(Math.max(220, Math.min(1100, fCarAud)), now, 0.03);
+            if (S.loopGain >= 1.0) {
+              aud.master.gain.setTargetAtTime(0.05, now, 0.05);
+            } else {
+              aud.master.gain.setTargetAtTime(0.035, now, 0.05);
+              aud.noiseGain.gain.setTargetAtTime(0.35, now, 0.05);
+              aud.osc.frequency.setTargetAtTime(10, now, 0.1);
+            }
+          } else {
+            // Stages 4–5: Real FM vibrato synthesis!
+            aud.filter.type = 'allpass';
+            aud.shaper.curve = makeSoftClipCurve(1.0);
+            aud.osc.type = 'sine';
+            aud.modOsc.type = 'sine';
+            const fCarAud = 340 + (fc - 88) * 22;
+            aud.osc.frequency.setTargetAtTime(Math.max(240, Math.min(950, fCarAud)), now, 0.03);
+            aud.modOsc.frequency.setTargetAtTime(1.5 + S.fm * 0.75, now, 0.03);
+            aud.modGain.gain.setTargetAtTime(S.df * 2.8, now, 0.03);
+            aud.master.gain.setTargetAtTime(0.055, now, 0.04);
+          }
+        } catch (e) {
+          S.soundOn = false;
+        }
+      }
+
+      // =======================================================================
+      // TOP-LEFT: LIVE MORPHING ANIMATED CIRCUIT SCHEMATIC (SVG + TP PROBES)
+      // =======================================================================
+      function svgEl(tag, attrs = {}) {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+        return el;
+      }
+
+      function drawResV(p, x, y1, y2, c) {
+        const my = (y1 + y2) / 2, sy = my - 16, ey = my + 16;
+        p.appendChild(svgEl('line', { x1: x, y1, x2: x, y2: sy, stroke: c, 'stroke-width': 2 }));
+        p.appendChild(svgEl('path', {
+          d: `M ${x} ${sy} l -5 2.7 l 10 5.3 l -10 5.3 l 10 5.3 l -10 5.3 l 10 5.3 l -5 2.8`,
+          fill: 'none', stroke: c, 'stroke-width': 2.1, 'stroke-linejoin': 'round'
+        }));
+        p.appendChild(svgEl('line', { x1: x, y1: ey, x2: x, y2, stroke: c, 'stroke-width': 2 }));
+      }
+
+      function drawCapH(p, x1, x2, y, c) {
+        const mx = (x1 + x2) / 2;
+        p.appendChild(svgEl('line', { x1, y1: y, x2: mx - 4, y2: y, stroke: c, 'stroke-width': 2 }));
+        p.appendChild(svgEl('line', { x1: mx - 4, y1: y - 10, x2: mx - 4, y2: y + 10, stroke: c, 'stroke-width': 2.4 }));
+        p.appendChild(svgEl('line', { x1: mx + 4, y1: y - 10, x2: mx + 4, y2: y + 10, stroke: c, 'stroke-width': 2.4 }));
+        p.appendChild(svgEl('line', { x1: mx + 4, y1: y, x2: x2, y2: y, stroke: c, 'stroke-width': 2 }));
+      }
+
+      function drawCapV(p, x, y1, y2, c, variable = false) {
+        const my = (y1 + y2) / 2;
+        p.appendChild(svgEl('line', { x1: x, y1, x2: x, y2: my - 4, stroke: c, 'stroke-width': 2 }));
+        p.appendChild(svgEl('line', { x1: x - 10, y1: my - 4, x2: x + 10, y2: my - 4, stroke: c, 'stroke-width': 2.4 }));
+        p.appendChild(svgEl('line', { x1: x - 10, y1: my + 4, x2: x + 10, y2: my + 4, stroke: c, 'stroke-width': 2.4 }));
+        p.appendChild(svgEl('line', { x1: x, y1: my + 4, x2: x, y2, stroke: c, 'stroke-width': 2 }));
+        if (variable) {
+          p.appendChild(svgEl('line', { x1: x - 12, y1: my + 11, x2: x + 12, y2: my - 11, stroke: '#fbbf24', 'stroke-width': 1.7 }));
+          p.appendChild(svgEl('polygon', { points: `${x + 13},${my - 12} ${x + 7},${my - 11} ${x + 11},${my - 6}`, fill: '#fbbf24' }));
+        }
+      }
+
+      function drawIndV(p, x, y1, y2, c) {
+        const my = (y1 + y2) / 2, sy = my - 20, ey = my + 20;
+        p.appendChild(svgEl('line', { x1: x, y1, x2: x, y2: sy, stroke: c, 'stroke-width': 2 }));
+        const d = `M ${x} ${sy} A 5 5 0 0 1 ${x} ${sy + 10} A 5 5 0 0 1 ${x} ${sy + 20} A 5 5 0 0 1 ${x} ${sy + 30} A 5 5 0 0 1 ${x} ${ey}`;
+        p.appendChild(svgEl('path', { d, fill: 'none', stroke: c, 'stroke-width': 2.3 }));
+        p.appendChild(svgEl('line', { x1: x, y1: ey, x2: x, y2, stroke: c, 'stroke-width': 2 }));
+      }
+
+      function drawGnd(p, x, y) {
+        p.appendChild(svgEl('line', { x1: x, y1: y, x2: x, y2: y + 7, stroke: '#64748b', 'stroke-width': 2 }));
+        p.appendChild(svgEl('line', { x1: x - 11, y1: y + 7, x2: x + 11, y2: y + 7, stroke: '#64748b', 'stroke-width': 2 }));
+        p.appendChild(svgEl('line', { x1: x - 6, y1: y + 12, x2: x + 6, y2: y + 12, stroke: '#64748b', 'stroke-width': 1.8 }));
+      }
+
+      function svgTxt(p, x, y, str, color = '#cbd5e1', size = 10.5, anchor = 'start') {
+        const t = svgEl('text', {
+          x, y, fill: color,
+          'font-family': 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+          'font-size': size, 'font-weight': 700, 'text-anchor': anchor
+        });
+        t.textContent = str;
+        p.appendChild(t);
+      }
+
+      function addProbeNode(svg, id, x, y, color) {
+        const g = svgEl('g', { class: 'tp-node', 'data-tp': id });
+        g.appendChild(svgEl('circle', { cx: x, cy: y, r: 12, fill: 'transparent' }));
+        g.appendChild(svgEl('circle', {
+          class: 'tp-ring', cx: x, cy: y, r: 6.5,
+          fill: '#070b12', stroke: color, 'stroke-width': 1.9
+        }));
+        g.appendChild(svgEl('circle', { cx: x, cy: y, r: 2.3, fill: color }));
+        svgTxt(g, x, y - 10, id, color, 9.2, 'middle');
+
+        const activate = () => {
+          S.activeProbe = { id, xPct: (x / 660) * 100, yPct: (y / 320) * 100 };
+          updateProbeHudPosition();
+        };
+        g.addEventListener('mouseenter', activate);
+        g.addEventListener('click', (e) => { e.stopPropagation(); activate(); });
+        g.addEventListener('mouseleave', () => {
+          S.activeProbe = null;
+          document.getElementById('probeHud').classList.remove('show');
+        });
+        svg.appendChild(g);
+      }
+
+      function renderSchematic() {
+        const host = document.getElementById('schematicHost');
+        const st = S.stage;
+        const fc = getFcMHz().toFixed(1);
+        const oscAlive = (st !== 3) || (S.loopGain >= 1.0);
+
+        const svg = svgEl('svg', {
+          class: 'schematic-svg',
+          viewBox: '0 0 660 320',
+          xmlns: SVG_NS
+        });
+
+        // Subtle engineering grid
+        const defs = svgEl('defs');
+        const pat = svgEl('pattern', { id: 'gPat', width: 20, height: 20, patternUnits: 'userSpaceOnUse' });
+        pat.appendChild(svgEl('path', { d: 'M 20 0 L 0 0 0 20', fill: 'none', stroke: '#101829', 'stroke-width': 1 }));
+        defs.appendChild(pat);
+        svg.appendChild(defs);
+
+        svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 660, height: 320, fill: '#070b12' }));
+        svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 660, height: 320, fill: 'url(#gPat)' }));
+
+        const yVcc = 30, yGnd = 282, xBias = 192, xQ = 306, yB = 176, yC = 132, yE = 216;
+        const xCE = xQ + 10; // 316
+
+        // Rails
+        svg.appendChild(svgEl('line', { x1: 185, y1: yVcc, x2: st === 5 ? 512 : 410, y2: yVcc, stroke: '#f87171', 'stroke-width': 2 }));
+        svgTxt(svg, 192, 20, '+9V', '#f87171', 10.5, 'middle');
+        svg.appendChild(svgEl('line', { x1: 58, y1: yGnd, x2: st === 5 ? 580 : 445, y2: yGnd, stroke: '#475569', 'stroke-width': 2 }));
+        drawGnd(svg, 268, yGnd);
+
+        // 1. INPUT SOURCE (Stage 1, 2, 4, 5)
+        if (st !== 3) {
+          const isAudio = (st === 1 || st >= 4);
+          const col = isAudio ? '#fbbf24' : '#22d3ee';
+          if (st === 4) {
+            svg.appendChild(svgEl('rect', { x: 24, y: 142, width: 142, height: 68, rx: 9, fill: 'rgba(244,114,182,0.1)', stroke: '#f472b6', 'stroke-width': 1.4, 'stroke-dasharray': '4,3', class: 'new-halo' }));
+          }
+          svg.appendChild(svgEl('circle', { cx: 60, cy: yB, r: 17, fill: '#0d1421', stroke: col, 'stroke-width': 2.2 }));
+          svg.appendChild(svgEl('path', { d: 'M 50 176 Q 55 166 60 176 T 70 176', fill: 'none', stroke: col, 'stroke-width': 2 }));
+          svg.appendChild(svgEl('line', { x1: 60, y1: yB + 17, x2: 60, y2: yGnd, stroke: '#64748b', 'stroke-width': 1.8 }));
+          svgTxt(svg, 60, 152, st >= 4 ? 'MIC' : (st === 2 ? 'RF IN' : 'VIN'), col, 10.5, 'middle');
+          svgTxt(svg, 60, 206, isAudio ? `${S.fm.toFixed(0)}kHz` : `${S.fin.toFixed(0)}MHz`, col, 9, 'middle');
+
+          drawCapH(svg, 77, xBias, yB, col);
+          svgTxt(svg, 134, yB - 13, st >= 4 ? 'Caudio' : 'Cin', col, 10, 'middle');
+
+          // Animated input pulses entering base
+          svg.appendChild(svgEl('line', {
+            x1: 80, y1: yB, x2: xQ - 20, y2: yB,
+            stroke: st >= 4 ? '#f472b6' : col,
+            'stroke-width': 2.2, 'stroke-dasharray': '5,10',
+            class: isAudio ? 'pulse-flow-slow' : 'pulse-flow', opacity: 0.85
+          }));
+        } else {
+          // Stage 3: No external input badge
+          svg.appendChild(svgEl('rect', { x: 34, y: 160, width: 112, height: 32, rx: 6, fill: 'rgba(52,211,153,0.08)', stroke: '#34d399', 'stroke-width': 1.2, 'stroke-dasharray': '3,3' }));
+          svgTxt(svg, 90, 180, 'NO RF INPUT', '#34d399', 10, 'middle');
+        }
+
+        // 2. BIAS DIVIDER R1 / R2
+        drawResV(svg, xBias, yVcc, yB, '#64748b');
+        svgTxt(svg, xBias - 11, 104, 'R1', '#94a3b8', 10, 'end');
+        drawResV(svg, xBias, yB, yGnd, '#64748b');
+        svgTxt(svg, xBias - 11, 232, 'R2', '#94a3b8', 10, 'end');
+        svg.appendChild(svgEl('circle', { cx: xBias, cy: yB, r: 3.2, fill: '#94a3b8' }));
+        svg.appendChild(svgEl('line', { x1: xBias, y1: yB, x2: xQ - 12, y2: yB, stroke: '#94a3b8', 'stroke-width': 2 }));
+
+        // 3. BASE RF BYPASS Cb (Stage 3+)
+        if (st >= 3) {
+          const xCb = 236;
+          if (st === 3) {
+            svg.appendChild(svgEl('rect', { x: xCb - 18, y: 196, width: 42, height: 70, rx: 7, fill: 'rgba(52,211,153,0.1)', stroke: '#34d399', 'stroke-width': 1.3, 'stroke-dasharray': '4,3', class: 'new-halo' }));
+          }
+          svg.appendChild(svgEl('circle', { cx: xCb, cy: yB, r: 3.2, fill: '#34d399' }));
+          drawCapV(svg, xCb, yB, yGnd, '#34d399');
+          svgTxt(svg, xCb + 13, 232, 'Cb', '#34d399', 10);
+        }
+
+        // 4. BJT Q1 (2N3904)
+        svg.appendChild(svgEl('circle', { cx: xQ, cy: yB, r: 23, fill: '#0b1422', stroke: st >= 4 ? '#f472b6' : '#22d3ee', 'stroke-width': 2.2 }));
+        svg.appendChild(svgEl('line', { x1: xQ - 9, y1: yB - 12, x2: xQ - 9, y2: yB + 12, stroke: '#e2e8f0', 'stroke-width': 2.8 }));
+        svg.appendChild(svgEl('line', { x1: xQ - 23, y1: yB, x2: xQ - 9, y2: yB, stroke: '#e2e8f0', 'stroke-width': 2 }));
+        svg.appendChild(svgEl('line', { x1: xQ - 9, y1: yB - 6, x2: xCE, y2: yB - 18, stroke: '#e2e8f0', 'stroke-width': 2.1 }));
+        svg.appendChild(svgEl('line', { x1: xCE, y1: yB - 18, x2: xCE, y2: yC, stroke: '#22d3ee', 'stroke-width': 2.2 }));
+        svg.appendChild(svgEl('line', { x1: xQ - 9, y1: yB + 6, x2: xCE, y2: yB + 18, stroke: '#e2e8f0', 'stroke-width': 2.1 }));
+        svg.appendChild(svgEl('polygon', { points: `${xCE - 1},${yB + 17} ${xCE - 8},${yB + 16} ${xCE - 4},${yB + 10}`, fill: '#e2e8f0' }));
+        svg.appendChild(svgEl('line', { x1: xCE, y1: yB + 18, x2: xCE, y2: yE, stroke: '#e2e8f0', 'stroke-width': 2.1 }));
+        svgTxt(svg, xQ - 22, yB - 18, 'Q1', '#22d3ee', 11.5, 'end');
+
+        // Varactor Junction Pulse in Stage 4+
+        if (st >= 4) {
+          svg.appendChild(svgEl('path', {
+            d: `M ${xQ - 12} ${yB - 8} Q ${xQ - 4} ${yC + 10} ${xCE - 2} ${yC + 6}`,
+            fill: 'none', stroke: '#f472b6', 'stroke-width': 2, 'stroke-dasharray': '3,2', class: 'new-halo'
+          }));
+          svgTxt(svg, xQ - 8, yC + 12, 'ΔCcb', '#f472b6', 9.5, 'end');
+        }
+
+        // 5. EMITTER Re & Ce (Ce only in Stages 1–2)
+        drawResV(svg, xCE, yE, yGnd, '#64748b');
+        svgTxt(svg, xCE - 11, 254, 'Re', '#94a3b8', 10, 'end');
+
+        if (st <= 2) {
+          const xCe = 368;
+          svg.appendChild(svgEl('line', { x1: xCE, y1: yE, x2: xCe, y2: yE, stroke: '#64748b', 'stroke-width': 1.8 }));
+          svg.appendChild(svgEl('circle', { cx: xCE, cy: yE, r: 3, fill: '#64748b' }));
+          drawCapV(svg, xCe, yE, yGnd, '#64748b');
+          svgTxt(svg, xCe + 12, 254, 'Ce', '#94a3b8', 10);
+        }
+
+        // 6. COLLECTOR LOAD: Rc (Stage 1) vs PARALLEL LC TANK (Stage 2+)
+        if (st === 1) {
+          drawResV(svg, xCE, yVcc, yC, '#22d3ee');
+          svgTxt(svg, xCE + 13, 82, 'Rc', '#22d3ee', 11.5);
+        } else {
+          const xL = xCE, xC = 374;
+          if (st === 2) {
+            // Glow highlight around new LC tank + ghosted Rc
+            svg.appendChild(svgEl('rect', { x: xL - 22, y: 42, width: 102, height: 78, rx: 9, fill: 'rgba(52,211,153,0.1)', stroke: '#34d399', 'stroke-width': 1.5, 'stroke-dasharray': '4,3', class: 'new-halo' }));
+            svgTxt(svg, 260, 78, 'Rc', '#f87171', 10.5, 'middle');
+            svg.appendChild(svgEl('line', { x1: 248, y1: 75, x2: 272, y2: 75, stroke: '#f87171', 'stroke-width': 1.6 }));
+          }
+          svg.appendChild(svgEl('line', { x1: xL, y1: yVcc, x2: xC, y2: yVcc, stroke: '#f87171', 'stroke-width': 2 }));
+          svg.appendChild(svgEl('line', { x1: xL, y1: yC, x2: xC, y2: yC, stroke: '#34d399', 'stroke-width': 2.2 }));
+          svg.appendChild(svgEl('circle', { cx: xL, cy: yC, r: 3.4, fill: '#34d399' }));
+
+          drawIndV(svg, xL, yVcc, yC, '#34d399');
+          svgTxt(svg, xL - 10, 82, 'L', '#34d399', 11, 'end');
+          drawCapV(svg, xC, yVcc, yC, '#34d399', true);
+          svgTxt(svg, xC + 14, 78, 'Ctank', '#34d399', 10.5);
+          svgTxt(svg, xC + 14, 92, `${fc}MHz`, '#22d3ee', 9.5);
+        }
+
+        // 7. COLPITTS POSITIVE FEEDBACK LOOP Cfb (Stage 3+)
+        if (st >= 3) {
+          const xFb = 412;
+          if (st === 3) {
+            svg.appendChild(svgEl('rect', { x: xFb - 18, y: 140, width: 58, height: 72, rx: 8, fill: 'rgba(52,211,153,0.11)', stroke: '#34d399', 'stroke-width': 1.5, 'stroke-dasharray': '4,3', class: 'new-halo' }));
+          }
+          const fbColor = oscAlive ? '#34d399' : '#f87171';
+          svg.appendChild(svgEl('line', { x1: 374, y1: yC, x2: xFb, y2: yC, stroke: fbColor, 'stroke-width': 2 }));
+          drawCapV(svg, xFb, yC, yE, fbColor);
+          svg.appendChild(svgEl('line', { x1: xFb, y1: yE, x2: xCE, y2: yE, stroke: fbColor, 'stroke-width': 2 }));
+          svg.appendChild(svgEl('circle', { cx: xCE, cy: yE, r: 3.4, fill: fbColor }));
+
+          if (oscAlive) {
+            svg.appendChild(svgEl('path', {
+              d: `M 378 ${yC} L ${xFb} ${yC} L ${xFb} ${yE} L ${xCE + 4} ${yE}`,
+              fill: 'none', stroke: '#6ee7b7', 'stroke-width': 2.4, 'stroke-dasharray': '5,9', class: 'pulse-flow'
+            }));
+          }
+          svgTxt(svg, xFb + 12, 174, 'Cfb', fbColor, 10.5);
+          svgTxt(svg, xFb + 12, 187, oscAlive ? '360°' : 'OFF', fbColor, 9);
+        }
+
+        // 8. OUTPUT / RF BUFFER + QUARTER-WAVE ANTENNA (Stage 5)
+        const xTap = st === 1 ? xCE : (st >= 3 ? 412 : 374);
+        if (st <= 4) {
+          svg.appendChild(svgEl('circle', { cx: xTap, cy: yC, r: 3.4, fill: '#22d3ee' }));
+          drawCapH(svg, xTap, xTap + 95, yC, '#22d3ee');
+          if (oscAlive) {
+            svg.appendChild(svgEl('line', {
+              x1: xTap + 5, y1: yC, x2: xTap + 94, y2: yC,
+              stroke: '#22d3ee', 'stroke-width': 2.3, 'stroke-dasharray': '5,10', class: 'pulse-flow'
+            }));
+          }
+          svg.appendChild(svgEl('circle', { cx: xTap + 98, cy: yC, r: 5, fill: '#070b12', stroke: '#22d3ee', 'stroke-width': 2.2 }));
+          svgTxt(svg, xTap + 46, yC - 13, 'Cout', '#22d3ee', 10, 'middle');
+          svgTxt(svg, xTap + 110, yC + 4, st === 4 ? 'FM OUT' : 'VOUT', '#22d3ee', 11);
+        } else {
+          // Glowing Stage 5 Buffer + Antenna block
+          svg.appendChild(svgEl('rect', { x: 472, y: 50, width: 172, height: 118, rx: 10, fill: 'rgba(52,211,153,0.08)', stroke: '#34d399', 'stroke-width': 1.4, 'stroke-dasharray': '4,3', class: 'new-halo' }));
+          svg.appendChild(svgEl('circle', { cx: 412, cy: yC, r: 3.4, fill: '#22d3ee' }));
+          drawCapH(svg, 412, 480, yC, '#22d3ee');
+          svgTxt(svg, 446, yC - 13, 'Cant', '#22d3ee', 10, 'middle');
+
+          // RF Buffer triangle
+          svg.appendChild(svgEl('polygon', { points: `480,${yC - 21} 480,${yC + 21} 532,${yC}`, fill: '#0f2136', stroke: '#22d3ee', 'stroke-width': 2.2 }));
+          svg.appendChild(svgEl('line', { x1: 500, y1: yVcc, x2: 500, y2: yC - 12, stroke: '#f87171', 'stroke-width': 1.5, 'stroke-dasharray': '3,2' }));
+          svgTxt(svg, 498, yC + 4, 'BUF', '#22d3ee', 9.5, 'middle');
+
+          // Antenna Feed + λ/4 Whip + Animated EM Arcs
+          svg.appendChild(svgEl('line', { x1: 532, y1: yC, x2: 572, y2: yC, stroke: '#22d3ee', 'stroke-width': 2.2 }));
+          svg.appendChild(svgEl('line', { x1: 572, y1: yC, x2: 572, y2: 68, stroke: '#34d399', 'stroke-width': 2.8 }));
+          svg.appendChild(svgEl('polyline', { points: '560,68 572,83 584,68', fill: 'none', stroke: '#34d399', 'stroke-width': 2.1 }));
+          svg.appendChild(svgEl('circle', { cx: 572, cy: 66, r: 3.5, fill: '#22d3ee' }));
+
+          // Animated EM wavefront arcs
+          svg.appendChild(svgEl('path', { d: 'M 588 58 A 18 18 0 0 1 588 92', fill: 'none', stroke: '#22d3ee', 'stroke-linecap': 'round', class: 'em-1' }));
+          svg.appendChild(svgEl('path', { d: 'M 601 49 A 32 32 0 0 1 601 101', fill: 'none', stroke: '#34d399', 'stroke-linecap': 'round', class: 'em-2' }));
+          svg.appendChild(svgEl('path', { d: 'M 615 40 A 46 46 0 0 1 615 110', fill: 'none', stroke: '#f472b6', 'stroke-linecap': 'round', class: 'em-3' }));
+
+          svgTxt(svg, 572, 154, 'λ/4 ANT', '#34d399', 10, 'middle');
+        }
+
+        // 9. INTERACTIVE TEST-POINT PROBES (TP1, TP2, TP3, TP4)
+        addProbeNode(svg, 'TP1', 104, yB, '#fbbf24');
+        addProbeNode(svg, 'TP2', xQ - 34, yB, '#f472b6');
+        addProbeNode(svg, 'TP3', xCE + 26, yC, '#22d3ee');
+        addProbeNode(svg, 'TP4', st === 5 ? 552 : xTap + 88, yC, '#34d399');
+
+        host.innerHTML = '';
+        host.appendChild(svg);
+      }
+
+      function updateProbeHudPosition() {
+        const hud = document.getElementById('probeHud');
+        if (!S.activeProbe) { hud.classList.remove('show'); return; }
+        hud.style.left = `${Math.max(15, Math.min(85, S.activeProbe.xPct))}%`;
+        hud.style.top = `${Math.max(24, S.activeProbe.yPct)}%`;
+        hud.classList.add('show');
+      }
+
+      function renderProbeMiniScope() {
+        if (!S.activeProbe) return;
+        const c = document.getElementById('probeCanvas');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height, mid = h / 2;
+        ctx.fillStyle = '#05080e';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(51,65,85,0.4)';
+        ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(w, mid); ctx.stroke();
+
+        const id = S.activeProbe.id;
+        const st = S.stage;
+        let color = '#22d3ee', labelVal = '';
+
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i < w; i++) {
+          const u = i / (w - 1);
+          let yNorm = 0;
+
+          if (id === 'TP1') {
+            color = '#fbbf24';
+            if (st === 3) { yNorm = 0; labelVal = '0.0 V'; }
+            else if (st === 2) { yNorm = 0.45 * Math.sin(2 * Math.PI * 6 * u + S.t * 4); labelVal = `${S.fin.toFixed(0)} MHz`; }
+            else { yNorm = 0.55 * evalBaseband(2 * Math.PI * 2 * u + S.t * 2); labelVal = `${(S.drive * 2).toFixed(1)} Vpp`; }
+          } else if (id === 'TP2') {
+            color = '#f472b6';
+            if (st === 3) { yNorm = 0.04 * Math.sin(40 * u); labelVal = 'RF GND'; }
+            else if (st >= 4) { yNorm = 0.55 * Math.cos(2 * Math.PI * 2 * u + S.t * 2); labelVal = `ΔCcb ±${(S.df * 0.01).toFixed(2)}pF`; }
+            else if (st === 2) { yNorm = 0.45 * Math.sin(2 * Math.PI * 6 * u + S.t * 4); labelVal = 'BASE RF'; }
+            else { yNorm = 0.5 * evalBaseband(2 * Math.PI * 2 * u + S.t * 2); labelVal = '1.6V DC+AC'; }
+          } else {
+            // TP3 (Collector) or TP4 (Output / Antenna)
+            color = id === 'TP4' ? '#34d399' : '#22d3ee';
+            if (st === 1) {
+              const v = evalBjtOut(S.drive * evalBaseband(2 * Math.PI * 2 * u + S.t * 2));
+              yNorm = v / 4.2;
+              labelVal = `${(Math.min(3.8, S.drive * S.gain) * 2).toFixed(1)} Vpp`;
+            } else if (st === 2) {
+              const hm = tankH(S.fin, getFcMHz(), S.Q);
+              yNorm = -0.82 * hm * Math.sin(2 * Math.PI * 7 * u + S.t * 4);
+              labelVal = `${(hm * 100).toFixed(0)}% PEAK`;
+            } else if (st === 3) {
+              yNorm = 0.8 * S.oscAmp * Math.sin(2 * Math.PI * 8 * u + S.t * 5);
+              labelVal = S.loopGain >= 1 ? `${getFcMHz().toFixed(1)} MHz` : 'NO OSC';
+            } else {
+              const mod = Math.cos(2 * Math.PI * 1.5 * u + S.t * 1.5);
+              const ph = 2 * Math.PI * (7 * u + (S.df / 35) * Math.sin(2 * Math.PI * 1.5 * u + S.t * 1.5)) + S.t * 4;
+              yNorm = 0.8 * Math.sin(ph);
+              labelVal = id === 'TP4' && st === 5 ? `TX ${getFcMHz().toFixed(1)}MHz` : `FM ±${S.df.toFixed(0)}kHz`;
+            }
+          }
+          const py = mid - yNorm * (h * 0.41);
+          if (i === 0) ctx.moveTo(i, py); else ctx.lineTo(i, py);
+        }
+        ctx.strokeStyle = color;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 5;
+        ctx.stroke();
+
+        document.getElementById('probeId').textContent = id;
+        document.getElementById('probeVal').textContent = labelVal;
+      }
+
+      // =======================================================================
+      // HIGH-DPI CANVAS HELPER
+      // =======================================================================
+      function prepCanvas(canvas, wrapId) {
+        const wrap = document.getElementById(wrapId);
+        if (!wrap) return null;
+        const r = wrap.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const w = Math.max(220, Math.floor(r.width));
+        const h = Math.max(160, Math.floor(r.height));
+        const tw = Math.floor(w * dpr), th = Math.floor(h * dpr);
+        if (canvas.width !== tw || canvas.height !== th) {
+          canvas.width = tw; canvas.height = th;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        return { ctx, w, h };
+      }
+
+      function drawGrid(ctx, w, h, cols, rows, pL, pR, pT, pB) {
+        const pw = w - pL - pR, ph = h - pT - pB;
+        ctx.fillStyle = '#070b12';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(35, 48, 74, 0.55)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let i = 0; i <= cols; i++) {
+          const x = Math.round(pL + (i / cols) * pw) + 0.5;
+          ctx.moveTo(x, pT); ctx.lineTo(x, pT + ph);
+        }
+        for (let j = 0; j <= rows; j++) {
+          const y = Math.round(pT + (j / rows) * ph) + 0.5;
+          ctx.moveTo(pL, y); ctx.lineTo(pL + pw, y);
+        }
+        ctx.stroke();
+      }
+
+      // =======================================================================
+      // BOTTOM-LEFT: STAGE-SPECIFIC "LIVE PHYSICS INSIDE" VISUALIZER
+      // =======================================================================
+      function renderPhysicsCanvas() {
+        const p = prepCanvas(document.getElementById('physCanvas'), 'physWrap');
+        if (!p) return;
+        const { ctx, w, h } = p;
+        const st = S.stage;
+        const bL = document.getElementById('physBadgeL');
+        const bR = document.getElementById('physBadgeR');
+
+        ctx.fillStyle = '#070b12';
+        ctx.fillRect(0, 0, w, h);
+
+        // ---------------------------------------------------------------------
+        // STAGE 1: FOURIER DECOMPOSITION — ROTATING EPICYCLES + STACKED HARMONICS
+        // ---------------------------------------------------------------------
+        if (st === 1) {
+          const harms = S.fftHarmonics;
+          const isClip = S.drive * S.gain > 3.55;
+          bL.textContent = `PHASOR EPICYCLES (${harms.length} HARMONICS)`;
+          bL.className = 'hud-badge cyan';
+          bR.textContent = isClip ? 'CLIPPING HARMONICS' : `${S.wave.toUpperCase()} SUM`;
+          bR.className = isClip ? 'hud-badge red' : 'hud-badge emerald';
+
+          // Left Zone: Rotating Phasor Epicycles
+          const cx0 = w * 0.23;
+          const cy0 = h * 0.54;
+          const radScale = Math.min(w * 0.14, h * 0.29) / 4.2;
+          const omega = S.t * 1.45;
+
+          // Divider
+          ctx.strokeStyle = 'rgba(35,48,74,0.6)';
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(w * 0.44, 28); ctx.lineTo(w * 0.44, h - 10); ctx.stroke();
+          ctx.setLineDash([]);
+
+          let px = cx0, py = cy0;
+          harms.forEach((hm) => {
+            const r = hm.amp * radScale;
+            const ang = hm.k * omega + hm.phase;
+            // Orbit circle
+            ctx.strokeStyle = hm.color;
+            ctx.globalAlpha = 0.28;
+            ctx.lineWidth = 1.3;
+            ctx.beginPath(); ctx.arc(px, py, Math.max(1.5, r), 0, Math.PI * 2); ctx.stroke();
+
+            // Phasor vector arm
+            const nx = px + r * Math.cos(ang);
+            const ny = py - r * Math.sin(ang);
+            ctx.globalAlpha = 1;
+            ctx.lineWidth = 2.1;
+            ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(nx, ny); ctx.stroke();
+            ctx.fillStyle = hm.color;
+            ctx.beginPath(); ctx.arc(nx, ny, 2.8, 0, Math.PI * 2); ctx.fill();
+            px = nx; py = ny;
+          });
+
+          // Right-Top: Stacked Individual Harmonic Waves
+          const wx0 = w * 0.47, wxW = w * 0.49;
+          const topHarms = harms.slice(0, 4);
+          const rowH = (h * 0.46) / Math.max(1, topHarms.length);
+
+          topHarms.forEach((hm, idx) => {
+            const ry = 36 + idx * rowH + rowH * 0.5;
+            const ampPx = Math.min(rowH * 0.4, hm.amp * radScale * 0.65);
+
+            // Harmonic label tag
+            ctx.fillStyle = hm.color;
+            ctx.font = '800 10px ui-monospace, monospace';
+            ctx.textAlign = 'left';
+            ctx.fillText(`${hm.k}f`, wx0, ry - ampPx - 2);
+
+            ctx.strokeStyle = hm.color;
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            for (let i = 0; i <= 90; i++) {
+              const u = i / 90;
+              const x = wx0 + 22 + u * (wxW - 24);
+              const val = Math.sin(hm.k * (omega - u * Math.PI * 2.2) + hm.phase);
+              const y = ry - val * ampPx;
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          });
+
+          // Right-Bottom: Composite Sum Wave connected directly to Epicycle tip!
+          const sumY = h * 0.78;
+          const sumX0 = wx0 + 22, sumW = wxW - 24;
+
+          // Connecting projector beam from epicycle tip -> composite wave start
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(sumX0, sumY + (py - cy0)); ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = '#f1f5f9';
+          ctx.font = '800 10px ui-monospace, monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText('Σ', wx0 + 2, sumY + 3);
+
+          ctx.save();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2.4;
+          ctx.shadowColor = '#22d3ee';
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          for (let i = 0; i <= 120; i++) {
+            const u = i / 120;
+            const x = sumX0 + u * sumW;
+            let sVal = 0;
+            for (const hm of harms) {
+              sVal += hm.amp * Math.sin(hm.k * (omega - u * Math.PI * 2.2) + hm.phase);
+            }
+            const y = sumY - sVal * radScale;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          // Glowing tip dot
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath(); ctx.arc(sumX0, sumY + (py - cy0), 4, 0, Math.PI * 2); ctx.fill();
+
+        // ---------------------------------------------------------------------
+        // STAGE 2: LC TANK ENERGY SLOSH (E-FIELD CAPACITOR <-> B-FIELD COIL)
+        // ---------------------------------------------------------------------
+        } else if (st === 2) {
+          const fc = getFcMHz();
+          const hMag = tankH(S.fin, fc, S.Q);
+          bL.textContent = 'E-FIELD (C) ⇄ B-FIELD (L)';
+          bL.className = 'hud-badge emerald';
+          bR.textContent = hMag > 0.88 ? 'RESONANCE LOCK!' : `SWING ${(hMag * 100).toFixed(0)}%`;
+          bR.className = hMag > 0.88 ? 'hud-badge emerald' : 'hud-badge cyan';
+
+          // Visual slosh phase speed scales with fc
+          const sloshPhi = S.t * (1.8 + (fc - 88) * 0.06);
+          const vCap = Math.cos(sloshPhi) * (0.22 + 0.78 * hMag);  // E-field amplitude
+          const iInd = Math.sin(sloshPhi) * (0.22 + 0.78 * hMag);  // B-field amplitude
+
+          const capX = w * 0.25, indX = w * 0.60, midY = h * 0.54;
+          const topY = midY - 62, botY = midY + 62;
+
+          // Connecting tank bus wires
+          ctx.strokeStyle = '#33476b';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(capX, topY); ctx.lineTo(indX, topY);
+          ctx.moveTo(capX, botY); ctx.lineTo(indX, botY);
+          ctx.stroke();
+
+          // Animated current arrows along top/bottom wires proportional to iInd
+          if (Math.abs(iInd) > 0.08) {
+            const dir = iInd > 0 ? 1 : -1;
+            ctx.fillStyle = '#fbbf24';
+            ctx.globalAlpha = Math.min(1, Math.abs(iInd) * 1.1);
+            for (let k = 0; k < 3; k++) {
+              const frac = (((S.t * 0.9 * dir + k / 3) % 1) + 1) % 1;
+              const ax = capX + 20 + frac * (indX - capX - 40);
+              // Top arrow
+              ctx.beginPath();
+              ctx.moveTo(ax + dir * 7, topY);
+              ctx.lineTo(ax - dir * 5, topY - 5);
+              ctx.lineTo(ax - dir * 5, topY + 5);
+              ctx.fill();
+              // Bottom arrow (opposite)
+              ctx.beginPath();
+              ctx.moveTo(ax - dir * 7, botY);
+              ctx.lineTo(ax + dir * 5, botY - 5);
+              ctx.lineTo(ax + dir * 5, botY + 5);
+              ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+          }
+
+          // --- CAPACITOR CROSS-SECTION (Left) ---
+          const plateW = 76, gap = 36;
+          ctx.strokeStyle = '#22d3ee';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(capX, topY); ctx.lineTo(capX, midY - gap / 2);
+          ctx.moveTo(capX, botY); ctx.lineTo(capX, midY + gap / 2);
+          ctx.stroke();
+
+          // Glowing plates
+          const eAlpha = Math.abs(vCap);
+          ctx.fillStyle = vCap >= 0 ? `rgba(34,211,238,${0.35 + eAlpha * 0.65})` : `rgba(244,114,182,${0.35 + eAlpha * 0.65})`;
+          ctx.fillRect(capX - plateW / 2, midY - gap / 2 - 6, plateW, 6);
+          ctx.fillStyle = vCap >= 0 ? `rgba(244,114,182,${0.35 + eAlpha * 0.65})` : `rgba(34,211,238,${0.35 + eAlpha * 0.65})`;
+          ctx.fillRect(capX - plateW / 2, midY + gap / 2, plateW, 6);
+
+          // Electric field arrows between plates
+          if (eAlpha > 0.06) {
+            const eDir = vCap >= 0 ? 1 : -1;
+            ctx.strokeStyle = '#22d3ee';
+            ctx.fillStyle = '#22d3ee';
+            ctx.lineWidth = 1.6 + eAlpha * 1.4;
+            ctx.globalAlpha = eAlpha;
+            for (let k = -2; k <= 2; k++) {
+              const fx = capX + k * 14;
+              const yA = midY - eDir * (gap / 2 - 4);
+              const yB = midY + eDir * (gap / 2 - 4);
+              ctx.beginPath(); ctx.moveTo(fx, yA); ctx.lineTo(fx, yB); ctx.stroke();
+              ctx.beginPath();
+              ctx.moveTo(fx, yB);
+              ctx.lineTo(fx - 3.5, yB - eDir * 6);
+              ctx.lineTo(fx + 3.5, yB - eDir * 6);
+              ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+          }
+          ctx.fillStyle = '#22d3ee';
+          ctx.font = '800 11px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`C = ${S.C_pF.toFixed(1)} pF`, capX, botY + 20);
+          ctx.fillText('E-FIELD', capX, topY - 10);
+
+          // --- INDUCTOR COIL & MAGNETIC FLUX RINGS (Middle-Right) ---
+          const bAlpha = Math.abs(iInd);
+          // Expanding / Contracting Emerald Magnetic Flux Loops
+          if (bAlpha > 0.05) {
+            ctx.save();
+            ctx.strokeStyle = '#34d399';
+            ctx.shadowColor = '#34d399';
+            ctx.shadowBlur = 10 * bAlpha;
+            for (let r = 1; r <= 3; r++) {
+              const rx = (22 + r * 18) * (0.45 + 0.65 * bAlpha);
+              const ry = (34 + r * 14) * (0.55 + 0.5 * bAlpha);
+              ctx.globalAlpha = (1 - r * 0.22) * bAlpha;
+              ctx.lineWidth = 2.2 - r * 0.4;
+              ctx.beginPath();
+              ctx.ellipse(indX, midY, rx, ry, 0, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          // Coil wire turns
+          ctx.strokeStyle = '#34d399';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(indX, topY); ctx.lineTo(indX, midY - 36);
+          for (let k = 0; k < 5; k++) {
+            const cy = midY - 36 + k * 14.4 + 7.2;
+            ctx.arc(indX, cy, 8, -Math.PI / 2, Math.PI / 2, false);
+          }
+          ctx.lineTo(indX, botY);
+          ctx.stroke();
+
+          ctx.fillStyle = '#34d399';
+          ctx.font = '800 11px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`L = ${S.L_nH} nH`, indX, botY + 20);
+          ctx.fillText('B-FIELD', indX, topY - 10);
+
+          // --- RIGHT SIDE: LIVE RESONANCE & ENERGY METER ---
+          const mx = w * 0.85, barH = h * 0.56, barY0 = h * 0.25;
+          ctx.fillStyle = '#101829';
+          ctx.strokeStyle = '#23304a';
+          ctx.lineWidth = 1.5;
+          ctx.fillRect(mx - 14, barY0, 28, barH);
+          ctx.strokeRect(mx - 14, barY0, 28, barH);
+
+          const fillH = barH * hMag;
+          const grad = ctx.createLinearGradient(0, barY0 + barH, 0, barY0);
+          grad.addColorStop(0, '#22d3ee');
+          grad.addColorStop(1, '#34d399');
+          ctx.fillStyle = grad;
+          ctx.fillRect(mx - 11, barY0 + barH - fillH, 22, fillH);
+
+          ctx.fillStyle = '#f1f5f9';
+          ctx.font = '800 10px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('PEAK', mx, barY0 - 7);
+          ctx.fillStyle = hMag > 0.85 ? '#34d399' : '#fbbf24';
+          ctx.fillText(`${(hMag * 100).toFixed(0)}%`, mx, barY0 + barH + 16);
+
+        // ---------------------------------------------------------------------
+        // STAGE 3: BARKHAUSEN POSITIVE FEEDBACK LOOP + OSCILLATION GROWTH METER
+        // ---------------------------------------------------------------------
+        } else if (st === 3) {
+          const alive = S.loopGain >= 1.0;
+          bL.textContent = alive ? 'BARKHAUSEN LOCK • 360°' : 'DAMPED • A·β < 1';
+          bL.className = alive ? 'hud-badge emerald' : 'hud-badge red';
+          bR.textContent = `A·β = ${S.loopGain.toFixed(2)}`;
+          bR.className = alive ? 'hud-badge emerald' : 'hud-badge red';
+
+          // Left Half: Circular Feedback Phase Ring
+          const cx = w * 0.30, cy = h * 0.54;
+          const R = Math.min(w * 0.19, h * 0.32);
+
+          // Main feedback track circle
+          ctx.strokeStyle = alive ? 'rgba(52, 211, 153, 0.35)' : 'rgba(248, 113, 113, 0.3)';
+          ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+          // Orbiting glowing energy packets around feedback ring
+          const packetCount = 6;
+          const pktSpeed = alive ? 1.8 : 0.45;
+          for (let k = 0; k < packetCount; k++) {
+            const ang = (S.t * pktSpeed + (k * Math.PI * 2) / packetCount) % (Math.PI * 2);
+            const px = cx + R * Math.cos(ang);
+            const py = cy + R * Math.sin(ang);
+            const pCol = ang < Math.PI ? '#34d399' : '#22d3ee';
+            ctx.save();
+            ctx.fillStyle = alive ? pCol : '#f87171';
+            ctx.globalAlpha = alive ? 0.95 : 0.35;
+            ctx.shadowColor = ctx.fillStyle;
+            ctx.shadowBlur = 10;
+            ctx.beginPath(); ctx.arc(px, py, alive ? 4.8 : 3.2, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+
+          // Top Node: Q1 Amplifier (+180° / Gain)
+          ctx.fillStyle = '#0f1c2e';
+          ctx.strokeStyle = '#22d3ee';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(cx - 56, cy - R - 18, 112, 30, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#22d3ee';
+          ctx.font = '800 10.5px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('Q1 AMP • 180°', cx, cy - R + 1);
+
+          // Bottom Node: LC + Cfb Network (+180° Shift)
+          ctx.fillStyle = '#0e221c';
+          ctx.strokeStyle = '#34d399';
+          ctx.beginPath(); ctx.roundRect(cx - 58, cy + R - 12, 116, 30, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#34d399';
+          ctx.fillText('LC+Cfb • +180°', cx, cy + R + 7);
+
+          // Center Phase Alignment Badge
+          ctx.fillStyle = alive ? '#34d399' : '#f87171';
+          ctx.font = '800 15px ui-monospace, monospace';
+          ctx.fillText(alive ? '360°' : 'DECAY', cx, cy - 2);
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '700 9.5px ui-monospace, monospace';
+          ctx.fillText(alive ? 'IN-PHASE' : 'A·β < 1', cx, cy + 14);
+
+          // Right Half: Live Oscillation Startup / Collapse Envelope Strip
+          const gx0 = w * 0.56, gw = w * 0.40, gy0 = 44, gh = h - 72;
+          drawGrid(ctx, gx0 + gw, gy0 + gh, 6, 4, gx0, 0, gy0, 0);
+          ctx.strokeStyle = '#23304a';
+          ctx.strokeRect(gx0, gy0, gw, gh);
+
+          const midY = gy0 + gh / 2;
+          ctx.save();
+          ctx.strokeStyle = alive ? '#34d399' : '#f87171';
+          ctx.lineWidth = 2.1;
+          ctx.shadowColor = ctx.strokeStyle;
+          ctx.shadowBlur = 7;
+          ctx.beginPath();
+          const len = S.oscHistory.length;
+          for (let i = 0; i < len; i++) {
+            const u = i / (len - 1);
+            const x = gx0 + u * gw;
+            const env = S.oscHistory[i];
+            const val = env * Math.sin(u * Math.PI * 16 + S.t * 9) + (1 - env) * 0.04 * Math.sin(i * 19.7);
+            const y = midY - val * (gh * 0.41);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '800 10px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('OSCILLATION ENVELOPE', gx0 + gw / 2, gy0 + gh + 16);
+
+        // ---------------------------------------------------------------------
+        // STAGE 4: FM VARACTOR JUNCTION SQUEEZE (Ccb DEPLETION ZONE <-> RF WAVE)
+        // ---------------------------------------------------------------------
+        } else if (st === 4) {
+          const beta = getBeta();
+          bL.textContent = 'BJT Ccb VARACTOR SQUEEZE';
+          bL.className = 'hud-badge magenta';
+          bR.textContent = `β = ${beta.toFixed(2)}`;
+          bR.className = 'hud-badge cyan';
+
+          // Live slow audio instantaneous value in [-1, 1]
+          const audioVal = Math.cos(S.t * (0.9 + S.fm * 0.14));
+          const devNorm = S.df / 75; // 0..1
+
+          // Left Zone: Microscopic Collector-Base Semiconductor Cutaway
+          const jx = w * 0.06, jy = 46, jw = w * 0.38, jh = h - 86;
+          const depFrac = 0.28 + audioVal * (0.17 * Math.max(0.25, devNorm)); // Depletion width widens/narrows
+          const depW = jw * depFrac;
+          const depX = jx + (jw - depW) / 2;
+
+          // P-type (Base) left block
+          ctx.fillStyle = 'rgba(34, 211, 238, 0.16)';
+          ctx.fillRect(jx, jy, depX - jx, jh);
+          // N-type (Collector) right block
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.16)';
+          ctx.fillRect(depX + depW, jy, (jx + jw) - (depX + depW), jh);
+
+          // Glowing Pulsing Depletion Layer (Dielectric gap of Ccb!)
+          const depGrad = ctx.createLinearGradient(depX, 0, depX + depW, 0);
+          depGrad.addColorStop(0, 'rgba(244, 114, 182, 0.45)');
+          depGrad.addColorStop(0.5, 'rgba(244, 114, 182, 0.16)');
+          depGrad.addColorStop(1, 'rgba(244, 114, 182, 0.45)');
+          ctx.fillStyle = depGrad;
+          ctx.fillRect(depX, jy, depW, jh);
+
+          // Junction border
+          ctx.strokeStyle = '#34476b';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(jx, jy, jw, jh);
+          ctx.strokeStyle = '#f472b6';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(depX, jy); ctx.lineTo(depX, jy + jh);
+          ctx.moveTo(depX + depW, jy); ctx.lineTo(depX + depW, jy + jh);
+          ctx.stroke();
+
+          // Arrows showing squeeze/widen
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = '800 10.5px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('BASE (P)', jx + (depX - jx) / 2, jy + jh / 2 + 4);
+          ctx.fillStyle = '#34d399';
+          ctx.fillText('COLL (N)', depX + depW + ((jx + jw) - (depX + depW)) / 2, jy + jh / 2 + 4);
+          ctx.fillStyle = '#f472b6';
+          ctx.fillText('Ccb', jx + jw / 2, jy + 22);
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillText(audioVal >= 0 ? 'WIDE → ↓C → ↑f' : 'THIN → ↑C → ↓f', jx + jw / 2, jy + jh + 18);
+
+          // Right Zone: Live Synchronized Audio Wave (Top) + Stretched/Compressed RF Wave (Bottom)
+          const rx0 = w * 0.49, rw = w * 0.47;
+          const ay = h * 0.34, rfy = h * 0.72;
+
+          // Audio wave
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          for (let i = 0; i <= 110; i++) {
+            const u = i / 110;
+            const x = rx0 + u * rw;
+            const m = Math.cos(S.t * (0.9 + S.fm * 0.14) - u * Math.PI * 2.4);
+            const y = ay - m * 28;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = '800 9.5px ui-monospace, monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText('AUDIO m(t)', rx0, ay - 34);
+
+          // Synchronized FM wave whose color shifts Cyan (stretched) -> Magenta (compressed)
+          let phaseSum = S.t * 6;
+          const pts = 180;
+          const du = 1 / pts;
+          for (let i = 0; i < pts; i++) {
+            const u = i * du;
+            const m = Math.cos(S.t * (0.9 + S.fm * 0.14) - u * Math.PI * 2.4);
+            const fInst = 9 + m * (6.8 * Math.max(0.05, devNorm));
+            const nextPhase = phaseSum + 2 * Math.PI * fInst * du;
+            const x1 = rx0 + u * rw, y1 = rfy - Math.sin(phaseSum) * 32;
+            const x2 = rx0 + (u + du) * rw, y2 = rfy - Math.sin(nextPhase) * 32;
+            ctx.strokeStyle = m > 0.15 ? '#f472b6' : (m < -0.15 ? '#22d3ee' : '#a78bfa');
+            ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+            phaseSum = nextPhase;
+          }
+          ctx.fillStyle = '#22d3ee';
+          ctx.fillText('FM RF WAVE  (STRETCH ⇄ COMPRESS)', rx0, rfy - 38);
+
+        // ---------------------------------------------------------------------
+        // STAGE 5: QUARTER-WAVE ANTENNA STANDING WAVES + PROPAGATING EM RINGS
+        // ---------------------------------------------------------------------
+        } else {
+          const fc = getFcMHz();
+          const antCm = ((C_LIGHT / (fc * 1e6)) * 25).toFixed(1);
+          bL.textContent = 'λ/4 STANDING I & V + EM WAVES';
+          bL.className = 'hud-badge emerald';
+          bR.textContent = `WHIP = ${antCm} cm`;
+          bR.className = 'hud-badge cyan';
+
+          const ax = w * 0.24;
+          const baseY = h * 0.84;
+          const tipY = h * 0.19;
+          const rodH = baseY - tipY;
+
+          // Ground plane
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(ax - 54, baseY); ctx.lineTo(ax + 54, baseY); ctx.stroke();
+          ctx.fillStyle = '#64748b';
+          ctx.font = '800 9.5px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('GND PLANE', ax, baseY + 15);
+
+          // Expanding 2D Electromagnetic Wavefront Rings radiating outward!
+          // Spacing compresses/expands with live FM modulation!
+          const maxR = w * 0.85;
+          const ringCount = 14;
+          const devRatio = S.df / 75;
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, 0, w, baseY);
+          ctx.clip();
+
+          for (let k = 0; k < ringCount; k++) {
+            const prog = ((S.t * 0.42 + k / ringCount) % 1);
+            const baseRadius = 18 + prog * maxR;
+            // Apply FM spatial compression/expansion ripple to ring radius
+            const fmWave = Math.sin(prog * Math.PI * 4 - S.t * (1.2 + S.fm * 0.1));
+            const r = Math.max(8, baseRadius + fmWave * 14 * devRatio);
+            const alpha = Math.pow(1 - prog, 1.3) * 0.85;
+            const col = fmWave > 0.2 ? '#f472b6' : (fmWave < -0.2 ? '#22d3ee' : '#34d399');
+
+            ctx.strokeStyle = col;
+            ctx.globalAlpha = alpha;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.arc(ax, baseY - rodH * 0.45, r, -Math.PI, 0);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // Quarter-wave vertical antenna mast
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(ax, baseY); ctx.lineTo(ax, tipY); ctx.stroke();
+          ctx.fillStyle = '#34d399';
+          ctx.beginPath(); ctx.arc(ax, tipY, 4.5, 0, Math.PI * 2); ctx.fill();
+
+          // Standing Current Envelope (I, Cyan: Max at base, 0 at tip)
+          const oscPhase = Math.sin(S.t * 5.2);
+          ctx.save();
+          ctx.strokeStyle = '#22d3ee';
+          ctx.fillStyle = 'rgba(34, 211, 238, 0.2)';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(ax, baseY);
+          for (let i = 0; i <= 40; i++) {
+            const u = i / 40; // 0 = base, 1 = tip
+            const envI = Math.cos(u * Math.PI / 2) * oscPhase * 36;
+            ctx.lineTo(ax + envI, baseY - u * rodH);
+          }
+          ctx.lineTo(ax, tipY);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Standing Voltage Envelope (V, Yellow: 0 at base, Max at tip, 90° phase shifted)
+          const oscPhaseV = Math.cos(S.t * 5.2);
+          ctx.strokeStyle = '#fbbf24';
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.18)';
+          ctx.beginPath();
+          ctx.moveTo(ax, baseY);
+          for (let i = 0; i <= 40; i++) {
+            const u = i / 40;
+            const envV = Math.sin(u * Math.PI / 2) * oscPhaseV * 36;
+            ctx.lineTo(ax - envV, baseY - u * rodH);
+          }
+          ctx.lineTo(ax, tipY);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          // Compact Rod Labels
+          ctx.font = '800 10px ui-monospace, monospace';
+          ctx.fillStyle = '#fbbf24';
+          ctx.textAlign = 'right';
+          ctx.fillText('V MAX', ax - 14, tipY + 6);
+          ctx.fillStyle = '#22d3ee';
+          ctx.textAlign = 'left';
+          ctx.fillText('I MAX', ax + 14, baseY - 8);
+          ctx.fillStyle = '#f472b6';
+          ctx.textAlign = 'right';
+          ctx.fillText('FM EM WAVEFRONTS →', w - 12, h - 12);
+        }
+
+        ctx.restore();
+      }
+
+      // =======================================================================
+      // TOP-RIGHT: DIGITAL STORAGE OSCILLOSCOPE v(t)
+      // =======================================================================
+      function renderScope() {
+        const p = prepCanvas(document.getElementById('scopeCanvas'), 'scopeWrap');
+        if (!p) return;
+        const { ctx, w, h } = p;
+
+        const pL = 8, pR = 8, pT = 26, pB = 16;
+        const pw = w - pL - pR, ph = h - pT - pB;
+        drawGrid(ctx, w, h, 10, 8, pL, pR, pT, pB);
+
+        const midY = pT + ph / 2;
+        const sy = (ph * 0.42) / 4.2;
+        const N = Math.max(320, Math.floor(pw * 1.4));
+        const st = S.stage;
+        const fc = getFcMHz();
+
+        const bL = document.getElementById('scopeBadgeL');
+        const bR = document.getElementById('scopeBadgeR');
+        bL.textContent = S.paused ? 'HOLD' : 'RUN • AUTO';
+
+        function strokeWave(arr, color, lw = 2.1, alpha = 1) {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = lw;
+          ctx.shadowColor = color;
+          ctx.shadowBlur = 7;
+          ctx.beginPath();
+          for (let i = 0; i < arr.length; i++) {
+            const x = pL + (i / (arr.length - 1)) * pw;
+            const y = midY - arr[i] * sy;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        const c1 = new Float64Array(N), c2 = new Float64Array(N);
+
+        if (st === 1) {
+          const cyc = (1.6 + S.fm * 0.15) / S.zoom;
+          const clipped = S.drive * S.gain > 3.55;
+          if (clipped) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.7)';
+            ctx.setLineDash([5, 4]);
+            const yt = midY - 3.8 * sy, yb = midY + 3.8 * sy;
+            ctx.beginPath();
+            ctx.moveTo(pL, yt); ctx.lineTo(pL + pw, yt);
+            ctx.moveTo(pL, yb); ctx.lineTo(pL + pw, yb);
+            ctx.stroke();
+            ctx.restore();
+          }
+          for (let i = 0; i < N; i++) {
+            const phi = 2 * Math.PI * cyc * (i / (N - 1)) + S.t * 1.6;
+            const vin = S.drive * evalBaseband(phi);
+            c1[i] = vin;
+            c2[i] = evalBjtOut(vin);
+          }
+          bR.textContent = clipped ? 'RAIL CLIP!' : `180° INV • ${S.gain.toFixed(1)}×`;
+          bR.className = clipped ? 'hud-badge red' : 'hud-badge cyan';
+          if (S.ch1) strokeWave(c1, '#fbbf24', 1.9, 0.9);
+          if (S.ch2) strokeWave(c2, '#22d3ee', 2.3, 1);
+
+        } else if (st === 2) {
+          const hm = tankH(S.fin, fc, S.Q);
+          const cyc = (6.5 + (S.fin - 88) * 0.35) / S.zoom;
+          for (let i = 0; i < N; i++) {
+            const phi = 2 * Math.PI * cyc * (i / (N - 1)) + S.t * 2.5;
+            const vin = 0.85 * Math.sin(phi);
+            c1[i] = vin;
+            c2[i] = -vin * 4.1 * hm;
+          }
+          bR.textContent = `${S.fin.toFixed(1)} MHz • ${(hm * 100).toFixed(0)}%`;
+          bR.className = hm > 0.85 ? 'hud-badge emerald' : 'hud-badge cyan';
+          if (S.ch1) strokeWave(c1, '#fbbf24', 1.6, 0.8);
+          if (S.ch2) strokeWave(c2, '#22d3ee', 2.3, 1);
+
+        } else if (st === 3) {
+          const cyc = (8.5 + (fc - 88) * 0.4) / S.zoom;
+          for (let i = 0; i < N; i++) {
+            const u = i / (N - 1);
+            const noise = (1 - S.oscAmp) * 0.14 * Math.sin(i * 23.1 + S.t * 40);
+            c2[i] = 3.2 * S.oscAmp * Math.sin(2 * Math.PI * cyc * u + S.t * 3.0) + noise;
+          }
+          bR.textContent = S.loopGain >= 1 ? `CW ${fc.toFixed(1)} MHz` : 'NO OSCILLATION';
+          bR.className = S.loopGain >= 1 ? 'hud-badge emerald' : 'hud-badge red';
+          if (S.ch2) strokeWave(c2, S.loopGain >= 1 ? '#34d399' : '#f87171', 2.3, 1);
+
+        } else {
+          // Stages 4–5: FM Wave + Translucent Magenta Compression Shading
+          const modCyc = (1.5 + (S.fm - 1) * 0.08) / S.zoom;
+          const carCyc = (13.5 + (fc - 88) * 0.22) / S.zoom;
+          const visDf = Math.min(carCyc * 0.76, (S.df / 75) * carCyc * 0.74);
+
+          let cumP = S.t * 2.6;
+          const du = 1 / (N - 1);
+          // Density shading pass
+          const stripStep = 6;
+          for (let i = 0; i < N; i += stripStep) {
+            const u = i * du;
+            const m = Math.cos(2 * Math.PI * modCyc * u + S.t * 0.9);
+            if (S.df > 1 && m > 0.15) {
+              ctx.fillStyle = `rgba(244, 114, 182, ${m * 0.14 * (S.df / 75)})`;
+              ctx.fillRect(pL + u * pw, pT, (stripStep * du) * pw + 1, ph);
+            }
+          }
+
+          for (let i = 0; i < N; i++) {
+            const u = i * du;
+            const m = Math.cos(2 * Math.PI * modCyc * u + S.t * 0.9);
+            c1[i] = m * 2.3;
+            cumP += 2 * Math.PI * Math.max(1.5, carCyc + visDf * m) * du;
+            c2[i] = 3.2 * Math.sin(cumP);
+          }
+          bR.textContent = `FM ±${S.df.toFixed(1)} kHz`;
+          bR.className = 'hud-badge magenta';
+          if (S.ch1) strokeWave(c1, '#fbbf24', 1.8, 0.85);
+          if (S.ch2) strokeWave(c2, '#22d3ee', 2.1, 1);
+        }
+
+        ctx.restore();
+      }
+
+      // =======================================================================
+      // BOTTOM-RIGHT: SPECTRUM ANALYZER |V(f)|
+      // =======================================================================
+      function renderSpectrum() {
+        const p = prepCanvas(document.getElementById('specCanvas'), 'specWrap');
+        if (!p) return;
+        const { ctx, w, h } = p;
+
+        const pL = 38, pR = 12, pT = 26, pB = 22;
+        const pw = w - pL - pR, ph = h - pT - pB;
+        drawGrid(ctx, w, h, 10, 6, pL, pR, pT, pB);
+
+        const isDb = S.specScale === 'db';
+        const st = S.stage;
+        const fc = getFcMHz();
+        const bL = document.getElementById('specBadgeL');
+        const bR = document.getElementById('specBadgeR');
+        bR.style.display = 'none';
+
+        const yOf = (lin) => {
+          if (!isDb) return pT + ph - Math.max(0, Math.min(1.04, lin)) * (ph * 0.92);
+          const db = 20 * Math.log10(Math.max(1e-3, lin));
+          return pT + ph - Math.max(0, Math.min(1, (db + 60) / 60)) * (ph * 0.94);
+        };
+
+        // Y-Axis Ticks
+        ctx.fillStyle = '#64748b';
+        ctx.font = '700 9px ui-monospace, monospace';
+        ctx.textAlign = 'right';
+        const yTicks = isDb ? ['0dB', '-20', '-40', '-60'] : ['1.0', '0.67', '0.33', '0'];
+        yTicks.forEach((lbl, idx) => {
+          ctx.fillText(lbl, pL - 5, pT + (idx / 3) * ph + 3);
+        });
+
+        // STAGE 1: REAL 1024-PT RADIX-2 FFT COLOR-MATCHED TO EPICYCLES
+        if (st === 1 && S.fftBins) {
+          bL.textContent = '1024-PT FFT • HARMONICS';
+          const { mags, fs, N, maxF, maxBin } = S.fftBins;
+          let peak = 3.8;
+          for (let b = 1; b <= maxBin; b++) if (mags[b] > peak) peak = mags[b];
+
+          // Base continuous FFT trace
+          ctx.strokeStyle = 'rgba(34, 211, 238, 0.5)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          for (let b = 0; b <= maxBin; b++) {
+            const x = pL + (((b / N) * fs) / maxF) * pw;
+            const y = yOf(mags[b] / peak);
+            if (b === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          // Color-matched harmonic bars corresponding to the Fourier Epicycles
+          for (let k = 1; k <= 7; k++) {
+            const hf = S.fm * k;
+            if (hf > maxF - 1) continue;
+            const bin = Math.round((hf / fs) * N);
+            let lm = 0;
+            for (let b = Math.max(1, bin - 2); b <= Math.min(maxBin, bin + 2); b++) {
+              if (mags[b] > lm) lm = mags[b];
+            }
+            const rel = lm / peak;
+            if (rel > 0.03) {
+              const x = pL + (hf / maxF) * pw;
+              const y = yOf(rel);
+              const col = HARM_COLORS[k] || '#94a3b8';
+              ctx.save();
+              ctx.strokeStyle = col;
+              ctx.lineWidth = 3.4;
+              ctx.shadowColor = col;
+              ctx.shadowBlur = 8;
+              ctx.beginPath(); ctx.moveTo(x, pT + ph); ctx.lineTo(x, y); ctx.stroke();
+              ctx.fillStyle = col;
+              ctx.font = '800 9.5px ui-monospace, monospace';
+              ctx.textAlign = 'center';
+              ctx.fillText(`${k}f`, x, Math.max(pT + 10, y - 6));
+              ctx.restore();
+            }
+          }
+
+          if (S.drive * S.gain > 3.55 && S.wave === 'sine') {
+            bR.textContent = 'CLIP HARMONICS';
+            bR.className = 'hud-badge red';
+            bR.style.display = 'inline-block';
+          }
+
+          ctx.fillStyle = '#64748b';
+          ctx.textAlign = 'center';
+          for (let f = 0; f <= 60; f += 15) ctx.fillText(`${f}k`, pL + (f / maxF) * pw, h - 6);
+
+        // STAGE 2: LORENTZIAN LC BANDPASS FILTER H(f) + INPUT RF SPIKE
+        } else if (st === 2) {
+          bL.textContent = `LC |H(f)| • Q=${S.Q}`;
+          const fMin = 84, fMax = 112;
+          const fx = (f) => pL + ((f - fMin) / (fMax - fMin)) * pw;
+
+          // Translucent Emerald Bandpass Curve
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(pL, pT + ph);
+          for (let i = 0; i <= 200; i++) {
+            const f = fMin + (i / 200) * (fMax - fMin);
+            ctx.lineTo(fx(f), yOf(tankH(f, fc, S.Q)));
+          }
+          ctx.lineTo(pL + pw, pT + ph);
+          ctx.closePath();
+          const g = ctx.createLinearGradient(0, pT, 0, pT + ph);
+          g.addColorStop(0, 'rgba(52, 211, 153, 0.35)');
+          g.addColorStop(1, 'rgba(52, 211, 153, 0.02)');
+          ctx.fillStyle = g;
+          ctx.fill();
+
+          ctx.strokeStyle = '#34d399';
+          ctx.lineWidth = 2.3;
+          ctx.shadowColor = '#34d399';
+          ctx.shadowBlur = 7;
+          ctx.beginPath();
+          for (let i = 0; i <= 200; i++) {
+            const f = fMin + (i / 200) * (fMax - fMin);
+            const x = fx(f), y = yOf(tankH(f, fc, S.Q));
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          // Live Input Spike & Attenuated Out-of-Band Spur Demo
+          const spurs = [
+            { f: S.fin, col: '#22d3ee', tag: 'fin' },
+            { f: S.fin - 6, col: 'rgba(251,191,36,0.55)', tag: 'NOISE' },
+            { f: S.fin + 6, col: 'rgba(251,191,36,0.55)', tag: 'NOISE' }
+          ];
+          spurs.forEach(sp => {
+            if (sp.f < fMin || sp.f > fMax) return;
+            const hm = tankH(sp.f, fc, S.Q);
+            const x = fx(sp.f), y = yOf(hm);
+            ctx.save();
+            ctx.strokeStyle = sp.col;
+            ctx.lineWidth = sp.tag === 'fin' ? 3 : 2;
+            ctx.beginPath(); ctx.moveTo(x, pT + ph); ctx.lineTo(x, y); ctx.stroke();
+            if (sp.tag === 'fin') {
+              ctx.fillStyle = '#fbbf24';
+              ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.restore();
+          });
+
+          ctx.fillStyle = '#64748b';
+          ctx.textAlign = 'center';
+          for (let f = 88; f <= 108; f += 4) ctx.fillText(`${f}M`, fx(f), h - 6);
+
+        // STAGE 3: PURE CARRIER SPIKE (OR COLLAPSED NOISE FLOOR IF A*beta < 1)
+        } else if (st === 3) {
+          bL.textContent = `CARRIER • fc=${fc.toFixed(1)} MHz`;
+          const fMin = 84, fMax = 112;
+          const fx = (f) => pL + ((f - fMin) / (fMax - fMin)) * pw;
+          const cx = fx(fc);
+
+          // Noise floor
+          ctx.strokeStyle = S.loopGain >= 1 ? 'rgba(52, 211, 153, 0.35)' : 'rgba(248, 113, 113, 0.45)';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          for (let i = 0; i <= 120; i++) {
+            const x = pL + (i / 120) * pw;
+            const n = 0.015 + 0.012 * Math.sin(i * 3.1 + S.t * 14);
+            const y = yOf(n);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          if (S.oscAmp > 0.06) {
+            const ty = yOf(0.96 * S.oscAmp);
+            ctx.save();
+            ctx.strokeStyle = '#34d399';
+            ctx.lineWidth = 3.4;
+            ctx.shadowColor = '#34d399';
+            ctx.shadowBlur = 12;
+            ctx.beginPath(); ctx.moveTo(cx, pT + ph); ctx.lineTo(cx, ty); ctx.stroke();
+            ctx.fillStyle = '#ecfdf5';
+            ctx.beginPath(); ctx.arc(cx, ty, 4, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+
+          if (S.loopGain < 1.0) {
+            bR.textContent = 'NO OSC (A·β < 1)';
+            bR.className = 'hud-badge red';
+            bR.style.display = 'inline-block';
+          }
+
+          ctx.fillStyle = '#64748b';
+          ctx.textAlign = 'center';
+          for (let f = 88; f <= 108; f += 4) ctx.fillText(`${f}M`, fx(f), h - 6);
+
+        // STAGES 4–5: EXACT BESSEL Jn(β) SIDEBANDS + CARSON'S BW CALIPER
+        } else {
+          const beta = getBeta();
+          const bw = 2 * (S.df + S.fm);
+          bL.textContent = `BESSEL Jₙ(β) • β=${beta.toFixed(2)}`;
+
+          const halfSpan = Math.max(45, Math.ceil((S.df + 3.2 * S.fm) / 10) * 10);
+          const ox = (offK) => pL + ((offK + halfSpan) / (2 * halfSpan)) * pw;
+
+          // Carson's BW shaded band & caliper
+          const xL = Math.max(pL, ox(-bw / 2)), xR = Math.min(pL + pw, ox(bw / 2));
+          ctx.fillStyle = 'rgba(244, 114, 182, 0.09)';
+          ctx.fillRect(xL, pT, xR - xL, ph);
+
+          const calY = pT + 12;
+          ctx.strokeStyle = '#f472b6';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(xL, calY - 4); ctx.lineTo(xL, calY + 4);
+          ctx.moveTo(xL, calY); ctx.lineTo(xR, calY);
+          ctx.moveTo(xR, calY - 4); ctx.lineTo(xR, calY + 4);
+          ctx.stroke();
+
+          ctx.fillStyle = '#f472b6';
+          ctx.font = '800 9.5px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`BW ${bw.toFixed(0)}kHz`, (xL + xR) / 2, calY - 4);
+
+          const j0 = Math.abs(besselJ(0, beta));
+          if (S.df > 1 && j0 < 0.045) {
+            bR.textContent = 'J₀ = 0 CARRIER NULL!';
+            bR.className = 'hud-badge magenta';
+            bR.style.display = 'inline-block';
+          }
+
+          const nMax = Math.min(18, Math.max(8, Math.ceil(halfSpan / S.fm)));
+          for (let n = -nMax; n <= nMax; n++) {
+            const off = n * S.fm;
+            if (Math.abs(off) > halfSpan) continue;
+            const amp = Math.abs(besselJ(n, beta));
+            if (amp < 0.008 && n !== 0) continue;
+
+            const x = ox(off), y = yOf(amp);
+            const isC = n === 0;
+            const col = isC ? '#fbbf24' : (Math.abs(n) % 2 === 1 ? '#f472b6' : '#22d3ee');
+
+            ctx.save();
+            ctx.strokeStyle = col;
+            ctx.lineWidth = isC ? 3.2 : 2.3;
+            ctx.shadowColor = col;
+            ctx.shadowBlur = 7;
+            ctx.beginPath(); ctx.moveTo(x, pT + ph); ctx.lineTo(x, y); ctx.stroke();
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(x, y, isC ? 3.6 : 2.6, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+
+          ctx.fillStyle = '#64748b';
+          ctx.textAlign = 'center';
+          [-halfSpan, -halfSpan / 2, 0, halfSpan / 2, halfSpan].forEach(off => {
+            const lbl = off === 0 ? `${fc.toFixed(1)}M` : `${off > 0 ? '+' : ''}${off.toFixed(0)}k`;
+            ctx.fillText(lbl, ox(off), h - 6);
+          });
+        }
+
+        ctx.restore();
+      }
+
+      // =======================================================================
+      // STAGE CONTROLS & LIVE FORMULAS
+      // =======================================================================
+      function buildDockControls() {
+        const dock = document.getElementById('dockControls');
+        const st = S.stage;
+
+        if (st === 1) {
+          dock.innerHTML = `
+            <div class="ctrl-slot wide">
+              <div class="ctrl-head"><span class="ctrl-name">WAVEFORM</span></div>
+              <div class="btn-strip" id="waveBtns">
+                <button type="button" class="wave-btn ${S.wave === 'sine' ? 'active' : ''}" data-w="sine">&#8767; SINE</button>
+                <button type="button" class="wave-btn ${S.wave === 'dual' ? 'active' : ''}" data-w="dual">&#8767;&#8767; DUAL</button>
+                <button type="button" class="wave-btn ${S.wave === 'square' ? 'active' : ''}" data-w="square">&#9093; SQUARE</button>
+              </div>
+            </div>
+            <div class="ctrl-slot">
+              <div class="ctrl-head"><span class="ctrl-name">GAIN |Av|</span><span class="ctrl-val" id="vGain">${S.gain.toFixed(1)}×</span></div>
+              <input type="range" class="knob-slider" id="sGain" aria-label="Amplifier gain" min="1" max="18" step="0.5" value="${S.gain}" />
+            </div>
+            <div class="ctrl-slot">
+              <div class="ctrl-head"><span class="ctrl-name">DRIVE</span><span class="ctrl-val" id="vDrive">${S.drive.toFixed(2)} V</span></div>
+              <input type="range" class="knob-slider yellow" id="sDrive" aria-label="Input voltage" min="0.1" max="1.5" step="0.05" value="${S.drive}" />
+            </div>
+            <div class="ctrl-slot">
+              <div class="ctrl-head"><span class="ctrl-name">FREQ fm</span><span class="ctrl-val" id="vFm">${S.fm.toFixed(1)} kHz</span></div>
+              <input type="range" class="knob-slider yellow" id="sFm" aria-label="Modulating frequency" min="1" max="15" step="0.5" value="${S.fm}" />
+            </div>
+          `;
+          dock.querySelectorAll('#waveBtns button').forEach(b => b.addEventListener('click', () => {
+            S.wave = b.dataset.w;
+            dock.querySelectorAll('#waveBtns button').forEach(x => x.classList.toggle('active', x === b));
+            computeStage1Fourier();
+            updateFormulas();
+            syncAudio();
+          }));
+          bindDockSlider('sGain', 'vGain', 'gain', v => `${v.toFixed(1)}×`, () => computeStage1Fourier());
+          bindDockSlider('sDrive', 'vDrive', 'drive', v => `${v.toFixed(2)} V`, () => computeStage1Fourier());
+          bindDockSlider('sFm', 'vFm', 'fm', v => `${v.toFixed(1)} kHz`, () => { computeStage1Fourier(); renderSchematic(); });
+
+        } else if (st === 2) {
+          dock.innerHTML = `
+            <div class="ctrl-slot">
+              <div class="ctrl-head"><span class="ctrl-name">L (nH)</span><span class="ctrl-val" id="vL">${S.L_nH} nH</span></div>
+              <input type="range" class="knob-slider emerald" id="sL" aria-label="Inductance" min="60" max="160" step="1" value="${S.L_nH}" />
+            </div>
+            <div class="ctrl-slot">
+              <div class="ctrl-head"><span class="ctrl-name">C (pF)</span><span class="ctrl-val" id="vC">${S.C_pF.toFixed(1)} pF</span></div>
+              <input type="range" class="knob-slider emerald" id="sC" aria-label="Capacitance" min="15" max="45" step="0.1" value="${S.C_pF}" />
+            </div>
+            <div class="ctrl-slot">
+              <div class="ctrl-head"><span class="ctrl-name">Q FACTOR</span><span class="ctrl-val" id="vQ">${S.Q}</span></div>
+              <input type="range" class="knob-slider" id="sQ" aria-label="Quality factor" min="5" max="65" step="1" value="${S.Q}" />
+            </div>
+            <div class="ctrl-slot">
+              <div class="ctrl-head"><span class="ctrl-name">RF fin</span><span class="ctrl-val" id="vFin">${S.fin.toFixed(1)} MHz</span></div>
+              <input type="range" class="knob-slider yellow" id="sFin" aria-label="RF input frequency" min="88" max="108" step="0.2" value="${S.fin}" />
+            </div>
+          `;
+          bindDockSlider('sL', 'vL', 'L_nH', v => `${v} nH`, () => renderSchematic());
+          bindDockSlider('sC', 'vC', 'C_pF', v => `${v.toFixed(1)} pF`, () => renderSchematic());
+          bindDockSlider('sQ', 'vQ', 'Q', v => `${v}`);
+          bindDockSlider('sFin', 'vFin', 'fin', v => `${v.toFixed(1)} MHz`, () => renderSchematic());
+
+        } else if (st === 3) {
+          dock.innerHTML = `
+            <div class="ctrl-slot wide">
+              <div class="ctrl-head"><span class="ctrl-name">LOOP GAIN A·β</span><span class="ctrl-val" id="vLg">${S.loopGain.toFixed(2)}</span></div>
+              <input type="range" class="knob-slider emerald" id="sLg" aria-label="Loop gain" min="0.5" max="2.0" step="0.05" value="${S.loopGain}" />
+            </div>
+            <div class="ctrl-slot">
+              <div class="ctrl-head"><span class="ctrl-name">L (nH)</span><span class="ctrl-val" id="vL">${S.L_nH} nH</span></div>
+              <input type="range" class="knob-slider emerald" id="sL" aria-label="Inductance" min="60" max="160" step="1" value="${S.L_nH}" />
+            </div>
+            <div class="ctrl-slot">
+              <div class="ctrl-head"><span class="ctrl-name">C (pF)</span><span class="ctrl-val" id="vC">${S.C_pF.toFixed(1)} pF</span></div>
+              <input type="range" class="knob-slider emerald" id="sC" aria-label="Capacitance" min="15" max="45" step="0.1" value="${S.C_pF}" />
+            </div>
+          `;
+          bindDockSlider('sLg', 'vLg', 'loopGain', v => `${v.toFixed(2)}`, () => renderSchematic());
+          bindDockSlider('sL', 'vL', 'L_nH', v => `${v} nH`, () => renderSchematic());
+          bindDockSlider('sC', 'vC', 'C_pF', v => `${v.toFixed(1)} pF`, () => renderSchematic());
+
+        } else {
+          dock.innerHTML = `
+            <div class="ctrl-slot">
+              <div class="ctrl-head"><span class="ctrl-name">AUDIO fm</span><span class="ctrl-val" id="vFm">${S.fm.toFixed(1)} kHz</span></div>
+              <input type="range" class="knob-slider yellow" id="sFm" aria-label="Modulating frequency" min="1" max="15" step="0.5" value="${S.fm}" />
+            </div>
+            <div class="ctrl-slot">
+              <div class="ctrl-head"><span class="ctrl-name">DEV Δf</span><span class="ctrl-val" id="vDf">${S.df.toFixed(1)} kHz</span></div>
+              <input type="range" class="knob-slider magenta" id="sDf" aria-label="Frequency deviation" min="0" max="75" step="0.05" value="${S.df}" />
+            </div>
+            <div class="ctrl-slot">
+              <div class="ctrl-head"><span class="ctrl-name">C (pF)</span><span class="ctrl-val" id="vC">${S.C_pF.toFixed(1)} pF</span></div>
+              <input type="range" class="knob-slider emerald" id="sC" aria-label="Capacitance" min="15" max="45" step="0.1" value="${S.C_pF}" />
+            </div>
+            <div class="ctrl-slot wide">
+              <div class="ctrl-head"><span class="ctrl-name">FM PRESETS</span></div>
+              <div class="btn-strip">
+                <button type="button" class="wave-btn mag-preset" id="pNb">NBFM β=0.4</button>
+                <button type="button" class="wave-btn mag-preset" id="pNull">NULL β=2.405</button>
+                <button type="button" class="wave-btn mag-preset" id="pWb">WBFM β=5.0</button>
+              </div>
+            </div>
+          `;
+          bindDockSlider('sFm', 'vFm', 'fm', v => `${v.toFixed(1)} kHz`, () => renderSchematic());
+          bindDockSlider('sDf', 'vDf', 'df', v => `${v.toFixed(1)} kHz`);
+          bindDockSlider('sC', 'vC', 'C_pF', v => `${v.toFixed(1)} pF`, () => renderSchematic());
+
+          document.getElementById('pNb').addEventListener('click', () => applyFmPreset(10, 4.0));
+          document.getElementById('pNull').addEventListener('click', () => applyFmPreset(10, 24.05));
+          document.getElementById('pWb').addEventListener('click', () => applyFmPreset(15, 75.0));
+        }
+      }
+
+      function applyFmPreset(fm, df) {
+        S.fm = fm; S.df = df;
+        const sFm = document.getElementById('sFm'), sDf = document.getElementById('sDf');
+        if (sFm) sFm.value = fm;
+        if (sDf) sDf.value = Math.min(75, df);
+        const vFm = document.getElementById('vFm'), vDf = document.getElementById('vDf');
+        if (vFm) vFm.textContent = `${fm.toFixed(1)} kHz`;
+        if (vDf) vDf.textContent = `${df.toFixed(1)} kHz`;
+        renderSchematic();
+        updateFormulas();
+        syncAudio();
+      }
+
+      function bindDockSlider(id, valId, key, fmt, onExtra) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', (e) => {
+          S[key] = parseFloat(e.target.value);
+          const vEl = document.getElementById(valId);
+          if (vEl) vEl.textContent = fmt(S[key]);
+          if (onExtra) onExtra();
+          updateFormulas();
+          syncAudio();
+        });
+      }
+
+      function updateFormulas() {
+        const strip = document.getElementById('formulaStrip');
+        const st = S.stage;
+        const fc = getFcMHz();
+        const beta = getBeta();
+        const bw = 2 * (S.df + S.fm);
+        const antCm = (C_LIGHT / (fc * 1e6)) * 25;
+
+        if (st === 1) {
+          const clip = S.drive * S.gain > 3.55;
+          const vOut = Math.min(3.8, S.drive * S.gain);
+          strip.innerHTML = `
+            <div class="fchip"><span class="sym">Av =</span><span class="num">-${S.gain.toFixed(1)}×</span></div>
+            <div class="fchip yellow"><span class="sym">Vout =</span><span class="num">${vOut.toFixed(2)} V</span></div>
+            <div class="fchip ${clip ? 'red' : 'emerald'}"><span class="sym">HARMONICS =</span><span class="num">${S.fftHarmonics.length}</span></div>
+          `;
+        } else if (st === 2) {
+          const hm = tankH(S.fin, fc, S.Q);
+          strip.innerHTML = `
+            <div class="fchip emerald"><span class="sym">fc = 1/(2π√LC) =</span><span class="num">${fc.toFixed(1)} MHz</span></div>
+            <div class="fchip"><span class="sym">BW = fc/Q =</span><span class="num">${(fc / S.Q).toFixed(2)} MHz</span></div>
+            <div class="fchip yellow"><span class="sym">|H(fin)| =</span><span class="num">${(hm * 100).toFixed(0)}%</span></div>
+          `;
+        } else if (st === 3) {
+          const ok = S.loopGain >= 1.0;
+          strip.innerHTML = `
+            <div class="fchip ${ok ? 'emerald' : 'red'}"><span class="sym">A·β =</span><span class="num">${S.loopGain.toFixed(2)} ${ok ? '≥ 1' : '< 1'}</span></div>
+            <div class="fchip"><span class="sym">∠A·β =</span><span class="num">360°</span></div>
+            <div class="fchip emerald"><span class="sym">fc = 1/(2π√LC) =</span><span class="num">${fc.toFixed(1)} MHz</span></div>
+          `;
+        } else if (st === 4) {
+          const j0 = besselJ(0, beta);
+          strip.innerHTML = `
+            <div class="fchip emerald"><span class="sym">fc =</span><span class="num">${fc.toFixed(1)} MHz</span></div>
+            <div class="fchip magenta"><span class="sym">β = Δf/fm =</span><span class="num">${beta.toFixed(2)}</span></div>
+            <div class="fchip"><span class="sym">BW = 2(Δf+fm) =</span><span class="num">${bw.toFixed(0)} kHz</span></div>
+            <div class="fchip yellow"><span class="sym">J₀(β) =</span><span class="num">${j0.toFixed(3)}</span></div>
+          `;
+        } else {
+          strip.innerHTML = `
+            <div class="fchip emerald"><span class="sym">fc =</span><span class="num">${fc.toFixed(1)} MHz</span></div>
+            <div class="fchip"><span class="sym">λ/4 =</span><span class="num">${antCm.toFixed(1)} cm</span></div>
+            <div class="fchip magenta"><span class="sym">β =</span><span class="num">${beta.toFixed(2)}</span></div>
+            <div class="fchip magenta"><span class="sym">BW =</span><span class="num">${bw.toFixed(0)} kHz</span></div>
+          `;
+        }
+      }
+
+      // =======================================================================
+      // STAGE SWITCHING
+      // =======================================================================
+      const STAGE_HEADERS = {
+        1: {
+          sch: 'Circuit · transistor amplifier',
+          phys: 'Physics · adding harmonics',
+          chips: `<span class="diff-chip rf">+ Q1 AMP</span><span class="diff-chip rf">+ Rc</span>`,
+          leg: `<span class="diff-chip rf">1f</span><span class="diff-chip mod">3f</span><span class="diff-chip add">5f</span>`
+        },
+        2: {
+          sch: 'Circuit · tuned amplifier',
+          phys: 'Physics · energy in an LC circuit',
+          chips: `<span class="diff-chip rem">- Rc</span><span class="diff-chip add">+ L // C</span>`,
+          leg: `<span class="diff-chip rf">E-FIELD</span><span class="diff-chip add">B-FIELD</span>`
+        },
+        3: {
+          sch: 'Circuit · Colpitts oscillator',
+          phys: 'Physics · feedback and oscillation',
+          chips: `<span class="diff-chip rem">- VIN</span><span class="diff-chip add">+ Cb</span><span class="diff-chip add">+ Cfb</span>`,
+          leg: `<span class="diff-chip add">360° LOCK</span><span class="diff-chip rf">A·β ≥ 1</span>`
+        },
+        4: {
+          sch: 'Circuit · FM modulator',
+          phys: 'Physics · changing capacitance',
+          chips: `<span class="diff-chip mod">+ MIC</span><span class="diff-chip mod">+ ΔCcb</span>`,
+          leg: `<span class="diff-chip mod">↑f COMP</span><span class="diff-chip rf">↓f STRETCH</span>`
+        },
+        5: {
+          sch: 'Circuit · FM transmitter',
+          phys: 'Physics · quarter-wave antenna',
+          chips: `<span class="diff-chip add">+ BUF</span><span class="diff-chip add">+ λ/4 ANT</span>`,
+          leg: `<span class="diff-chip rf">I WAVE</span><span class="diff-chip mod">EM FM</span>`
+        }
+      };
+
+      const EXPERIMENTS = [
+        {
+          title: 'Amplify a waveform',
+          tryIt: 'Keep Sine selected and raise the gain.',
+          watch: 'The output grows, then flattens at the peaks. New peaks in the spectrum show the distortion.',
+          next: 'Tune'
+        },
+        {
+          title: 'Tune an LC circuit',
+          tryIt: 'Adjust the input frequency until it is close to the resonant frequency (fc). Then increase Q.',
+          watch: 'The response is strongest near resonance. Higher Q narrows the range of frequencies the circuit passes.',
+          next: 'Oscillate'
+        },
+        {
+          title: 'Start an oscillator',
+          tryIt: 'Set loop gain below 1, then move it slightly above 1. Give the trace time to settle.',
+          watch: 'The oscillation dies away below 1. Above 1, a small signal grows into a steady waveform in this model.',
+          next: 'Modulate'
+        },
+        {
+          title: 'Put audio on a carrier',
+          tryIt: 'Keep audio frequency fixed and sweep the frequency deviation from zero upward.',
+          watch: 'The waveform bunches and spreads. Peaks appear on either side of the carrier as the occupied bandwidth grows.',
+          next: 'Transmit'
+        },
+        {
+          title: 'Match antenna length to frequency',
+          tryIt: 'Reduce the capacitance and compare the carrier frequency and quarter-wave length (λ/4) readouts.',
+          watch: 'The carrier frequency rises and the calculated quarter-wave length gets shorter.',
+          next: 'Start again'
+        }
+      ];
+
+      function setStage(stageNum) {
+        S.stage = Math.max(1, Math.min(5, Number(stageNum)));
+        const h = STAGE_HEADERS[S.stage];
+        const exercise = EXPERIMENTS[S.stage - 1];
+        document.getElementById('exerciseTitle').textContent = exercise.title;
+        document.getElementById('exerciseTry').textContent = exercise.tryIt;
+        document.getElementById('exerciseWatch').textContent = exercise.watch;
+        document.getElementById('nextStage').textContent = S.stage === EXPERIMENTS.length ? exercise.next : 'Next: ' + exercise.next;
+
+        const stagePills = document.getElementById('stagePills');
+        stagePills.querySelectorAll('.stage-pill').forEach(p => {
+          const ps = Number(p.dataset.stage);
+          p.classList.toggle('active', ps === S.stage);
+          p.setAttribute('aria-pressed', String(ps === S.stage));
+          if (ps === S.stage) stagePills.scrollLeft = p.offsetLeft - (stagePills.clientWidth - p.offsetWidth) / 2;
+        });
+
+        document.getElementById('schTitle').textContent = h.sch;
+        document.getElementById('physTitle').textContent = h.phys;
+        document.getElementById('schDiffChips').innerHTML = h.chips;
+        document.getElementById('physLegendChips').innerHTML = h.leg;
+
+        if (S.stage === 1) computeStage1Fourier();
+        if (S.stage === 3) {
+          // Trigger crisp startup animation from tiny seed noise!
+          S.oscAmp = 0.08;
+          S.oscHistory.fill(0.08);
+        }
+
+        renderSchematic();
+        buildDockControls();
+        updateFormulas();
+        syncAudio();
+      }
+
+      // =======================================================================
+      // WIRING STATIC UI & ANIMATION LOOP (60 FPS)
+      // =======================================================================
+      function wireStaticUI() {
+        document.getElementById('nextStage').addEventListener('click', () => {
+          stopAutoTour();
+          setStage(S.stage % EXPERIMENTS.length + 1);
+        });
+
+        document.querySelectorAll('.stage-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            stopAutoTour();
+            setStage(Number(btn.dataset.stage));
+          });
+        });
+
+        document.getElementById('btnAuto').addEventListener('click', () => {
+          if (S.autoTour) {
+            stopAutoTour();
+          } else {
+            S.autoTour = true;
+            const b = document.getElementById('btnAuto');
+            b.classList.add('auto-on');
+            b.setAttribute('aria-pressed', 'true');
+            b.textContent = 'Stop tour';
+            S.autoTimer = setInterval(() => setStage(S.stage >= 5 ? 1 : S.stage + 1), 5500);
+          }
+        });
+
+        document.getElementById('btnSound').addEventListener('click', (e) => {
+          S.soundOn = !S.soundOn;
+          e.currentTarget.classList.toggle('sound-on', S.soundOn);
+          e.currentTarget.setAttribute('aria-pressed', String(S.soundOn));
+          e.currentTarget.textContent = S.soundOn ? 'Mute' : 'Sound';
+          syncAudio();
+        });
+
+        // Scope buttons
+        document.getElementById('btnCh1').addEventListener('click', (e) => {
+          S.ch1 = !S.ch1;
+          e.currentTarget.classList.toggle('ch1-on', S.ch1);
+          e.currentTarget.setAttribute('aria-pressed', String(S.ch1));
+        });
+        document.getElementById('btnCh2').addEventListener('click', (e) => {
+          S.ch2 = !S.ch2;
+          e.currentTarget.classList.toggle('ch2-on', S.ch2);
+          e.currentTarget.setAttribute('aria-pressed', String(S.ch2));
+        });
+        document.getElementById('rngZoom').addEventListener('input', (e) => {
+          S.zoom = parseFloat(e.target.value);
+        });
+        document.getElementById('btnPause').addEventListener('click', (e) => {
+          S.paused = !S.paused;
+          e.currentTarget.classList.toggle('on', S.paused);
+          e.currentTarget.setAttribute('aria-pressed', String(S.paused));
+          e.currentTarget.innerHTML = S.paused ? '&#9654;' : '&#10074;&#10074;';
+        });
+
+        // Spectrum LIN/dB toggle
+        document.querySelectorAll('#specScaleSeg button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            S.specScale = btn.dataset.scale;
+            document.querySelectorAll('#specScaleSeg button').forEach(b => b.classList.toggle('active', b === btn));
+          });
+        });
+
+        // Dismiss probe HUD if tapping background
+        document.addEventListener('click', () => {
+          S.activeProbe = null;
+          document.getElementById('probeHud').classList.remove('show');
+        });
+      }
+
+      function stopAutoTour() {
+        S.autoTour = false;
+        if (S.autoTimer) clearInterval(S.autoTimer);
+        S.autoTimer = null;
+        const b = document.getElementById('btnAuto');
+        b.classList.remove('auto-on');
+        b.setAttribute('aria-pressed', 'false');
+        b.textContent = 'Auto tour';
+      }
+
+      function tick(ts) {
+        if (!S.lastTs) S.lastTs = ts;
+        const dt = Math.min(0.05, (ts - S.lastTs) / 1000);
+        S.lastTs = ts;
+
+        if (!S.paused) {
+          S.t += dt * 2.2;
+          if (S.t > 10000) S.t -= 10000;
+
+          // Dynamic Stage 3 Barkhausen envelope evolution (exponential growth vs decay)
+          if (S.stage === 3) {
+            const target = S.loopGain >= 1.0 ? 1.0 : 0.0;
+            const rate = S.loopGain >= 1.0 ? (0.8 + (S.loopGain - 1.0) * 2.5) : (1.5 + (1.0 - S.loopGain) * 3.0);
+            S.oscAmp += (target - S.oscAmp) * Math.min(1, dt * rate);
+            S.oscHistory.copyWithin(0, 1);
+            S.oscHistory[S.oscHistory.length - 1] = S.oscAmp;
+          }
+        }
+
+        renderPhysicsCanvas();
+        renderScope();
+        renderSpectrum();
+        renderProbeMiniScope();
+        requestAnimationFrame(tick);
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        wireStaticUI();
+        setStage(1);
+        requestAnimationFrame(tick);
+      });
+    })();
+  </script>
+</body>
+</html>

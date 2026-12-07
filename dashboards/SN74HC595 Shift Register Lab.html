@@ -1,14 +1,22 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>SN74HC595 Shift Register Lab</title>
+<html lang="en"><head><meta charset="utf-8"><title>SN74HC595 Shift Register Lab | ElectroTalk</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700;800&amp;display=swap">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="lab.css">
 <style>
-:root{--bg:#fafaf7;--fg:#1f1f1c;--mut:#6b6a63;--card:#fff;--bd:#d8d6cc;--hi:#1d9e75;--lo:#9a988f;--z:#ba7517;--acc:#378add;--tint:#d6e8fa;--chip:#f3f1ea;
+:root{--bg:var(--bg-main);--fg:var(--text-heading);--mut:var(--text-muted);--card:var(--bg-card);--bd:var(--border-color);--hi:#067647;--lo:#64748b;--z:#a14e10;--acc:var(--accent-gold);--tint:#dbeafe;--chip:var(--bg-card-hover);--lab-width:1440px;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171715;--fg:#ecebe4;--mut:#a3a198;--card:#222220;--bd:#3a3935;--hi:#3ecf9e;--lo:#77756d;--z:#e8a23a;--acc:#6ab0f3;--tint:#1c3550;--chip:#1d1d1b}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px}
-h1{font-size:20px;margin:0 0 2px}p.s{margin:0 0 10px;color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:10px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--font-body)}
+.shift-frame{max-width:var(--lab-width);margin-inline:auto;padding:24px clamp(12px,3vw,24px);--lab-focus:var(--acc)}
+.shift-frame .lab-title{color:var(--fg)}
+p.s{margin:0 0 14px;color:var(--mut)}
+.shift-controls{display:flex;flex-wrap:wrap;gap:8px}
+.shift-readout{position:sticky;top:8px}
+@media (prefers-reduced-motion:reduce){#dip circle:has(animate){display:none}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--radius-lg);padding:12px;margin-bottom:10px}
 .wide{overflow-x:auto}
 #log{min-height:44px;font-size:13px;line-height:1.45}
 .bits{display:flex;gap:3px;font-family:ui-monospace,monospace;font-size:11px;flex-wrap:wrap}
@@ -26,16 +34,36 @@ text{font-family:system-ui,sans-serif}
 .dip{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-family:ui-monospace,monospace;font-size:12px}
 .dip div{display:flex;justify-content:space-between;gap:4px;padding:2px 6px;border:1px solid var(--bd);border-radius:4px}
 </style></head><body>
-<h1>SN74HC595 · interactive internal diagram</h1>
-<p class="s">Click the switches (SER, SRCLR, OE) and press the ▲ buttons (SRCLK, RCLK) directly on the diagram. Every pin of the 16-pin package is shown with its number.</p>
-<div class="layout"><div id="lc" style="min-width:0"><div class="card wide" id="dcard"><svg id="d" viewBox="0 0 1000 610" style="min-width:680px;width:100%"></svg></div>
+<nav class="lab-nav" aria-label="ElectroTalk navigation">
+  <div class="lab-nav-inner">
+    <a class="lab-wordmark" href="../index.html#home"><span>Electro</span>Talk</a>
+    <div class="lab-links">
+      <a class="lab-button" href="../index.html#home">Home</a>
+      <a class="lab-button lab-button-primary" href="../index.html#dashboards">All dashboards</a>
+    </div>
+  </div>
+</nav>
+<main class="lab-frame shift-frame">
+<h1 class="lab-title">SN74HC595 Shift Register Lab</h1>
+<p class="s">Set SER, pulse SRCLK to shift a bit in, then pulse RCLK to copy the register to the outputs. You can also use the controls on the diagram.</p>
+<div class="card shift-controls" id="shift-controls" role="group" aria-label="Shift register controls">
+  <button class="lab-button" type="button" data-a="ser" aria-pressed="false">SER</button>
+  <button class="lab-button" type="button" data-a="clr" aria-pressed="true">SRCLR</button>
+  <button class="lab-button" type="button" data-a="oe" aria-pressed="false">OE</button>
+  <button class="lab-button" type="button" data-a="clk">Pulse SRCLK</button>
+  <button class="lab-button" type="button" data-a="lat">Pulse RCLK</button>
+  <button class="lab-button" type="button" data-a="send">Send 10110010 and latch</button>
+  <button class="lab-button" type="button" data-a="rst">Reset</button>
+</div>
+<div class="layout"><div id="lc" style="min-width:0"><div class="card wide" id="dcard" tabindex="0" role="region" aria-label="Scrollable circuit diagram"><svg id="d" viewBox="0 0 1000 610" style="min-width:680px;width:100%"></svg></div>
 <div class="two"><div class="card"><p class="sh">Inputs (what you press)</p><div id="ins"></div></div>
 <div class="card"><p class="sh">Outputs (what you get)</p><div id="outs"></div></div></div></div>
-<div style="position:sticky;top:8px"><div class="card"><p class="sh">IC pin diagram (top view)</p><svg id="dip" viewBox="0 0 260 300" style="width:100%;max-width:300px;display:block;margin:0 auto"></svg><div class="k" style="text-align:center">Moving dots = signal entering (inputs) or leaving (outputs) the IC</div></div></div></div>
-<div class="card"><div id="log"></div>
+<div class="shift-readout"><div class="card"><p class="sh">IC pin diagram (top view)</p><svg id="dip" viewBox="0 0 260 300" style="width:100%;max-width:300px;display:block;margin:0 auto"></svg><div class="k" style="text-align:center">Moving dots = signal entering (inputs) or leaving (outputs) the IC</div></div></div></div>
+<div class="card"><div id="log" role="status"></div>
 <div class="k" style="margin-top:8px">Shift register (QA′…QH′ internal)</div><div class="bits" id="shb"></div>
 <div class="k" style="margin-top:6px">Storage register / output pins</div><div class="bits" id="stb"></div>
 <div class="k" style="margin-top:8px">Green = 1, grey = 0, amber = high-impedance (Z). Blue = clock edge in progress.</div></div>
+</main>
 <script>
 const N=['A','B','C','D','E','F','G','H'],PIN=[15,1,2,3,4,5,6,7];
 let S={sh:Array(8).fill(0),st:Array(8).fill(0),ser:0,clr:1,oe:0,fc:0,fl:0,busy:0,
@@ -94,7 +122,10 @@ function R(){
  d+=ln(890,8,890,30,'var(--fg)',2.5)+tx(900,20,'VCC · pin 16','font-size="11" font-weight="600"')+ln(160,500,160,516,'var(--fg)',2.5)+tx(140,530,'GND · pin 8','font-size="11" font-weight="600"');
  d+=btn(130,230,'send','▶ Send 10110010 serially + latch')+btn(372,80,'rst','Reset');
  $('d').innerHTML=d;
- $('log').textContent=S.log;
+ if ($('log').textContent !== S.log) $('log').textContent = S.log;
+ for (const control of $('shift-controls').querySelectorAll('[aria-pressed]')) {
+  control.setAttribute('aria-pressed', String(Boolean(S[control.dataset.a])));
+ }
  const bg=v=>`<span class="bd" style="background:${col(v)}">${v}</span>`;
  const rw=(n,p,v)=>`<div class="row"><span>${n} <span class="k">pin ${p}</span></span>${bg(v)}</div>`;
  $('ins').innerHTML=rw('SER',14,S.ser)+rw('SRCLK',11,S.fc?'▲':0)+rw('RCLK',12,S.fl?'▲':0)+rw('SRCLR (active low)',10,S.clr)+rw('OE (active low)',13,S.oe);
@@ -137,8 +168,13 @@ const A={
  clr(){S.clr^=1;if(!S.clr){S.sh=Array(8).fill(0);S.log='SRCLR low: asynchronous clear. Shift register zeroed at once; storage register keeps its data until RCLK.'}else S.log='SRCLR high (inactive): shifting works again.';R()},
  oe(){S.oe^=1;S.log=S.oe?'OE high: output buffers off. QA–QH go high-impedance (Z); the storage register still holds its data.':'OE low: output buffers on, QA–QH show the storage register.';R()},
  rst(){S.sh=Array(8).fill(0);S.st=Array(8).fill(0);S.ser=0;S.clr=1;S.oe=0;S.log='Everything reset.';R()}};
-$('d').addEventListener('click',e=>{const g=e.target.closest('[data-a]');if(g)A[g.dataset.a]()});
-document.querySelector('[style*="position:sticky"]').appendChild($('log').parentNode);
+for (const surface of [$('d'), $('shift-controls')]) {
+ surface.addEventListener('click', e => {
+  const control = e.target.closest('[data-a]');
+  if (control) A[control.dataset.a]();
+ });
+}
+document.querySelector('.shift-readout').appendChild($('log').parentNode);
 function fit(){const st=$('log').parentNode,dc=$('dip').closest('.card'),lc=$('lc');st.style.height='';st.style.overflow='auto';
  if(st.parentNode.offsetLeft>lc.offsetLeft+50){st.style.boxSizing='border-box';st.style.height=Math.max(120,lc.offsetHeight-dc.offsetHeight-10)+'px'}}
 R();fit();addEventListener('resize',()=>{R();fit()});setTimeout(()=>{R();fit()},250);setTimeout(fit,700);

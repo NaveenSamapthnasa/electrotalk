@@ -1,14 +1,20 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Radio Telescope Explorer</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radio Telescope Explorer | ElectroTalk</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Outfit:wght@600;700;800&amp;display=swap">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="lab.css">
 <style>
 /* Layout: sticky header with tab bar, one panel visible at a time; interactive widgets in cards, long text parked in the Notes tab.
    Colour: cool night-sky neutrals; three discipline hues (physics teal, electronics amber, engineering blue). */
 :root{
-  --bg:#f1f5f8; --surface:#ffffff; --surface2:#e6eef3; --fg:#0c1a25; --muted:#53687a; --line:#d2dee6;
-  --phys:#0a7d91; --elec:#b35f00; --eng:#2f5cc4; --accent:#0a7d91; --good:#1b7f4a; --bad:#b3362c;
-  --f-d:'Space Grotesk',system-ui,sans-serif; --f-b:'Inter',system-ui,sans-serif; --f-m:'JetBrains Mono',ui-monospace,monospace;
+  --lab-width:var(--max-width);
+  --bg:var(--bg-main); --surface:var(--bg-card); --surface2:var(--bg-card-hover); --fg:var(--text-heading); --muted:var(--text-muted); --line:var(--border-color);
+  --phys:#0a7d91; --elec:var(--brand-orange); --eng:var(--accent-gold); --accent:var(--accent-gold); --good:#1b7f4a; --bad:#b3362c;
+  --f-d:var(--font-heading); --f-b:var(--font-body); --f-m:'JetBrains Mono',ui-monospace,monospace;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -21,26 +27,43 @@
   --phys:#4fc7d9; --elec:#f0a73a; --eng:#80a4f7; --accent:#4fc7d9; --good:#4cc58a; --bad:#f07a6e; color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-b);padding-bottom:48px}
+html{scroll-padding-top:env(safe-area-inset-top,0px);padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}
+img{max-width:100%}
+[hidden]:not([hidden="until-found" i]){display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-b);padding-bottom:48px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .in{max-width:1040px;margin:0 auto}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:12px}
-.brand h1{font:700 20px/1.2 var(--f-d);margin:0;letter-spacing:-.01em}
-.brand span{color:var(--muted);font-size:13px}
-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-top:6px}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:none;padding:10px 12px;color:var(--muted);text-decoration:none;font-weight:500;font-size:14px;border-bottom:2px solid transparent;white-space:nowrap}
-nav a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--accent)}
-nav a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-main{padding-top:22px}
+.lesson-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-block:1px solid var(--line)}
+#tabs{position:relative;display:flex;gap:4px;overflow-x:auto;padding:6px 2px;scrollbar-width:thin}
+#tabs a{flex:none;padding:8px 11px;color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;border-radius:var(--radius-md);white-space:nowrap}
+#tabs a:hover{background:var(--surface2);color:var(--fg)}
+#tabs a[aria-current="page"]{background:var(--accent);color:var(--surface)}
+#tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.lab-frame{--lab-focus:var(--accent);--lesson-text:var(--fg);--lesson-heading:var(--fg);--lesson-accent:var(--accent);--lesson-bg:var(--surface2);--lesson-border:var(--line)}
+main{padding-top:24px}
+main section{scroll-margin-top:76px}
+.lesson-intro{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.lesson-intro .lab-links .lab-button:not(.lab-button-primary){background:var(--surface);color:var(--accent);border-color:var(--line)}
+.lesson-activity{margin:0 0 16px}
+.overview-chain{grid-template-columns:repeat(4,minmax(0,1fr))}
+.overview-chain .stage{min-height:68px;padding:12px;overflow-wrap:anywhere}
+.stage-detail{margin-bottom:24px;border-inline-start:3px solid var(--accent)}
+.stage-detail h3{margin:8px 0 4px;font-size:1.25rem}
+.stage-detail p{margin:0 0 12px;max-width:72ch}
+.stage-detail .lab-button{color:var(--accent);background:var(--surface);border-color:var(--line)}
+.overview-exercises p{margin:0 0 12px}
+.overview-exercises a{color:var(--accent);font-weight:600;text-underline-offset:3px}
+@media (max-width:640px){.overview-chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lesson-intro{background:var(--surface2);color:var(--fg)}:root:not([data-theme="light"]) .lesson-intro h1{color:var(--fg)}}
+:root[data-theme="dark"] .lesson-intro{background:var(--surface2);color:var(--fg)}
+:root[data-theme="dark"] .lesson-intro h1{color:var(--fg)}
 h2{font:700 26px/1.2 var(--f-d);margin:0 0 4px;letter-spacing:-.015em;text-wrap:balance}
 h3{font:600 16px/1.3 var(--f-d);margin:0 0 8px}
 .lead{color:var(--muted);margin:0 0 18px;max-width:62ch}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
 .grid>*{min-width:0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:clamp(14px,2.2vw,22px);box-shadow:0 3px 12px rgb(15 23 42 / 0.05)}
 .card.wide{grid-column:1/-1}
 .tag{display:inline-block;font:500 11px/1 var(--f-m);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:4px;border:1px solid currentColor;margin-right:6px}
 .t-phys{color:var(--phys)}.t-elec{color:var(--elec)}.t-eng{color:var(--eng)}
@@ -85,17 +108,38 @@ ol.tight li{margin:4px 0}
 ul.tight{margin:6px 0 0;padding-left:18px}
 ul.tight li{margin:3px 0}
 </style>
+</head>
+<body>
+<nav class="lab-nav" aria-label="ElectroTalk navigation">
+  <div class="lab-nav-inner">
+    <a class="lab-wordmark" href="../index.html#home"><span>Electro</span>Talk</a>
+    <div class="lab-links">
+      <a class="lab-button" href="../index.html#home">Home</a>
+      <a class="lab-button lab-button-primary" href="../index.html#dashboards">All dashboards</a>
+    </div>
+  </div>
+</nav>
 
-<header class="gut">
+<header class="lab-intro lesson-intro">
+  <div>
+    <h1>Radio Telescope Explorer</h1>
+    <p>Follow a faint signal from the sky into a radio telescope. Change the dish size, compare receiver noise, and see how averaging reveals a signal.</p>
+    <div class="lab-links">
+      <a class="lab-button lab-button-primary" href="#antenna">Try the dish simulator</a>
+      <a class="lab-button" href="#signal">Find a faint signal</a>
+    </div>
+  </div>
+</header>
+
+<div class="lesson-nav gut">
   <div class="in">
-    <div class="brand"><h1>Radio Telescope Explorer</h1><span>From a faint sky signal to a finished image</span></div>
-    <nav id="tabs" aria-label="Sections">
+    <nav id="tabs" aria-label="Radio telescope lessons">
       <a href="#overview">Overview</a>
-      <a href="#physics">Physics</a>
-      <a href="#antenna">Antenna</a>
-      <a href="#electronics">Electronics</a>
+      <a href="#antenna">Dish</a>
+      <a href="#electronics">Receiver</a>
+      <a href="#signal">Spectrum</a>
+      <a href="#physics">Radio waves</a>
       <a href="#circuits">Circuits</a>
-      <a href="#signal">Signal</a>
       <a href="#algorithms">Algorithms</a>
       <a href="#control">Control</a>
       <a href="#engineering">Engineering</a>
@@ -103,21 +147,36 @@ ul.tight li{margin:3px 0}
       <a href="#notes">Notes</a>
     </nav>
   </div>
-</header>
+</div>
 
-<main class="gut"><div class="in">
+<main class="gut lab-frame"><div class="in">
 
 <!-- OVERVIEW -->
 <section id="p-overview">
   <h2>Follow the signal</h2>
-  <p class="lead">A radio telescope is a very sensitive radio receiver pointed at the sky. Tap each stage to see what happens to the signal on its way from space to your screen.</p>
-  <div class="legend"><span><i style="background:var(--phys)"></i>Physics</span><span><i style="background:var(--elec)"></i>Electronics</span><span><i style="background:var(--eng)"></i>Engineering</span></div>
-  <div class="chain" id="chain"></div>
-  <div class="card" id="stageBox" aria-live="polite"></div>
-  <div class="grid" style="margin-top:14px">
-    <div class="card"><h3>The one-line version</h3><p style="margin:0">Collect weak radio waves with a big reflector, amplify them with extremely quiet electronics, convert them to numbers, then use mathematics to turn the numbers into spectra and images.</p></div>
-    <div class="card"><h3>Where to go next</h3><p class="small" style="margin:0 0 8px">Each tab has something to play with.</p>
-      <ul class="tight"><li><b>Antenna:</b> change dish size and see the beam shrink</li><li><b>Electronics:</b> see why the first amplifier matters most</li><li><b>Signal:</b> watch a faint line emerge from noise</li><li><b>Circuits:</b> LNA schematic, filters and noise budget</li><li><b>Algorithms:</b> flag interference and fold a pulsar</li><li><b>Control:</b> tune a PID loop that steers the dish</li></ul></div>
+  <p class="lead">Select a step to see what changes between the incoming radio wave and the data an astronomer can use.</p>
+  <div class="chain overview-chain" id="chain" role="group" aria-label="Signal path"></div>
+  <article class="card stage-detail">
+    <div id="stageBox" aria-live="polite"></div>
+    <a class="lab-button" id="goBtn" href="#physics">Explore radio waves</a>
+  </article>
+  <h2>Three experiments to start with</h2>
+  <div class="grid overview-exercises">
+    <article class="card">
+      <h3>How sharp is the view?</h3>
+      <p>Double the dish diameter and compare the beam width before and after.</p>
+      <a href="#antenna">Change the dish size</a>
+    </article>
+    <article class="card">
+      <h3>What limits the receiver?</h3>
+      <p>Switch between two amplifiers and see how much noise each adds.</p>
+      <a href="#electronics">Compare receiver noise</a>
+    </article>
+    <article class="card">
+      <h3>Can you see the signal?</h3>
+      <p>Increase the observation time until a spectral line stands out from the noise.</p>
+      <a href="#signal">Reveal the spectral line</a>
+    </article>
   </div>
 </section>
 
@@ -167,7 +226,11 @@ ul.tight li{margin:3px 0}
 <!-- ANTENNA -->
 <section id="p-antenna" hidden>
   <h2>The dish: collecting and focusing</h2>
-  <p class="lead">A parabolic reflector sends every incoming ray to one point, the focus, where the feed horn waits.</p>
+  <p class="lead">A parabolic dish focuses incoming radio waves onto a feed horn, which passes the signal to the receiver.</p>
+  <aside class="lab-activity lesson-activity">
+    <p><strong>Try it.</strong> Keep the frequency fixed and move the diameter from 25 m to 50 m.</p>
+    <p><strong>Watch for.</strong> The beam gets about half as wide. A narrower beam helps distinguish sources that are close together in the sky.</p>
+  </aside>
   <div class="grid">
     <div class="card">
       <span class="tag t-phys">Physics</span><span class="tag t-eng">Engineering</span>
@@ -200,7 +263,11 @@ ul.tight li{margin:3px 0}
 <!-- ELECTRONICS -->
 <section id="p-electronics" hidden>
   <h2>The receiver: hearing a whisper</h2>
-  <p class="lead">The signal is incredibly weak, so the receiver's own noise is the main enemy. The first amplifier decides almost everything.</p>
+  <p class="lead">The receiver adds its own noise to the sky signal. The first amplifier has an especially large effect on the total.</p>
+  <aside class="lab-activity lesson-activity">
+    <p><strong>Try it.</strong> Switch between the cooled and room-temperature amplifiers with the other controls fixed.</p>
+    <p><strong>Watch for.</strong> The cooler model lowers the system temperature, so the receiver can detect fainter sources.</p>
+  </aside>
   <div class="grid">
     <div class="card">
       <span class="tag t-elec">Electronics</span><h3 style="display:inline">System noise</h3>
@@ -244,7 +311,11 @@ ul.tight li{margin:3px 0}
 <!-- SIGNAL -->
 <section id="p-signal" hidden>
   <h2>From voltage to spectrum</h2>
-  <p class="lead">After the receiver, the signal is just a noisy voltage. Digital processing turns it into a spectrum by sampling, transforming and averaging.</p>
+  <p class="lead">A spectrum shows how much signal power is present at each frequency. It starts with samples of the noisy voltage from the receiver.</p>
+  <aside class="lab-activity lesson-activity">
+    <p><strong>Try it.</strong> Start with a short integration time, then increase it. Integration means averaging measurements taken over time.</p>
+    <p><strong>Watch for.</strong> Random noise falls while the simulated line stays at the same frequency. Compare the plot with the signal-to-noise readout.</p>
+  </aside>
   <div class="chain" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))">
     <div class="card"><small class="mono t-elec">1 · ADC</small><br><b>Sample the voltage</b></div>
     <div class="card"><small class="mono t-elec">2 · FFT</small><br><b>Split into frequency channels</b></div>
@@ -695,34 +766,53 @@ function show(){
   document.querySelectorAll('#tabs a').forEach(a=>{
     if(a.getAttribute('href')==='#'+id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   });
-  const cur=document.querySelector('#tabs a[aria-current]'); if(cur&&cur.scrollIntoView) cur.scrollIntoView({inline:'center',block:'nearest'});
-  window.scrollTo(0,0);
+  const tabs = $('tabs');
+  const current = tabs.querySelector('[aria-current]');
+  tabs.scrollLeft = current.offsetLeft - (tabs.clientWidth - current.offsetWidth) / 2;
 }
-window.addEventListener('hashchange',show);
+window.addEventListener('hashchange', () => {
+  show();
+  const heading = document.querySelector('main section:not([hidden]) h2');
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+  heading.closest('section').scrollIntoView({ block: 'start' });
+});
 
 /* ---------- overview chain ---------- */
 const STAGES=[
  {n:'Sky source',d:'phys',go:'physics',t:'Radio waves arrive',x:'A galaxy, pulsar or cloud of hydrogen emits radio waves. By the time they reach Earth the power is extremely small: a bright source is only a few janskys, each 10⁻²⁶ W per square metre per hertz.'},
- {n:'Dish',d:'eng',go:'antenna',t:'Collect and focus',x:'A parabolic reflector sends every ray to one focus, with all signals in phase. Larger diameter means more collected power and a narrower beam.'},
+ {n:'Dish',d:'eng',go:'antenna',t:'Collect and focus',x:'A parabolic reflector brings waves arriving from the direction it points to the same focus. A larger dish collects more power and gives a narrower beam at the same frequency.'},
  {n:'Feed horn',d:'elec',go:'circuits',t:'Guide into the receiver',x:'A horn at the focus gathers the focused waves and passes them into a waveguide, a metal pipe that carries them to the amplifier with little loss.'},
- {n:'Low-noise amplifier',d:'elec',go:'circuits',t:'Boost without adding noise',x:'The first amplifier, often cooled to about 15 K. Its noise sets the sensitivity of the entire telescope, so it gets the best components.'},
+ {n:'Low-noise amplifier',d:'elec',go:'circuits',t:'Boost the signal with as little noise as possible',x:'The first amplifier, often cooled to about 15 K. Its noise sets the sensitivity of the entire telescope, so it gets the best components.'},
  {n:'Mixer + oscillator',d:'elec',go:'circuits',t:'Shift to a lower frequency',x:'Mixing the signal with a local oscillator gives the difference frequency (IF). The sky information is preserved but now easy to handle.'},
- {n:'Digitiser (ADC)',d:'elec',go:'signal',t:'Turn voltage into numbers',x:'An analogue-to-digital converter samples the voltage at least twice per cycle of the highest frequency, millions to billions of times per second.'},
- {n:'FFT backend',d:'elec',go:'algorithms',t:'Spectrum and averaging',x:'A fast Fourier transform splits the stream into frequency channels. Averaging many spectra pushes noise down until the faint signal appears.'},
+ {n:'Digitiser (ADC)',d:'elec',go:'signal',t:'Turn voltage into numbers',x:'An analogue-to-digital converter measures the voltage at regular intervals. A suitable sampling rate preserves the information needed to analyze the signal.'},
+ {n:'FFT backend',d:'elec',go:'algorithms',t:'Spectrum and averaging',x:'A fast Fourier transform (FFT) separates the samples by frequency. Averaging many spectra reduces random variation so a faint spectral line can stand out.'},
  {n:'Data and images',d:'phys',go:'uses',t:'Science result',x:'Spectra, time series and maps. The result is interpreted as gas motion, pulsar timing, structure of a galaxy, and more.'}
 ];
-let sel=0;
 function drawChain(){
-  const c=$('chain'); c.innerHTML='';
-  STAGES.forEach((s,i)=>{
-    const b=document.createElement('button'); b.type='button'; b.className='stage d-'+s.d; b.setAttribute('aria-pressed',i===sel);
-    b.innerHTML='<small>STEP '+(i+1)+'</small><strong>'+s.n+'</strong>';
-    b.onclick=()=>{sel=i;drawChain();};
-    c.appendChild(b);
+  const chain = $('chain');
+  const subjects = { phys: 'Physics', elec: 'Electronics', eng: 'Engineering' };
+  const lessons = { physics: 'Explore radio waves', antenna: 'Try the dish simulator', electronics: 'Compare receiver noise', circuits: 'Explore the receiver circuits', signal: 'Look at a spectrum', algorithms: 'Explore signal processing', uses: 'See how astronomers use the data' };
+  const buttons = STAGES.map((stage, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'stage d-' + stage.d;
+    button.innerHTML = '<small>Step ' + (i + 1) + '</small><strong>' + stage.n + '</strong>';
+    button.addEventListener('click', () => selectStage(i));
+    chain.append(button);
+    return button;
   });
-  const s=STAGES[sel], tn={phys:'Physics',elec:'Electronics',eng:'Engineering'}[s.d];
-  $('stageBox').innerHTML='<span class="tag t-'+s.d+'">'+tn+'</span><h3 style="display:inline">'+s.t+'</h3><p style="margin:8px 0 10px">'+s.x+'</p><div class="btns" style="margin-top:0"><button type="button" id="goBtn">Open the '+s.go+' section</button></div>';
-  $('goBtn').onclick=()=>{location.hash=s.go;};
+
+  function selectStage(index) {
+    const stage = STAGES[index];
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    $('stageBox').innerHTML = '<span class="tag t-' + stage.d + '">' + subjects[stage.d] + '</span><h3>' + stage.t + '</h3><p>' + stage.x + '</p>';
+    const link = $('goBtn');
+    link.href = '#' + stage.go;
+    link.textContent = lessons[stage.go];
+  }
+
+  selectStage(0);
 }
 
 /* ---------- physics ---------- */

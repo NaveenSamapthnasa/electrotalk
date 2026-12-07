@@ -8,7 +8,9 @@ It is organized so you can update content using **basic HTML** without needing t
 ## File Structure
 
 - **`index.html`** — **Your main file.** All text, pages, videos, Facebook highlights, books, and dashboard links live here.
-- **`styles.css`** — Controls the colors and layout. (You only need to edit the `:root` color list at the top if you ever want to change colors.)
+- **`theme.css`** — Shared ElectroTalk colors, fonts, and spacing tokens for the site and its dashboards.
+- **`styles.css`** — Layout and components for the main site.
+- **`dashboards/lab.css`** — Shared dashboard navigation and control styles.
 - **`script.js`** — Handles switching pages, opening the 3-line menu, playing YouTube videos on the site, and filtering dashboards. **You don't need to edit this file.**
 - **`dashboards/`** — Folder where you can drop standalone AI-generated HTML dashboards (includes `template-dashboard.html` as a starter).
 

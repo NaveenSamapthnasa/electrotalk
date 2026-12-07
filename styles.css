@@ -4,33 +4,8 @@
    You do NOT need to edit this file to add pages, videos, or dashboards!
    All content changes happen inside index.html.
 
-   Only edit the COLOR PALETTE section right below if you want to change
-   the website's colors.
+   The website and dashboards share the colors and fonts in theme.css.
    ============================================================================ */
-
-/* === 1. COLOR PALETTE (Light Theme - Edit hex codes here to change site colors) === */
-:root {
-    --bg-main: #F8FAFC;          /* Main page background (Soft Crisp White) */
-    --bg-card: #FFFFFF;          /* Card background (Pure White) */
-    --bg-card-hover: #F1F5F9;    /* Subtle light slate on hover/active */
-    --border-color: #E2E8F0;     /* Clean light card & divider borders */
-
-    --text-heading: #0F172A;     /* Deep Slate Navy for main titles */
-    --text-body: #334155;        /* Rich Slate for paragraph text */
-    --text-muted: #64748B;       /* Muted Slate for secondary text */
-
-    --brand-orange: #C2410C;    /* ElectroTalk logo and wordmark accent */
-    --accent-gold: #1D4ED8;      /* Primary highlight color (Cobalt Tech Blue) */
-    --accent-gold-hover: #0284C7;/* Electric Cyan-Blue on hover / gradient */
-    --accent-blue: #2563EB;      /* Facebook / secondary blue */
-    --accent-red: #DC2626;       /* YouTube accent */
-    --accent-cyan: #0891B2;      /* Physics tag accent */
-    --accent-green: #059669;     /* Engineering tag accent */
-
-    --radius-lg: 16px;
-    --radius-md: 10px;
-    --max-width: 1140px;
-}
 
 /* === 2. BASE & RESET === */
 *,
@@ -46,7 +21,7 @@ html {
 }
 
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: var(--font-body);
     background-color: var(--bg-main);
     color: var(--text-body);
     line-height: 1.65;
@@ -58,7 +33,7 @@ body {
 }
 
 h1, h2, h3, h4 {
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: var(--font-heading);
     color: var(--text-heading);
     line-height: 1.25;
 }
