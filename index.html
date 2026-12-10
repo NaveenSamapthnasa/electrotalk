@@ -102,7 +102,7 @@
                 <div class="drawer-link-icon"><i class="fa-solid fa-user"></i></div>
                 <div>
                     <strong>About</strong>
-                    <span>About Naveen Sampath &amp; ElectroTalk</span>
+                    <span>About ElectroTalk &amp; its editor</span>
                 </div>
             </a>
 
@@ -334,9 +334,9 @@
 
                         <a href="#about" data-page-link="about" class="card explore-card">
                             <div class="explore-icon"><i class="fa-solid fa-user"></i></div>
-                            <h3>About Naveen &amp; Site</h3>
+                            <h3>About ElectroTalk &amp; Its Editor</h3>
                             <p style="color: var(--text-muted); font-size: 0.92rem;">
-                                Who runs ElectroTalk, why this site exists, and how to get in touch.
+                                Why ElectroTalk exists, who edits it, and how to get in touch.
                             </p>
                             <span class="click-hint">Open About <i class="fa-solid fa-arrow-right"></i></span>
                         </a>
@@ -383,7 +383,21 @@
                         title, description, and href="dashboards/your-file.html".
                      =========================================================== -->
                 <div class="grid-3">
-                    <!-- Dashboard 1: Engineering -->
+                    <article class="card dashboard-card" data-category="physics">
+                        <div>
+                            <span class="tag tag-physics">Physics</span>
+                            <h3>Coriolis Lab: Air vs. Object</h3>
+                            <p>
+                                Compare how an air parcel and a frictionless object move on a rotating Earth.
+                                Change latitude, pressure, and drag, then explore how cyclones circulate.
+                            </p>
+                        </div>
+                        <a href="dashboards/Coriolis_Air_vs_Object.html" class="btn btn-gold btn-sm">
+                            Open Coriolis Lab <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    </article>
+
+                    <!-- Radio Telescope Explorer -->
                     <article class="card dashboard-card" data-category="engineering">
                         <div>
                             <span class="tag tag-engineering">Engineering</span>
@@ -398,7 +412,7 @@
                         </a>
                     </article>
 
-                    <!-- Dashboard 2: Electronics -->
+                    <!-- Shift Register Lab -->
                     <article class="card dashboard-card" data-category="electronics">
                         <div>
                             <span class="tag tag-electronics">Electronics</span>
@@ -521,15 +535,47 @@
                 </div>
 
                 <div class="grid-2">
-                    <!-- LEFT: About Naveen Sampath -->
-                    <div class="card">
+                    <!-- About the website -->
+                    <section class="card" aria-labelledby="about-site">
+                        <div class="about-card-head">
+                            <div class="avatar-badge">
+                                <i class="fa-solid fa-microchip brand-accent" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <div class="eyebrow">About This Website</div>
+                                <h3 id="about-site">What is ElectroTalk?</h3>
+                            </div>
+                        </div>
+
+                        <p style="margin-bottom: 14px;">
+                            <strong>ElectroTalk</strong> is a personal space to share my hobbies, projects,
+                            and the tools I use to learn — including AI-powered simulation dashboards,
+                            books, videos, and study notes.
+                        </p>
+                        <p>
+                            It is built as an open, friendly place for students and anyone curious to come,
+                            explore, and learn about <strong>Engineering</strong>, <strong>Physics</strong>,
+                            and <strong>Electronics</strong> at their own pace.
+                        </p>
+
+                        <div class="topic-pills">
+                            <span class="topic-pill">Physics</span>
+                            <span class="topic-pill">Electronics</span>
+                            <span class="topic-pill">Engineering</span>
+                            <span class="topic-pill">Simulation Dashboards</span>
+                            <span class="topic-pill">Books &amp; Projects</span>
+                        </div>
+                    </section>
+
+                    <!-- About the editor -->
+                    <section class="card" aria-labelledby="about-editor">
                         <div class="about-card-head">
                             <div class="avatar-badge">
                                 <i class="fa-solid fa-bolt"></i>
                             </div>
                             <div>
-                                <div class="eyebrow">Creator</div>
-                                <h3>Naveen Sampath</h3>
+                                <div class="eyebrow">About the Editor</div>
+                                <h3 id="about-editor">Naveen Sampath</h3>
                             </div>
                         </div>
 
@@ -553,39 +599,7 @@
                             <span>Get in touch</span>
                             <a href="https://web.facebook.com/profile.php?id=61583480042767" target="_blank" rel="noopener noreferrer">ElectroTalk on Facebook</a>
                         </div>
-                    </div>
-
-                    <!-- RIGHT: About ElectroTalk Website -->
-                    <div class="card">
-                        <div class="about-card-head">
-                            <div class="avatar-badge">
-                                <i class="fa-solid fa-microchip brand-accent" aria-hidden="true"></i>
-                            </div>
-                            <div>
-                                <div class="eyebrow">About This Website</div>
-                                <h3>What is ElectroTalk?</h3>
-                            </div>
-                        </div>
-
-                        <p style="margin-bottom: 14px;">
-                            <strong>ElectroTalk</strong> is a personal space to share my hobbies, projects,
-                            and the tools I use to learn — including AI-powered simulation dashboards,
-                            books, videos, and study notes.
-                        </p>
-                        <p>
-                            It is built as an open, friendly place for students and anyone curious to come,
-                            explore, and learn about <strong>Engineering</strong>, <strong>Physics</strong>,
-                            and <strong>Electronics</strong> at their own pace.
-                        </p>
-
-                        <div class="topic-pills">
-                            <span class="topic-pill">Physics</span>
-                            <span class="topic-pill">Electronics</span>
-                            <span class="topic-pill">Engineering</span>
-                            <span class="topic-pill">Simulation Dashboards</span>
-                            <span class="topic-pill">Books &amp; Projects</span>
-                        </div>
-                    </div>
+                    </section>
                 </div>
             </div>
         </section>
